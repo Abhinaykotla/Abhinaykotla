@@ -23,14 +23,19 @@ with `python serve.py` on http://localhost:8000 (it also forces PDFs to download
 - `js/data/`: all content, as `window.<name>Data` globals (`personal`, `education`, `skills`,
   `experience`, `projects`, `blog`, `cli`), plus `images/` and the resume PDF. Edit content here,
   not in HTML.
-- `js/data-loader.js` merges the data into `window.portfolioData` (`js/data-patch.js` adds safe
-  accessors and fallbacks over it, loaded by `index.html`); `js/web-interface.js` renders
-  the web view; `js/cli-interface.js` runs the terminal; `js/main.js` runs the app shell,
-  animations and service worker registration.
-- `blog.html` lists posts (script: `js/blog-new.js`). `blog-post.html?slug=<slug>` renders one.
+- `js/data-loader.js` merges the data into `window.portfolioData`; `js/web-interface.js` renders
+  the whole web view from it (the HTML holds only empty containers); `js/cli-interface.js` runs
+  the terminal; `js/main.js` is the shell (view switch, mobile menu, resume download, active nav,
+  service worker) and also runs on the blog pages.
+- `blog.html` lists posts and `blog-post.html?slug=<slug>` renders one, both from
+  `js/data/blog.js`, which holds the data and the `BlogPage` renderer.
   Each post is a full HTML string in `js/data/blog.js`, with images in
   `js/data/images/blog/<slug>/`.
-- `css/main.css` only `@import`s the rest; theme tokens live in `css/variables.css`.
+- `css/main.css` imports `variables.css` (theme tokens), `base.css` (header, buttons, tags,
+  sections, footer, shared by every page) and `components/cli.css`. Page styles are linked on
+  their own: `css/pages/home.css`, `blog.css`, `blog-post.css`.
+- Icons on the home page are an inline SVG sprite at the top of `index.html`; the blog pages
+  still load Font Awesome.
 - `resume.html` is a fallback download page. `serve.py` and `start-server.bat` are local only.
 - Leftover files: `js/blog.js` is empty and `js/data.js` is unused. Leave them unless asked.
 
@@ -38,18 +43,21 @@ with `python serve.py` on http://localhost:8000 (it also forces PDFs to download
 
 - The LaTeX source lives outside this repo. The owner compiles it to `js/data/Abhinay_s_CV.pdf`
   (renamed from `Abhinay's_CV.pdf` on 2026-10-06). A rename breaks outside links to the old URL
-  and must update every reference: `index.html` (2), `resume.html` (2), `js/web-interface.js`,
-  `js/cli-interface.js`, `sw.js` and `readme.md`.
-- The web buttons fetch the PDF and save it as `Abhinay_Kotla_Resume.pdf`, falling back to
+  and must update every reference: `index.html` (3), `blog.html`, `blog-post.html`,
+  `resume.html` (2), `js/cli-interface.js`, `sw.js` and `readme.md`.
+- The web buttons (any `.js-resume` link, handled in `js/main.js`) fetch the PDF and save it as `Abhinay_Kotla_Resume.pdf`, falling back to
   `resume.html`. The CLI `resume` command downloads it directly under the same name.
 - To ship a new resume: commit the PDF, bump `CACHE_NAME` in `sw.js`, then push. Without the bump,
   returning visitors keep downloading the old PDF from the service worker cache.
 
 ### Gotchas
 
-- Career facts are hand-copied into five places, and a change must land in all of them:
-  `js/data/*.js`, the CLI strings in `js/data/cli.js` (the CLI does not read the other data
-  files), the subtitle at `index.html:43`, `readme.md`, and the resume PDF.
+- Career facts are hand-copied into four places, and a change must land in all of them:
+  `js/data/*.js`, the CLI strings in `js/data/cli.js` (the CLI reads only those and
+  `projects.js`), `readme.md`, and the resume PDF. The section headings in `index.html` (e.g.
+  "ML and full-stack roles since 2020") also carry a few facts.
+- Public pages (site, README) leave out the exact database-hole counts and the ad spend that
+  the resume carries, the same rule as LinkedIn.
 - Bump the `?v=NN` on the `<script>`/`<link>` tag of any JS/CSS file you change.
 - `sw.js` serves its precached files first (`index.html`, core JS/CSS, the resume PDF), so
   returning visitors keep old copies until `CACHE_NAME` is bumped. Bump it whenever one of those

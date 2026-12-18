@@ -10,9 +10,6 @@ const personalData = {
     email: "abhinaykotla@gmail.com",
     linkedin: "https://linkedin.com/in/abhinaykotla",
     github: "https://github.com/Abhinaykotla",
-    website: "https://abhinaykotla.com",
-    resume: "js/data/Abhinay_s_CV.pdf",
-    resumeFileName: "Abhinay_Kotla_Resume.pdf",
 
     // Proof strip under the hero.
     stats: [
