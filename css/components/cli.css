@@ -614,3 +614,75 @@ transition: all var(--transition-normal);
 .btn-close:hover {
     box-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
 }
+/* Keyframes this file used to borrow from animations.css */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes blink {
+
+    0%,
+    50% {
+        opacity: 1;
+    }
+
+    51%,
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-4px);
+    }
+
+    75% {
+        transform: translateX(4px);
+    }
+}
+
+/* Web view visibility (the terminal view covers the page when active) */
+.web-interface {
+    display: none;
+}
+
+.web-interface.active {
+    display: block;
+}
+
+/* Phones */
+@media (max-width: 720px) {
+    .cli-interface {
+        padding: var(--space-md);
+    }
+
+    .terminal {
+        width: 100%;
+        height: calc(100vh - 2rem);
+    }
+
+    .terminal-content,
+    .prompt,
+    .terminal-input {
+        font-size: 0.8rem;
+    }
+
+    .terminal-input {
+        font-size: 16px;
+    }
+}

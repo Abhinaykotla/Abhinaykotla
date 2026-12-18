@@ -13,8 +13,13 @@
     --text-secondary: #b3b3b3;
     --text-muted: #737373;
     --text-accent: #ff8c42;
+    --text-faint: #4d4d4d;
 
     --accent-primary: #ff8c42;
+    --accent-primary-light: #ffb27a;
+    --accent-soft: rgba(255, 140, 66, 0.12);
+    --accent-glow: rgba(255, 140, 66, 0.22);
+    --success-soft: rgba(16, 185, 129, 0.14);
     --accent-secondary: #ff4757;
     --accent-tertiary: #10b981;
     --accent-danger: #ef4444;
@@ -28,6 +33,9 @@
     --gradient-primary: linear-gradient(135deg, #ff8c42 0%, #ff4757 100%);
     --gradient-secondary: linear-gradient(135deg, #ff8c42 0%, #ff6b35 100%);
     --gradient-card: linear-gradient(145deg, #0d0d0d 0%, #1a1a1a 100%);
+    --gradient-text: linear-gradient(120deg, #ffb27a 0%, #ff8c42 45%, #ff4757 100%);
+    --gradient-hero: radial-gradient(ellipse 70% 60% at 75% 20%, rgba(255, 140, 66, 0.10) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 50% at 10% 90%, rgba(255, 71, 87, 0.06) 0%, transparent 70%);
 
     /* Typography */
     --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -42,6 +50,15 @@
     --font-size-3xl: 1.6rem;
     --font-size-4xl: 1.9rem;
     --font-size-5xl: 2.4rem;
+    --font-size-display: clamp(2.2rem, 5vw, 3.6rem);
+
+    /* Layout */
+    --content-width: 1120px;
+    --nav-height: 64px;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-pill: 999px;
 
     /* Spacing */
     --space-xs: 0.2rem;
@@ -85,6 +102,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-height) + var(--space-lg));
     font-size: 16px;
 }
 

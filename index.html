@@ -4,383 +4,263 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abhinay Kotla - AI/ML Engineer & Researcher</title>
-    <link rel="stylesheet" href="css/main.css?v=20">
+    <title>Abhinay Kotla | Founding Engineer, AI Agents and Guardrails</title>
+    <meta name="description"
+        content="Abhinay Kotla builds AI agents and the guardrails that let them spend real money: plan approval, spend ledgers, and MCP access with consent and audit records.">
+    <meta property="og:title" content="Abhinay Kotla | Founding Engineer, AI Agents and Guardrails">
+    <meta property="og:description"
+        content="I build AI agents, and the guardrails that let them spend real money.">
+    <meta property="og:url" content="https://abhinaykotla.com">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#000000">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css?v=30">
+    <link rel="stylesheet" href="css/pages/home.css?v=1">
 </head>
 
 <body>
-    <!-- Loading Screen -->
-    <div id="loading-screen" class="loading-screen">
-        <div class="loading-content">
-            <div class="terminal-cursor"></div>
-            <div class="loading-text">Initializing</div>
-            <div class="loading-progress"></div>
-        </div>
-    </div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+        </symbol>
+        <symbol id="i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 17l6-6-6-6M12 19h8" />
+        </symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+        </symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="M3 7l9 6 9-6" />
+        </symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+        </symbol>
+        <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor">
+            <path
+                d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.4-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z" />
+        </symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor">
+            <path
+                d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z" />
+        </symbol>
+    </svg>
 
-    <!-- View Toggle -->
-    <div class="view-toggle">
-        <button id="toggle-view" class="toggle-btn" title="Switch to DEV Mode"
-            aria-label="Switch to Developer CLI Mode">
-            <i class="fas fa-terminal" aria-hidden="true"></i>
-            <span>Dev Mode</span>
-        </button>
-    </div>
-
-    <!-- Standard Web Interface -->
+    <!-- Web view -->
     <div id="web-interface" class="web-interface active">
-        <!-- Navigation -->
-        <nav class="navbar">
-            <div class="nav-container">
-                <div class="nav-brand">
-                    <a href="index.html" class="brand-link">Abhinay Kotla</a>
-                    <span class="brand-subtitle">AI/ML Engineer | Full Stack Developer | IT Operations @ UTA</span>
-                </div>
-
-                <!-- Mobile/Tablet Controls -->
-                <div class="nav-controls">
-                    <button id="toggle-view-mobile" class="toggle-btn mobile-toggle" title="Switch to DEV Mode"
-                        aria-label="Switch to Developer CLI Mode">
-                        <i class="fas fa-terminal" aria-hidden="true"></i>
-                        <span>Dev Mode</span>
-                    </button>
-
-                    <!-- Hamburger Menu Button -->
-                    <button class="hamburger" id="hamburger-menu" aria-label="Toggle navigation menu">
-                        <span class="hamburger-line"></span>
-                        <span class="hamburger-line"></span>
-                        <span class="hamburger-line"></span>
-                    </button>
-                </div>
-
-                <!-- Navigation Menu -->
-                <ul class="nav-menu" id="nav-menu">
-                    <li class="nav-item">
-                        <a href="#about" class="nav-link">About</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#skills" class="nav-link">Skills</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#experience" class="nav-link">Experience</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#projects" class="nav-link">Projects</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="blog.html" class="nav-link">Blog</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#contact" class="nav-link">Contact</a>
-                    </li>
-                    <li class="nav-item nav-resume">
-                        <a href="./js/data/Abhinay_s_CV.pdf" class="nav-link nav-download"
-                            download="Abhinay_Kotla_Resume.pdf" target="_blank">
-                            <i class="fas fa-download" aria-hidden="true"></i>
-                            Resume
-                        </a>
-                    </li>
+        <header class="site-header">
+            <div class="container">
+                <a href="index.html" class="brand">abhinay<span>.</span>kotla</a>
+                <ul class="site-nav" id="site-nav">
+                    <li><a href="#work">Work</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="blog.html">Writing</a></li>
+                    <li><a href="#contact">Contact</a></li>
                 </ul>
+                <div class="header-actions">
+                    <button type="button" class="btn btn-secondary btn-sm hide-sm" id="toggle-view"
+                        title="Open terminal mode (Ctrl+K)">
+                        <svg class="icon" aria-hidden="true"><use href="#i-terminal" /></svg>
+                        Terminal <kbd>Ctrl K</kbd>
+                    </button>
+                    <a class="btn btn-primary btn-sm js-resume" href="js/data/Abhinay_s_CV.pdf"
+                        download="Abhinay_Kotla_Resume.pdf">
+                        <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+                        Resume
+                    </a>
+                    <button type="button" class="menu-btn" id="menu-btn" aria-label="Open menu"
+                        aria-controls="site-nav" aria-expanded="false">
+                        <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+                    </button>
+                </div>
             </div>
-        </nav>
+        </header>
 
-        <!-- Hero Section -->
-        <section class="hero">
-            <canvas class="hero-particles"></canvas>
-            <div class="hero-content">
-                <div class="hero-text">
-                    <h1 class="hero-title">
-                        <span class="typing-text">Hello,</span><br>
-                        <span class="typing-text">I'm Abhinay Kotla</span>
-                    </h1>
-                    <p class="hero-subtitle">AI/ML Engineer & Researcher specializing in Deep Learning, NLP, and
-                        Computer Vision</p>
-                    <div class="hero-buttons">
-                        <a href="#projects" class="btn btn-primary">View My Work</a>
-                        <a href="#contact" class="btn btn-secondary">Contact Me</a>
-                    </div>
-                </div>
-                <div class="hero-visual">
-                    <div class="neural-network" role="img" aria-label="Animated neural network visualization">
-                        <div class="layer input-layer">
-                            <div class="node"></div>
-                            <div class="node"></div>
-                            <div class="node"></div>
-                            <div class="node"></div>
-                            <div class="node"></div>
-                            <div class="node"></div>
-                            <div class="node"></div>
-                        </div>
-                        <div class="layer hidden-layer">
-                            <div class="node"></div>
-                            <div class="node"></div>
-                            <div class="node"></div>
-                            <div class="node"></div>
-                            <div class="node"></div>
-                            <div class="node"></div>
-                            <div class="node"></div>
-                            <div class="node"></div>
-                            <div class="node"></div>
-                        </div>
-                        <div class="layer hidden-layer">
-                            <div class="node"></div>
-                            <div class="node"></div>
-                            <div class="node"></div>
-                            <div class="node"></div>
-                            <div class="node"></div>
-                            <div class="node"></div>
-                            <div class="node"></div>
-                            <div class="node"></div>
-                            <div class="node"></div>
-                            <div class="node"></div>
-                        </div>
-                        <div class="layer hidden-layer">
-                            <div class="node"></div>
-                            <div class="node"></div>
-                            <div class="node"></div>
-                            <div class="node"></div>
-                            <div class="node"></div>
-                            <div class="node"></div>
-                            <div class="node"></div>
-                        </div>
-                        <div class="layer output-layer">
-                            <div class="node"></div>
-                            <div class="node"></div>
-                            <div class="node"></div>
-                            <div class="node"></div>
-                            <div class="node"></div>
-                        </div>
-                        <svg class="connections"></svg>
-                        <canvas class="particles-canvas"></canvas>
-                        <div class="circuit-overlay"></div>
-                    </div>
-                </div>
-            </div>
-            <div class="scroll-indicator">
-                <div class="scroll-arrow"></div>
-            </div>
-        </section>
-
-        <!-- About Section -->
-        <section id="about" class="section about-section">
-            <div class="container">
-                <h2 class="section-title">About Me</h2>
-                <div class="about-content">
-                    <div class="about-text">
-                        <p class="about-summary" id="about-summary">Loading...</p>
-                        <div class="education-certifications">
-                            <div class="education">
-                                <h3>Education</h3>
-                                <div id="education-list">Loading...</div>
-                            </div>
-                            <div class="certifications">
-                                <h3>Certifications</h3>
-                                <div id="certifications-list">Loading...</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Skills Section -->
-        <section id="skills" class="section skills-section">
-            <div class="container">
-                <h2 class="section-title">Skills & Technologies</h2>
-                <div class="skills-content" id="skills-content">
-                    Loading...
-                </div>
-            </div>
-        </section>
-
-        <!-- Experience Section -->
-        <section id="experience" class="section experience-section">
-            <div class="container">
-                <h2 class="section-title">Experience</h2>
-                <div class="timeline" id="timeline">
-                    Loading...
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects" class="section projects-section">
-            <div class="container">
-                <h2 class="section-title">Featured Projects</h2>
-                <div class="projects-filter">
-                    <button class="filter-btn active" data-filter="all">All</button>
-                    <button class="filter-btn" data-filter="ai-ml">AI/ML</button>
-                    <button class="filter-btn" data-filter="web">Web Dev</button>
-                    <button class="filter-btn" data-filter="research">Research</button>
-                </div>
-                <div class="projects-grid" id="projects-grid">
-                    Loading...
-                </div>
-            </div>
-        </section>
-
-        <!-- Blog Section -->
-        <section id="blog" class="section blog-section">
-            <div class="container">
-                <h2 class="section-title">Latest Blog Posts</h2>
-                <div class="blog-grid" id="blog-grid">
-                    Loading...
-                </div>
-                <div class="blog-cta">
-                    <a href="blog.html" class="btn btn-primary">View All Blogs</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="section contact-section">
-            <div class="container">
-                <h2 class="section-title">Contact Me</h2>
-                <div class="contact-content">
-                    <div class="contact-info">
-                        <div class="contact-item">
-                            <i class="fas fa-envelope" aria-hidden="true"></i>
-                            <a href="mailto:abhinaykotla@gmail.com">abhinaykotla@gmail.com</a>
-                        </div>
-                        <div class="contact-item">
-                            <i class="fas fa-phone" aria-hidden="true"></i>
-                            <a href="tel:+14696741021">+1 469 674 1021</a>
-                        </div>
-                        <div class="social-links">
-                            <a href="https://linkedin.com/in/abhinaykotla" target="_blank" class="social-link"
-                                aria-label="LinkedIn Profile">
-                                <i class="fab fa-linkedin" aria-hidden="true"></i>
+        <main>
+            <section class="hero">
+                <div class="container">
+                    <div class="hero-copy">
+                        <p class="status-pill"><span class="status-dot"></span><span id="hero-status"></span></p>
+                        <p class="hero-role" id="hero-role"></p>
+                        <h1 class="hero-title" id="hero-title"></h1>
+                        <p class="hero-summary" id="hero-summary"></p>
+                        <div class="hero-actions">
+                            <a class="btn btn-primary js-resume" href="js/data/Abhinay_s_CV.pdf"
+                                download="Abhinay_Kotla_Resume.pdf">
+                                <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+                                Download resume
                             </a>
-                            <a href="https://github.com/abhinaykotla" target="_blank" class="social-link"
-                                aria-label="GitHub Profile">
-                                <i class="fab fa-github" aria-hidden="true"></i>
-                            </a>
-                            <a href="https://www.instagram.com/abhinay_kotla/" target="_blank" class="social-link"
-                                aria-label="Instagram Profile">
-                                <i class="fab fa-instagram" aria-hidden="true"></i>
+                            <a class="btn btn-secondary" href="#work">
+                                See the work
+                                <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
                             </a>
                         </div>
-                        <div class="resume-download">
-                            <a href="./js/data/Abhinay_s_CV.pdf" class="btn btn-primary"
-                                download="Abhinay_Kotla_Resume.pdf" target="_blank">
-                                <i class="fas fa-file-pdf" aria-hidden="true"></i>
-                                Download My Resume
+                        <div class="hero-links" id="hero-links"></div>
+                    </div>
+                    <figure class="run-card" aria-label="How one paid AI agent run moves through the guardrails">
+                        <div class="run-card-head">
+                            <span class="dots"><span></span><span></span><span></span></span>
+                            co-pilot / paid run
+                        </div>
+                        <ol class="run-steps" id="run-steps"></ol>
+                        <figcaption class="run-card-foot">How a paid agent run works in the studio I built: nothing
+                            spends until you approve, and every credit is reserved, settled and logged.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <section class="proof" aria-label="Highlights">
+                <div class="container">
+                    <ul class="proof-list" id="proof-list"></ul>
+                </div>
+            </section>
+
+            <section class="section" id="work">
+                <div class="container">
+                    <div class="section-head">
+                        <span class="eyebrow">Now</span>
+                        <h2 class="section-title">Founding engineer, building the AI studio and its guardrails</h2>
+                    </div>
+                    <div id="current-role"></div>
+                </div>
+            </section>
+
+            <section class="section" id="approach">
+                <div class="container">
+                    <div class="section-head">
+                        <span class="eyebrow">How I work</span>
+                        <h2 class="section-title">Agents do the typing. I own the design, the review and the limits.
+                        </h2>
+                    </div>
+                    <div class="pillars" id="pillars"></div>
+                </div>
+            </section>
+
+            <section class="section" id="projects">
+                <div class="container">
+                    <div class="section-head">
+                        <span class="eyebrow">Projects</span>
+                        <h2 class="section-title">Things I co-founded, led and researched</h2>
+                    </div>
+                    <div class="project-grid" id="project-grid"></div>
+                </div>
+            </section>
+
+            <section class="section" id="experience">
+                <div class="container">
+                    <div class="section-head">
+                        <span class="eyebrow">Before that</span>
+                        <h2 class="section-title">ML and full-stack roles since 2020</h2>
+                    </div>
+                    <ol class="timeline" id="timeline"></ol>
+                </div>
+            </section>
+
+            <section class="section" id="skills">
+                <div class="container">
+                    <div class="section-head">
+                        <span class="eyebrow">Skills</span>
+                        <h2 class="section-title">The stack I ship with</h2>
+                    </div>
+                    <div class="skill-rows" id="skill-rows"></div>
+                </div>
+            </section>
+
+            <section class="section" id="about">
+                <div class="container split">
+                    <div>
+                        <div class="section-head">
+                            <span class="eyebrow">Education</span>
+                            <h2 class="section-title">Computer science, twice</h2>
+                        </div>
+                        <ul class="edu-list" id="edu-list"></ul>
+                    </div>
+                    <div>
+                        <div class="section-head">
+                            <span class="eyebrow">Writing</span>
+                            <h2 class="section-title">From the blog</h2>
+                        </div>
+                        <div id="latest-post"></div>
+                        <a class="more-link" href="blog.html">All posts
+                            <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="contact">
+                <div class="container">
+                    <div class="contact-card">
+                        <span class="eyebrow">Contact</span>
+                        <h2 class="section-title">Building AI agents? Let's talk.</h2>
+                        <p class="section-lead" id="contact-lead"></p>
+                        <div class="hero-actions">
+                            <a class="btn btn-primary" id="contact-email" href="#">
+                                <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
+                                Email me
+                            </a>
+                            <a class="btn btn-secondary js-resume" href="js/data/Abhinay_s_CV.pdf"
+                                download="Abhinay_Kotla_Resume.pdf">
+                                <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+                                Resume
                             </a>
                         </div>
+                        <div class="hero-links" id="contact-links"></div>
                     </div>
-                    <form class="contact-form" id="contact-form">
-                        <div class="form-group">
-                            <input type="text" id="name" name="name" placeholder="Your Name" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="email" id="email" name="email" placeholder="Your Email" required>
-                        </div>
-                        <div class="form-group">
-                            <textarea id="message" name="message" placeholder="Your Message" rows="5"
-                                required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary">Contact Me</button>
-                    </form>
                 </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="container">
+                <p>&copy; 2026 Abhinay Kotla</p>
+                <p>Hand-built, no framework. Press <kbd>Ctrl K</kbd> for the terminal.</p>
             </div>
-        </section>
+        </footer>
     </div>
 
-    <!-- CLI Interface -->
+    <!-- Terminal view -->
     <div id="cli-interface" class="cli-interface">
         <div class="terminal">
             <div class="terminal-header">
                 <div class="terminal-buttons">
-                    <span class="btn-close"></span>
+                    <span class="btn-close" title="Back to the web view"></span>
                 </div>
                 <div class="terminal-title">abhinay@portfolio:~</div>
             </div>
             <div class="terminal-body">
-                <div class="terminal-content" id="terminal-content">
-                    <div class="terminal-line">
-                        <span class="prompt">abhinay@portfolio:~$</span>
-                        <span class="terminal-text">Welcome to Abhinay Kotla's interactive portfolio!</span>
-                    </div>
-                    <div class="terminal-line">
-                        <span class="prompt">abhinay@portfolio:~$</span>
-                        <span class="terminal-text">Type 'help' to see available commands.</span>
-                    </div>
-                </div>
+                <div class="terminal-content" id="terminal-content"></div>
                 <div class="terminal-input-line">
                     <span class="prompt">abhinay@portfolio:~$</span>
-                    <input type="text" id="terminal-input" class="terminal-input" autofocus>
+                    <input type="text" id="terminal-input" class="terminal-input" aria-label="Terminal command"
+                        autocomplete="off" autocapitalize="off" spellcheck="false">
                     <span class="cursor">|</span>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <p>&copy; 2025 Abhinay Kotla. All rights reserved.</p>
-                <p>Built with modern web technologies and lots of ☕</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Scripts -->
-    <!-- Modular Data Files -->
-    <script src="js/data/personal.js?v=20"></script>
-    <script src="js/data/education.js?v=20"></script>
-    <script src="js/data/skills.js?v=20"></script>
-    <script src="js/data/experience.js?v=20"></script>
-    <script src="js/data/projects.js?v=20"></script>
+    <script src="js/data/personal.js?v=30"></script>
+    <script src="js/data/education.js?v=30"></script>
+    <script src="js/data/skills.js?v=30"></script>
+    <script src="js/data/experience.js?v=30"></script>
+    <script src="js/data/projects.js?v=30"></script>
     <script src="js/data/blog.js?v=20"></script>
-    <script src="js/data/cli.js?v=20"></script>
-    <script src="js/data-loader.js?v=20"></script>
-    <script src="js/data-patch.js?v=20"></script>
-    <script>
-        // Debug: Track script loading
-        console.log('Starting portfolio initialization...');
-
-        // Ensure data is loaded before initializing interfaces
-        function initializeApp() {
-            console.log('initializeApp called, checking for portfolioData...');
-            if (typeof portfolioData !== 'undefined' && window.portfolioData) {
-                console.log('portfolioData found:', window.portfolioData);
-                // Initialize the application
-                if (typeof PortfolioApp !== 'undefined') {
-                    console.log('Creating PortfolioApp...');
-                    window.app = new PortfolioApp();
-                } else {
-                    console.warn('PortfolioApp not defined yet, retrying...');
-                    setTimeout(initializeApp, 50);
-                }
-            } else {
-                console.log('portfolioData not ready, retrying...');
-                setTimeout(initializeApp, 50);
-            }
-        }
-
-        // Listen for data loaded event
-        window.addEventListener('portfolioDataLoaded', function (event) {
-            console.log('portfolioDataLoaded event received:', event.detail);
-            initializeApp();
-        });
-
-        // Start initialization when DOM is ready
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', initializeApp);
-        } else {
-            initializeApp();
-        }
-    </script>
-    <script src="js/web-interface.js?v=21"></script>
-    <script src="js/cli-interface.js?v=21"></script>
-    <script src="js/main.js?v=20"></script>
+    <script src="js/data/cli.js?v=30"></script>
+    <script src="js/data-loader.js?v=30"></script>
+    <script src="js/web-interface.js?v=30"></script>
+    <script src="js/cli-interface.js?v=30"></script>
+    <script src="js/main.js?v=30"></script>
 </body>
 
 </html>
