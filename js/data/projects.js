@@ -40,7 +40,7 @@ const projectsData = [
     },
     {
         title: "TuneParams.ai",
-        kind: "Sole developer",
+        kind: "Solo build",
         description: "A paid AI and ML course platform built end to end: course catalog with live seat counts, PayPal checkout with automatic enrollment, coupons, receipts, a community forum and an admin dashboard.",
         technologies: ["React", "Firebase", "Firestore", "PayPal"],
         site: "https://tuneparams.ai",

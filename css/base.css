@@ -157,6 +157,7 @@ a.plain:hover {
     padding-top: 6px;
     font-size: 15px;
     color: var(--muted);
+    white-space: nowrap;
 }
 
 .row .t {
@@ -357,6 +358,19 @@ a.plain:hover {
 
 .hide {
     display: none !important;
+}
+
+/* Between a phone and a full desktop one column is too narrow for "2024 to 2026", so the label
+   takes its own line above the title. */
+@media (min-width: 761px) and (max-width: 1320px) {
+    .row .y {
+        grid-column: 1 / 13;
+        padding: 0 0 6px;
+    }
+
+    .row .y ~ .t {
+        grid-column: 1 / 6;
+    }
 }
 
 @media (max-width: 760px) {
