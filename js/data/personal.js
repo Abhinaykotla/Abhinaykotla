@@ -5,7 +5,6 @@ const personalData = {
     title: "Founding Engineer | AI Agents and Guardrails",
     pitch: "I build AI agents, and the guardrails that let them spend real money.",
     summary: "Founding engineer at a 3-person startup. I build agentic AI systems that spend real credits, plus the approval, spend tracking and audit controls that make them safe to run. I ship with Claude Code and Codex behind CI and tests, on top of ML and full-stack work since 2020.",
-    statusShort: "Open to new roles · Remote or Dallas-Fort Worth",
     status: "Looking for my next role building AI agents and AI products. Remote or Dallas-Fort Worth.",
     email: "abhinaykotla@gmail.com",
     linkedin: "https://linkedin.com/in/abhinaykotla",

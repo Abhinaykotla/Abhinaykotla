@@ -75,27 +75,6 @@
     display: none;
 }
 
-.status-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-sm);
-    padding: 5px 12px;
-    border-radius: var(--radius-pill);
-    background: var(--success-soft);
-    color: var(--accent-success);
-    font-size: var(--font-size-sm);
-    font-weight: 500;
-    margin-bottom: var(--space-lg);
-}
-
-.status-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--accent-success);
-    box-shadow: 0 0 0 3px var(--success-soft);
-}
-
 .hero-role {
     font-family: var(--font-mono);
     font-size: var(--font-size-sm);

@@ -35,7 +35,6 @@
         <a href="mailto:${esc(data.email)}">${icon('mail')} ${esc(data.email)}</a>`;
 
     // ---------- Hero ----------
-    set('hero-status', esc(data.statusShort));
     set('hero-role', esc(data.title));
     set('hero-title', esc(data.pitch).replace('guardrails', '<span class="accent">guardrails</span>'));
     set('hero-summary', esc(data.summary));
