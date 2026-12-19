@@ -16,7 +16,7 @@ const casesData = [
             "Cancel, Restore and Retry, with a plain reason for every failure.",
             "Async submits cut video submit time from up to 48s to 610ms."
         ],
-        video: null
+        video: "studio"
     },
     {
         id: "copilot",
@@ -33,7 +33,7 @@ const casesData = [
             "Reservations come before the run, so overlapping runs can't overspend.",
             "You can try the same rules in the demo above."
         ],
-        video: null
+        video: "copilot"
     },
     {
         id: "mcp",
@@ -50,7 +50,7 @@ const casesData = [
             "A launch switch turns the whole surface off in one place.",
             "Run cards show the owner what an assistant made and what it cost."
         ],
-        video: null
+        video: "mcp"
     },
     {
         id: "bug-to-pr",
@@ -67,7 +67,7 @@ const casesData = [
             "Agents document into an indexed knowledge base that the next agent reads first.",
             "Every merge passes the same gates, whoever or whatever wrote it."
         ],
-        video: null
+        video: "bug-to-pr"
     }
 ];
 
