@@ -360,6 +360,14 @@ a.plain:hover {
     display: none !important;
 }
 
+/* While a page's scripts are still on their way, the parts they fill stay hidden, so the page is
+   never drawn half-built and then pushed around. A line in each page's <head> sets .pending and
+   js/main.js, the last script, clears it. */
+.pending main > :not(.name):not(.page-head),
+.pending .end {
+    visibility: hidden;
+}
+
 /* Between a phone and a full desktop one column is too narrow for "2024 to 2026", so the label
    takes its own line above the title. */
 @media (min-width: 761px) and (max-width: 1320px) {

@@ -12,6 +12,12 @@
     <meta property="og:url" content="https://abhinaykotla.com">
     <meta property="og:type" content="website">
     <meta name="theme-color" content="#0c0c0b">
+    <script>
+        // Parts of this page are drawn by its scripts. Until they have run, css/base.css keeps those
+        // parts hidden, so nothing shows half-built and then jumps. js/main.js lifts this.
+        document.documentElement.classList.add('pending');
+        setTimeout(function () { document.documentElement.classList.remove('pending'); }, 4000);
+    </script>
     <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/main.css?v=34">
     <link rel="stylesheet" href="css/pages/home.css?v=8">
@@ -123,7 +129,7 @@
     <script src="js/lab-rows.js?v=1"></script>
     <script src="js/web-interface.js?v=35"></script>
     <script src="js/cli-interface.js?v=34"></script>
-    <script src="js/main.js?v=33"></script>
+    <script src="js/main.js?v=34"></script>
 </body>
 
 </html>

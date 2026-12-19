@@ -13,6 +13,8 @@ class PortfolioApp {
         this.setupViewToggle();
         this.setupResumeLinks();
         this.setupActiveNav();
+        // Every script before this one has drawn its part, so the page can be shown (css/base.css).
+        document.documentElement.classList.remove('pending');
     }
 
     showView(view) {
