@@ -43,7 +43,9 @@ const labData = [
 const labRequestData = {
     intro: {
         title: "Follow one paid request.",
-        text: "At Anthum I built a system that lets an AI agent spend real credits. Scroll to send one request through it and see every guardrail it meets.",
+        text: "At Anthum I built a system that lets an AI agent spend real credits. Watch one request go through it, and scroll at any point to stop and look closer.",
+        // Shown instead when the visitor asked for reduced motion, where nothing plays by itself.
+        textScroll: "At Anthum I built a system that lets an AI agent spend real credits. Scroll to send one request through it and see every guardrail it meets.",
         fact: "Lab",
         factText: "From my work as Founding Engineer at Anthum Inc. (General Creative), 2026"
     },
@@ -91,8 +93,15 @@ const labRequestData = {
             factText: "is how all of this got built. Every merge passes CI, type checks and about 7,450 unit tests."
         }
     ],
-    rail: "One paid request, start to finish",
-    skip: "Skip to the end"
+    // The strip under the drawing. The piece plays by itself and scrolling by hand takes over.
+    rail: {
+        pause: "Pause",
+        play: "Play",
+        again: "Replay",
+        playing: "Scroll to take over",
+        scroll: "Scroll to move through it",
+        skip: "Skip to the end"
+    }
 };
 
 // "Shrink a model" (lab-shrink.html, js/lab-shrink.js). The two models are drawn to scale by file size,

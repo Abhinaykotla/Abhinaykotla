@@ -166,6 +166,37 @@
     color: var(--ink);
 }
 
+.rail .ctl {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* The button and the hint keep the width of their longest wording, so nothing in the strip moves
+   when they change. */
+.rail .play {
+    min-width: 3.2em;
+    color: var(--accent);
+}
+
+.rail #trace-hint {
+    min-width: 10.8em;
+}
+
+.rail .ctl a {
+    margin-left: 16px;
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 4px;
+}
+
+@media (hover: hover) {
+    .rail .play:hover,
+    .rail .ctl a:hover {
+        color: var(--ink);
+    }
+}
+
 @media (max-width: 760px) {
     .trace {
         height: 700vh;
@@ -226,6 +257,20 @@
 
     .rail ol {
         display: none;
+    }
+
+    .rail .ctl {
+        flex: 1;
+        gap: 10px;
+    }
+
+    .rail #trace-hint {
+        min-width: 0;
+    }
+
+    .rail .ctl a {
+        margin-left: auto;
+        white-space: nowrap;
     }
 }
 
