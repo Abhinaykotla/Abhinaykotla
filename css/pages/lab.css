@@ -39,6 +39,7 @@
 .stop h1,
 .stop h2 {
     font-size: clamp(40px, 7.3cqw, 100px);
+    font-size: clamp(40px, min(7.3cqw, 12.5svh), 100px);
     line-height: 0.95;
     letter-spacing: -0.035em;
 }
@@ -75,9 +76,12 @@
     color: var(--ink);
 }
 
+/* The drawing never takes more than its share of a short screen; it scales down and stays centred. */
 .draw svg {
     width: 100%;
     height: auto;
+    max-height: 43vh;
+    max-height: 43svh;
     overflow: visible;
 }
 
@@ -197,6 +201,46 @@
     }
 }
 
+/* The labels are drawn in the drawing's own units, so they grow as the drawing shrinks and stay
+   readable at every width. */
+@media (max-width: 1320px) {
+    .draw text {
+        font-size: 17px;
+    }
+
+    .draw text.sm {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 1100px) {
+    .draw text {
+        font-size: 19px;
+    }
+
+    .draw text.sm {
+        font-size: 16.5px;
+    }
+}
+
+/* Narrower than this the whole drawing cannot fit at a readable size, so it keeps its size and
+   pans to follow the request (js/lab-request.js). */
+@media (max-width: 900px) {
+    .draw {
+        margin: 0 calc(var(--pad) * -1);
+        overflow: hidden;
+    }
+
+    .draw svg {
+        width: auto;
+        max-width: none;
+        height: min(214px, 43vh);
+        height: min(214px, 43svh);
+        max-height: none;
+        will-change: transform;
+    }
+}
+
 @media (max-width: 760px) {
     .trace {
         height: 700vh;
@@ -209,22 +253,6 @@
 
     .draw {
         order: -1;
-        margin: 0 calc(var(--pad) * -1);
-        overflow: hidden;
-    }
-
-    .draw svg {
-        width: 940px;
-        max-width: none;
-        will-change: transform;
-    }
-
-    .draw text {
-        font-size: 19px;
-    }
-
-    .draw text.sm {
-        font-size: 16.5px;
     }
 
     .stop {
@@ -277,6 +305,70 @@
 @media (max-width: 760px) and (max-height: 620px) {
     .stop aside {
         display: none;
+    }
+}
+
+/* A short laptop screen: smaller copy, so it and the drawing both fit. */
+@media (min-width: 761px) and (max-height: 700px) {
+    .stop h1,
+    .stop h2 {
+        font-size: clamp(34px, min(7.3cqw, 10svh), 100px);
+    }
+
+    .stop p {
+        max-width: 38em;
+        margin-top: 14px;
+        font-size: 18px;
+    }
+
+    .stop aside {
+        font-size: 14px;
+    }
+
+    .rail {
+        height: 48px;
+        margin-top: 4px;
+    }
+}
+
+/* A phone on its side: the headline and the sentence sit side by side above the drawing. */
+@media (max-height: 480px) {
+    .stage {
+        grid-template-rows: minmax(0, 1fr) auto auto;
+        padding-top: 0;
+    }
+
+    .draw {
+        order: 0;
+    }
+
+    .stop {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        align-content: center;
+        align-items: start;
+        padding-top: 0;
+    }
+
+    .stop h1,
+    .stop h2 {
+        font-size: 30px;
+    }
+
+    .stop p {
+        grid-column: 2;
+        max-width: none;
+        margin-top: 2px;
+        font-size: 15px;
+        line-height: 1.4;
+    }
+
+    .stop aside {
+        display: none;
+    }
+
+    .rail {
+        height: 40px;
+        margin-top: 0;
     }
 }
 
