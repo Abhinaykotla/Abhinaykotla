@@ -1,13 +1,4 @@
 /* Lab pages. Each piece has its own block below; shared pieces come from css/base.css. */
-
-.lab-end {
-    padding-top: 80px;
-}
-
-.lab-end .ft {
-    margin-top: 0;
-}
-
 /* ---------- Follow one request (lab-request.html) ---------- */
 .trace {
     height: 800vh;
@@ -242,11 +233,6 @@
     .stop aside {
         display: none;
     }
-}
-
-/* ---------- Page head shared by the lab pages that are not pinned drawings ---------- */
-.lab-head {
-    padding-top: 70px;
 }
 
 /* ---------- Approve the plan (lab-approve.html) ---------- */
@@ -549,10 +535,6 @@
 }
 
 @media (max-width: 760px) {
-    .lab-head {
-        padding-top: 36px;
-    }
-
     .ap-tabs {
         gap: 20px;
         font-size: 16px;

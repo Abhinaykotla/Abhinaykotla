@@ -206,10 +206,6 @@
     font-size: 22px;
 }
 
-.soon .t,
-.soon .d {
-    color: var(--muted);
-}
 
 @media (max-width: 760px) {
     .name {

@@ -327,6 +327,25 @@ a.plain:hover {
     color: var(--muted);
 }
 
+/* A row for something not out yet, such as a post that is coming soon. */
+.soon .t,
+.soon .d {
+    color: var(--muted);
+}
+
+/* Inner pages (Lab, Writing): the head sits lower, and the footer is only the links row. */
+.page-head {
+    padding-top: 70px;
+}
+
+.end.end-links {
+    padding-top: 80px;
+}
+
+.end.end-links .ft {
+    margin-top: 0;
+}
+
 /* ---------- Web and terminal views ---------- */
 .web-interface {
     display: none;
@@ -409,6 +428,10 @@ a.plain:hover {
     .lab .go {
         grid-column: 1 / 5;
         justify-self: start;
+    }
+
+    .page-head {
+        padding-top: 36px;
     }
 
     .end .mail {
