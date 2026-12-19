@@ -1,98 +1,51 @@
-// Projects and Technical Work
+// Projects, strongest first. The terminal's `project <name>` command reads this list too.
+// `lab` names a Lab piece (js/data/lab.js) where the project can be tried.
 const projectsData = [
     {
-        title: "Edge- and Color-Aware Adversarial Image Inpainting",
-        description: "Developed a dual-GAN image inpainting model that integrates edge and color guidance for semantically coherent and photorealistic reconstructions. Achieved a 7% reduction in perceptual loss on CelebA and Places2 benchmarks.",
-        technologies: ["Python", "GANs", "Deep Learning", "Computer Vision"],
-        category: "ai-ml",
-        featured: true,
-        github: "https://github.com/Abhinaykotla/EdgeConnect_Plus_Inpainting_with_Edge_and_Color_Guidance",
-        image: "js/data/images/projects/image-inpainting.png",
-        details: "7% reduction in perceptual loss on CelebA and Places2."
+        title: "FinAI",
+        kind: "Co-founded",
+        description: "A multi-agent AI assistant for personal investing. It analyzes a portfolio's performance and diversification, flags lagging holdings and explains why, scores risk from news sentiment with fake-news detection, and compares holdings against the S&P 500.",
+        technologies: ["Python", "OpenAI API", "Multi-agent systems", "Plaid", "Streamlit"],
+        github: "https://github.com/FinaiWorld"
     },
     {
-        title: "Emotionally Intelligent Chatbot",
-        description: "Built a multimodal chatbot capable of interpreting user sentiment via voice and facial cues. Integrated real-time emotion recognition and transformer-based language models to improve user engagement.",
-        technologies: ["Python", "NLP", "Hugging Face Transformers", "TensorFlow", "PyTorch"],
-        category: "ai-ml",
-        featured: true,
-        github: "<placeholder>",
-        image: "js/data/images/projects/emotion-chatbot.jpg",
-        details: "Real-time emotion recognition, multimodal input."
+        title: "Tudu",
+        kind: "Co-founded",
+        description: "An AI task planner that turns plain notes into scheduled tasks, with nearby stores and directions from Google Maps, price comparison, GPT suggestions for plans and trips, group sharing and smart reminders.",
+        technologies: ["Django REST", "React", "React Native", "PostgreSQL", "GPT API", "Azure", "GCP"]
     },
     {
-        title: "News Summarization using T5 Transformer",
-        description: "Developed a T5-based abstractive text summarization system. Achieved ROUGE-1: 0.532, ROUGE-2: 0.351, ROUGE-L: 0.427 and cosine similarity of 0.80, highlighting improved semantic retention and summary coherence.",
-        technologies: ["Python", "T5", "NLP", "Transformers"],
-        category: "ai-ml",
-        featured: true,
-        github: "https://github.com/Abhinaykotla/news-summarization-T5-Transformer",
-        image: "js/data/images/projects/news-summarization.jpg",
-        details: "ROUGE-1: 0.532, ROUGE-2: 0.351, ROUGE-L: 0.427, cosine: 0.80."
-    },
-    {
-        title: "Efficient Computer Vision Models with Knowledge Distillation",
-        description: "Created a modular CNN architecture for image classification using student–teacher knowledge distillation. Compressed a 669MB teacher model to a 6.5MB student (99% smaller) while maintaining 97% accuracy on the Intel Image Classification dataset via residual pruning and quantized training (FP16, FP8).",
-        technologies: ["Python", "CNNs", "Quantization", "PyTorch"],
-        category: "ai-ml",
-        featured: true,
+        title: "Knowledge distillation for vision",
+        kind: "ML research",
+        description: "Shrank a 669 MB teacher CNN to a 6.5 MB student, 99% smaller, while keeping 97% accuracy, using residual pruning and quantized training in FP16 and FP8.",
+        technologies: ["PyTorch", "CNNs", "Quantization"],
         github: "https://github.com/Abhinaykotla/Knowledge_Distilation_for_Smaller_Models_in_CV",
-        image: "js/data/images/projects/knowledge-distillation.jpg",
-        details: "669MB → 6.5MB, 97% accuracy, quantized training."
+        lab: "shrink"
     },
     {
-        title: "FinAI – AI-Powered Personal Finance Assistant",
-        description: "Built an AI-driven finance assistant using Plaid-integrated transaction data for automated expense tracking, budgeting, and personalized insights. Applied LLM-based news summarization and sentiment analysis to contextualize financial behavior with real-world market signals. Designed a multi-agent system where specialized agents analyze spending patterns, predict budgets, and generate actionable financial recommendations.",
-        technologies: ["Python", "LLMs", "OpenAI API", "Streamlit", "Plaid", "Multi-Agent Systems", "NLP"],
-        category: "ai-ml",
-        featured: true,
-        github: "https://github.com/FinaiWorld",
-        image: "js/data/images/projects/finai.png",
-        details: "AI-powered finance management with multi-agent system, sentiment analysis, and Plaid integration."
+        title: "EdgeConnect+ image inpainting",
+        kind: "ML research",
+        description: "A dual-GAN inpainting model guided by edge and color priors that cut perceptual loss 7% on CelebA and Places2.",
+        technologies: ["PyTorch", "GANs", "Computer vision"],
+        github: "https://github.com/Abhinaykotla/EdgeConnect_Plus_Inpainting_with_Edge_and_Color_Guidance",
+        post: "blog-post.html?slug=edgeconnect-plus-inpainting"
     },
     {
-        title: "Voice-Based Gender Recognition System",
-        description: "Trained classical ML models (RFC, SVM, KNN, etc.) on 32k voice samples using 14 acoustic features. Achieved 98.5% accuracy with Random Forest Classifier. Integrated into a call center workflow for pre-call user profiling.",
-        technologies: ["Python", "scikit-learn", "ML"],
-        category: "ai-ml",
-        featured: false,
-        github: "https://github.com/Abhinaykotla/Gender-recognisition-voice",
-        image: "js/data/images/projects/voice-recognition.jpg",
-        details: "98.5% accuracy, RFC, SVM, KNN, 32k samples."
+        title: "TutorConnect",
+        kind: "Team lead",
+        description: "A student and tutor platform with an AI study assistant, real-time chat, task management, and JWT auth with rate limiting. I wrote 181 of the team's 198 commits.",
+        technologies: ["React", "Node.js", "Express", "PostgreSQL", "Socket.io", "Groq"],
+        github: "https://github.com/Abhinaykotla/Tutor_Connect_Group2"
     },
     {
-        title: "Road Surface Analysis and Classification",
-        description: "Built a GUI-driven machine learning tool for road quality assessment. Trained on 3,500 samples to classify surface defects and life span predictions to aid in predictive maintenance planning.",
-        technologies: ["Python", "scikit-learn", "Qt Designer"],
-        category: "ai-ml",
-        featured: false,
-        github: "https://github.com/Abhinaykotla/Road-Surface-Analysis-and-classification",
-        image: "js/data/images/projects/road-analysis.jpg",
-        details: "GUI, 3,500 samples, predictive maintenance."
-    },
-    {
-        title: "TuneParams.ai Community Platform",
-        description: "Built a comprehensive web-based community forum platform for AI/ML discussions. Features user authentication, thread/reply system, real-time interactions, admin dashboard, and public read access. Implemented responsive design with Firebase backend for scalable user management.",
-        technologies: ["React", "Firebase", "Firestore", "CSS3", "JavaScript", "React Router", "Context API"],
-        category: "web",
-        featured: true,
-        github: "https://github.com/TuneParams-ai/platform-frontend",
-        image: "js/data/images/projects/tpai.png",
-        details: "Full-stack forum platform, Firebase Auth, admin dashboard, responsive design."
-    },
-    {
-        title: "Saintechinc Website",
-        description: "Fully responsive business website built with modern web technologies. Features include responsive design, SEO optimization, and secure hosting.",
-        technologies: ["React", "Next.js", "Node.js", "CSS3", "JavaScript"],
-        category: "web",
-        featured: false,
-        github: "https://github.com/abhinaykotla/saintechinc-website",
-        image: "js/data/images/projects/saintechinc.jpg",
-        details: "Complete end-to-end web development project with ongoing maintenance."
+        title: "TuneParams.ai",
+        kind: "Sole developer",
+        description: "A paid AI and ML course platform built end to end: course catalog with live seat counts, PayPal checkout with automatic enrollment, coupons, receipts, a community forum and an admin dashboard.",
+        technologies: ["React", "Firebase", "Firestore", "PayPal"],
+        github: "https://github.com/TuneParams-ai/platform-frontend"
     }
 ];
 
-// Export for both browser and Node.js
 if (typeof window !== 'undefined') {
     window.projectsData = projectsData;
 }

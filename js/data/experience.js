@@ -1,61 +1,122 @@
-// Work Experience and Professional History
+// Work history, newest first. The current role groups its bullets by theme.
+// `id` is the anchor the career map links to (js/data/map.js), `years` is the short label in the Work index,
+// `summary` is what shows before the details are opened, and `lab` lists Lab pieces (js/data/lab.js) to try.
 const experienceData = [
     {
-        title: "ML Engineer – AI Support Operations",
-        company: "UT Arlington OIT",
-        period: "Sep 2024 – Present",
-        location: "Arlington, TX",
-        type: "Full-time",
-        description: "Built an AI-powered IT support assistant using Python, NLP, and LLM-based responses for query resolution. Reduced ticket resolution time by 18% using intent detection, retrieval-grounded answers, and ServiceNow integration. Developed automation scripts and internal tools to streamline IT workflows and operational reporting.",
-        technologies: ["Python", "NLP", "LLM", "Machine Learning", "AI", "ServiceNow", "Automation"],
-        category: "work"
+        role: "Founding Engineer",
+        company: "Anthum Inc. (General Creative)",
+        dates: "Feb 2026 - Present",
+        id: "anthum",
+        years: "2026 to now",
+        summary: "Built the AI generation studio from scratch, the Co-pilot agent that asks before any paid run, and an MCP server for outside AI assistants. 394 merged PRs in ten months, with Claude Code and Codex writing the code.",
+        lab: ["request", "approve"],
+        type: "Full-time, remote",
+        context: "An AI creator platform with about 10,700 users: Anthum, where creators make AI images, video and audio, and General Creative, where brands run creator video ad campaigns.",
+        groups: [
+            {
+                heading: "AI generation studio",
+                bullets: [
+                    "Built the studio from scratch: a node-based canvas and a multi-track video editor, with 7 AI providers behind one API, running 15,000 to 20,000 generations a month.",
+                    "Added the Co-pilot, an AI agent with memory and tool calling that asks the user to approve a plan before any paid run. A spend ledger reserves and settles each paid call, so overlapping runs can't overspend.",
+                    "Shipped an MCP server so outside AI assistants can act on a creator's account, with spend caps, consent and audit records."
+                ]
+            },
+            {
+                heading: "AI-native delivery",
+                bullets: [
+                    "Led design and review for 394 merged PRs in ten months, with Claude Code and Codex writing the code. Every merge passes CI, type checks and about 7,450 unit tests.",
+                    "Wrote the instructions and skills our coding agents follow, an indexed knowledge base they document into, and an hourly job that drafts a PR for each bug report."
+                ]
+            },
+            {
+                heading: "Brand campaigns and payments",
+                bullets: [
+                    "Built ad attribution and creator pay: Meta Conversions API tracking per creator video, payouts by CPC, CPM, order or sales share, and daily settlement.",
+                    "Built credit subscriptions and Stripe billing, with every event processed exactly once and every refund and payout safe to retry."
+                ]
+            },
+            {
+                heading: "Performance and security",
+                bullets: [
+                    "Async submits cut video submit time from up to 48s to 610ms, moving media to Cloudflare R2 cut 1.2 MB from every creator page, and removing one health check freed 48% of database time.",
+                    "Audited Postgres access and row-level security across the app, with CI gates that block regressions."
+                ]
+            }
+        ],
+        tags: ["AI agents", "MCP", "TypeScript", "React", "PostgreSQL", "Supabase", "Stripe", "Claude Code"]
     },
     {
-        title: "OIT Tech Support",
-        company: "UT Arlington Office of Information Technology",
-        period: "Aug 2024 - Sep 2024",
-        location: "Arlington, TX",
-        type: "Full-time",
-        description: "Supported ~5,000+ users, resolving hardware, software, and network issues in Linux, macOS, and Windows systems. Documented IT workflows and created knowledge-base SOPs, reducing ticket escalations by 20%. Assisted in device imaging, switch configurations, and network maintenance across campus labs.",
-        technologies: ["Linux", "macOS", "Windows", "Technical Documentation", "IT Support", "System Administration"],
-        category: "work"
+        role: "Co-Founder",
+        company: "FinAI and Tudu",
+        dates: "May 2024 - Jan 2026",
+        id: "founder",
+        years: "2024 to 2026",
+        type: "Part-time",
+        bullets: [
+            "Co-founded FinAI, a multi-agent finance app that benchmarks holdings, scores risk from news and tracks spending through Plaid.",
+            "Co-built Tudu, an AI task planner that turns plain notes into scheduled tasks."
+        ],
+        tags: ["Multi-agent systems", "OpenAI API", "Plaid", "Django REST", "React Native"]
     },
-
     {
-        title: "Full Stack Developer",
-        company: "Saintechinc",
-        period: "Aug 2022 – Nov 2023",
-        location: "Remote",
-        type: "Full-time",
-        description: "Built and deployed a production-ready full-stack application using React, Node.js, and REST APIs. Implemented secure authentication, role-based access control, and scalable backend services. Delivered 99.9% uptime through modular architecture and optimized deployment pipelines.",
-        technologies: ["React", "Node.js", "REST APIs", "Authentication", "RBAC", "Backend Services", "Deployment"],
-        category: "work"
+        role: "Graduate Research Assistant",
+        company: "UT Arlington, IT Operations",
+        dates: "Aug 2024 - Dec 2025",
+        id: "uta-ra",
+        years: "2024 to 2025",
+        type: "Part-time",
+        bullets: [
+            "Built a ServiceNow support assistant that answers from knowledge articles with RAG; ticket resolution time fell 18%."
+        ],
+        tags: ["RAG", "Python", "ServiceNow"]
     },
-
     {
-        title: "Machine Learning Engineer",
+        role: "AI Engineer",
+        company: "Saintech Solutions LLC",
+        dates: "Aug 2022 - Dec 2023",
+        id: "saintech",
+        years: "2022 to 2023",
+        type: "Remote",
+        bullets: [
+            "First technical hire: built the company's AI features and full-stack apps from scratch to production."
+        ],
+        tags: ["React", "Next.js", "Node.js"]
+    },
+    {
+        role: "Full Stack Engineer",
+        company: "HA Talent Tech",
+        dates: "Jan 2021 - Aug 2022",
+        id: "hatalent",
+        years: "2021 to 2022",
+        bullets: [
+            "Built and deployed a full-stack app with secure auth and role-based access control."
+        ],
+        tags: ["React", "Node.js", "REST APIs"]
+    },
+    {
+        role: "Machine Learning Engineer Intern",
+        company: "SmartKnower",
+        dates: "Jul 2020 - Dec 2020",
+        id: "smartknower",
+        years: "2020",
+        bullets: [
+            "Trained course recommendation models for 10,000+ learners, lifting engagement 23%."
+        ],
+        tags: ["Machine learning", "scikit-learn"]
+    },
+    {
+        role: "ML Engineer Intern",
         company: "1StopAI",
-        period: "Nov 2021 – Jan 2022",
-        location: "Remote",
-        type: "Internship",
-        description: "Developed and deployed ML models for emotion and gender detection in customer support audio streams. Optimized inference pipelines to improve routing accuracy and real-time response efficiency. Engineered audio feature extraction and model evaluation workflows for production deployment.",
-        technologies: ["Python", "Machine Learning", "Audio Processing", "Feature Engineering", "ML Deployment", "Model Optimization"],
-        category: "internship"
-    },
-
-    {
-        title: "ML Content Developer",
-        company: "SmartKnowers",
-        period: "Jun 2022 - Jul 2022",
-        location: "Remote",
-        type: "Internship",
-        description: "Designed ML learning modules on model evaluation, data pipelines, and cloud deployment. Delivered interactive Jupyter notebooks and exercises that increased course engagement by 30%.",
-        technologies: ["Machine Learning", "Jupyter", "Content Creation", "Cloud Deployment", "Data Pipelines"],
-        category: "internship"
+        dates: "Jan 2020 - Jun 2020",
+        id: "onestopai",
+        years: "2020",
+        bullets: [
+            "Deployed emotion detection models on support-call audio, tuned for real-time call routing."
+        ],
+        tags: ["Audio ML", "Python"]
     }
 ];
 
-// Export for both browser and Node.js
 if (typeof window !== 'undefined') {
     window.experienceData = experienceData;
 }

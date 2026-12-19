@@ -46,7 +46,6 @@ class CLIInterface {
         this.setupMobileKeyboard();
         this.setupTouchScrolling();
         this.setupMobileCommandShortcuts();
-        this.adjustForMobile();
     }
 
     setupMobileKeyboard() {
@@ -97,34 +96,12 @@ class CLIInterface {
         }
     }
 
-    adjustForMobile() {
-        // Adjust terminal height for mobile viewports
-        const adjustHeight = () => {
-            if (window.innerWidth <= 768) {
-                const terminal = document.querySelector('.terminal');
-                const availableHeight = window.innerHeight - 20; // Account for padding
-                if (terminal) {
-                    terminal.style.height = `${availableHeight}px`;
-                }
-            }
-        };
-
-        adjustHeight();
-        window.addEventListener('resize', adjustHeight);
-        window.addEventListener('orientationchange', () => {
-            setTimeout(adjustHeight, 100); // Delay for orientation change
-        });
-    }
-
     addMobileHelperMessage() {
         if (this.terminalContent) {
             const helperLine = document.createElement('div');
             helperLine.className = 'terminal-line mobile-helper';
             helperLine.innerHTML = `
-                <span class="prompt">📱</span>
-                <span class="terminal-text" style="color: var(--accent-secondary);">
-                    Mobile tip: Type 'help' for commands, or use the shortcuts below
-                </span>
+                <span class="terminal-text">Type 'help' for commands, or use the shortcuts below.</span>
             `;
             this.terminalContent.appendChild(helperLine);
         }
@@ -134,7 +111,7 @@ class CLIInterface {
         const commandBar = document.createElement('div');
         commandBar.className = 'mobile-command-bar';
 
-        const commands = ['help', 'about', 'skills', 'projects', 'resume', 'contact', 'clear'];
+        const commands = ['help', 'about', 'guardrails', 'projects', 'resume', 'contact', 'clear'];
 
         commands.forEach(cmd => {
             const btn = document.createElement('button');
@@ -145,14 +122,6 @@ class CLIInterface {
                 this.terminalInput.value = cmd;
                 this.processCommand(cmd);
                 this.terminalInput.value = '';
-            });
-
-            btn.addEventListener('touchstart', () => {
-                btn.style.transform = 'scale(0.95)';
-            });
-
-            btn.addEventListener('touchend', () => {
-                btn.style.transform = 'scale(1)';
             });
 
             commandBar.appendChild(btn);
@@ -172,31 +141,9 @@ class CLIInterface {
     }
 
     setupTerminalButtons() {
-        // Close button - switch back to web view
         const closeBtn = document.querySelector('.btn-close');
         if (closeBtn) {
-            closeBtn.addEventListener('click', () => {
-                // Use the portfolio app's view toggle functionality
-                if (window.portfolioApp && typeof window.portfolioApp.toggleView === 'function') {
-                    window.portfolioApp.toggleView();
-                } else if (window.app && typeof window.app.toggleView === 'function') {
-                    window.app.toggleView();
-                } else {
-                    // Fallback: manually toggle views
-                    const webInterface = document.getElementById('web-interface');
-                    const cliInterface = document.getElementById('cli-interface');
-
-                    if (webInterface && cliInterface) {
-                        webInterface.classList.add('active');
-                        cliInterface.classList.remove('active');
-
-                        // Update current view state
-                        if (window.portfolioApp) {
-                            window.portfolioApp.currentView = 'web';
-                        }
-                    }
-                }
-            });
+            closeBtn.addEventListener('click', () => window.app && window.app.showView('web'));
         }
     }
 
@@ -250,14 +197,8 @@ class CLIInterface {
         if (!this.terminalContent) return;
 
         const welcomeLines = [
-            '',
-            '╔══════════════════════════════════════════════════════════════╗',
-            '║              Welcome to Abhinay Kotla\'s Portfolio            ║',
-            '║                     Interactive Terminal                      ║',
-            '╚══════════════════════════════════════════════════════════════╝',
-            '',
-            'System initialized successfully.',
-            'Type \'help\' to see available commands.',
+            'Abhinay Kotla. Founding Engineer | AI Agents and Guardrails.',
+            'Type \'help\' to see what you can ask.',
             ''
         ];
 
@@ -327,20 +268,12 @@ class CLIInterface {
 
         if (project) {
             const response = `
-Project: ${project.title}
+Project: ${project.title} (${project.kind})
 
-Description: ${project.description}
+${project.description}
 
-Technologies: ${project.technologies.join(', ')}
-
-Category: ${project.category.toUpperCase()}
-
-Status: ${project.featured ? 'Featured Project' : 'Portfolio Project'}
-
-${project.details ? '\nDetails: ' + project.details : ''}
-
-Links:
-• GitHub: ${project.github}
+Tech: ${project.technologies.join(', ')}
+${project.github ? '\nCode: ' + project.github : ''}${project.post ? '\nWrite-up: ' + project.post : ''}
 
 Type 'projects' to see all projects.`;
 
@@ -373,7 +306,7 @@ Type 'projects' to see all projects.`;
             link.click();
             document.body.removeChild(link);
 
-            this.addSuccess('✅ Resume download initiated successfully!');
+            this.addSuccess('Resume download started.');
         }, 1000);
     }
 
@@ -517,7 +450,7 @@ Type 'projects' to see all projects.`;
 
             // Easter eggs
             if (command === 'whoami') {
-                this.addResponse('abhinay - AI/ML Engineer & Researcher');
+                this.addResponse('abhinay: founding engineer, AI agents and guardrails');
                 return;
             }
 
@@ -527,15 +460,17 @@ Type 'projects' to see all projects.`;
             }
 
             if (command === 'ls' || command === 'ls -la') {
-                this.addResponse(`total 42
-drwxr-xr-x  8 abhinay abhinay  256 Dec 20 2024 .
-drwxr-xr-x  3 root    root     96  Dec 20 2024 ..
--rw-r--r--  1 abhinay abhinay 1337 Dec 20 2024 about.txt
--rw-r--r--  1 abhinay abhinay 2048 Dec 20 2024 projects.json
--rw-r--r--  1 abhinay abhinay  512 Dec 20 2024 skills.md
--rw-r--r--  1 abhinay abhinay  256 Dec 20 2024 contact.txt
-drwxr-xr-x  2 abhinay abhinay  128 Dec 20 2024 experience/
-drwxr-xr-x  2 abhinay abhinay   64 Dec 20 2024 blog/`);
+                this.addResponse(`total 9
+-rw-r--r--  1 abhinay abhinay  1337 Dec 18 2026 about.txt
+-rw-r--r--  1 abhinay abhinay   394 Dec 18 2026 guardrails.md
+drwxr-xr-x  2 abhinay abhinay   128 Dec 18 2026 experience/
+-rw-r--r--  1 abhinay abhinay  2048 Dec 18 2026 projects.json
+-rw-r--r--  1 abhinay abhinay   512 Dec 18 2026 skills.md
+drwxr-xr-x  2 abhinay abhinay    64 Dec 18 2026 blog/
+-rw-r--r--  1 abhinay abhinay   256 Dec 18 2026 contact.txt
+-rw-r--r--  1 abhinay abhinay 41302 Dec 18 2026 resume.pdf
+
+Each name is a command: try 'guardrails' or 'experience'.`);
                 return;
             }
 
@@ -568,18 +503,16 @@ drwxr-xr-x  2 abhinay abhinay   64 Dec 20 2024 blog/`);
             }
 
             if (command === 'sudo make coffee') {
-                this.addResponse('☕ Coffee is brewing... Please wait.');
+                this.addResponse('Coffee is brewing. Please wait.');
                 setTimeout(() => {
-                    this.addSuccess('☕ Your coffee is ready! Enjoy coding!');
+                    this.addSuccess('Your coffee is ready.');
                 }, 2000);
                 return;
             }
 
             if (command === 'exit' || command === 'quit') {
                 this.addResponse('Goodbye! Thanks for visiting my portfolio.');
-                setTimeout(() => {
-                    document.getElementById('toggle-view').click();
-                }, 1000);
+                setTimeout(() => window.app && window.app.showView('web'), 1000);
                 return;
             }
 

@@ -4,235 +4,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog - Abhinay Kotla</title>
-    <link rel="stylesheet" href="css/main.css?v=12">
-    <link rel="stylesheet" href="css/pages/blog.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <title>Writing | Abhinay Kotla</title>
+    <meta name="description" content="Notes by Abhinay Kotla on AI agents, machine learning and the things he builds.">
+    <meta name="theme-color" content="#0c0c0b">
+    <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/main.css?v=34">
+    <link rel="stylesheet" href="css/pages/blog.css?v=3">
 </head>
 
 <body>
-    <!-- View Toggle -->
-    <div class="view-toggle">
-        <button id="toggle-view" class="toggle-btn" title="Switch to DEV Mode"
-            aria-label="Switch to Developer CLI Mode">
-            <i class="fas fa-terminal" aria-hidden="true"></i>
-            <span>Dev Mode</span>
-        </button>
-    </div>
-
-    <!-- Standard Web Interface -->
-    <div id="web-interface" class="web-interface active">
-        <!-- Navigation -->
-        <nav class="navbar">
-            <div class="nav-container">
-                <div class="nav-brand">
-                    <a href="index.html" class="brand-link">Abhinay Kotla</a>
-                    <span class="brand-subtitle">GRA at UTA | Machine Learning Enthusiast | Creative Problem Solver |
-                        MSCS @ UT Arlington</span>
-                </div>
-
-                <!-- Mobile/Tablet Controls -->
-                <div class="nav-controls">
-                    <button id="toggle-view-mobile" class="toggle-btn mobile-toggle" title="Switch to DEV Mode"
-                        aria-label="Switch to Developer CLI Mode">
-                        <i class="fas fa-terminal" aria-hidden="true"></i>
-                        <span>Dev Mode</span>
-                    </button>
-
-                    <!-- Hamburger Menu Button -->
-                    <button class="hamburger" id="hamburger-menu" aria-label="Toggle navigation menu">
-                        <span class="hamburger-line"></span>
-                        <span class="hamburger-line"></span>
-                        <span class="hamburger-line"></span>
-                    </button>
-                </div>
-
-                <!-- Navigation Menu -->
-                <ul class="nav-menu" id="nav-menu">
-                    <li class="nav-item">
-                        <a href="index.html#about" class="nav-link">About</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="index.html#skills" class="nav-link">Skills</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="index.html#experience" class="nav-link">Experience</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="index.html#projects" class="nav-link">Projects</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="blog.html" class="nav-link active">Blog</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="index.html#contact" class="nav-link">Contact</a>
-                    </li>
-                </ul>
-            </div>
-        </nav>
-
-        <!-- Blog Header -->
-        <section class="blog-header">
-            <div class="container">
-                <h1 class="page-title">My Blog</h1>
-                <p class="page-subtitle">This page is still under construction.</p>
-                <p class="page-subtitle">I share my thoughts and experiences on AI, machine learning, and technology in
-                    these
-                    blogs.
-                    Expect deep dives into technical topics, practical tutorials, and insights from my
-                    research.</p>
-            </div>
-        </section>
-
-        <!-- Blog Content -->
-        <section class="blog-main">
-            <div class="container">
-                <div class="blog-layout">
-                    <!-- Blog Posts -->
-                    <main class="blog-posts">
-                        <!-- Blog posts will be dynamically loaded here -->
-                    </main>
-
-                    <!-- Sidebar -->
-                    <aside class="blog-sidebar">
-                        <!-- Categories -->
-                        <div class="sidebar-section">
-                            <h3 class="sidebar-title">Categories</h3>
-                            <ul class="category-list">
-                                <!-- Categories will be dynamically loaded here -->
-                            </ul>
-                        </div>
-
-                        <!-- Recent Posts -->
-                        <div class="sidebar-section">
-                            <h3 class="sidebar-title">Recent Posts</h3>
-                            <div class="recent-posts">
-                                <!-- Recent posts will be dynamically loaded here -->
-                            </div>
-                        </div>
-
-                        <!-- Newsletter -->
-                        <div class="sidebar-section">
-                            <h3 class="sidebar-title">Stay Updated</h3>
-                            <p class="sidebar-text">Get notified when I publish new posts</p>
-                            <form class="newsletter-form">
-                                <input type="email" placeholder="Your email" class="newsletter-input" required>
-                                <button type="submit" class="newsletter-btn">Subscribe</button>
-                            </form>
-                        </div>
-
-                        <!-- Tags Cloud -->
-                        <div class="sidebar-section">
-                            <h3 class="sidebar-title">Popular Tags</h3>
-                            <div class="tags-cloud">
-                                <!-- Tags will be dynamically loaded here -->
-                            </div>
-                        </div>
-                    </aside>
-                </div>
-            </div>
-        </section>
-    </div> <!-- End web-interface -->
-
-    <!-- CLI Interface -->
-    <div id="cli-interface" class="cli-interface">
-        <div class="terminal">
-            <div class="terminal-header">
-                <div class="terminal-buttons">
-                    <span class="btn-close"></span>
-                </div>
-                <div class="terminal-title">abhinay@portfolio:~</div>
-            </div>
-            <div class="terminal-body">
-                <div class="terminal-content" id="terminal-content">
-                    <div class="terminal-line">
-                        <span class="prompt">abhinay@portfolio:~$</span>
-                        <span class="terminal-text">Welcome to Abhinay Kotla's interactive portfolio!</span>
-                    </div>
-                    <div class="terminal-line">
-                        <span class="prompt">abhinay@portfolio:~$</span>
-                        <span class="terminal-text">Type 'help' to see available commands.</span>
-                    </div>
-                </div>
-                <div class="terminal-input-line">
-                    <span class="prompt">abhinay@portfolio:~$</span>
-                    <input type="text" id="terminal-input" class="terminal-input" autofocus>
-                    <span class="cursor">|</span>
-                </div>
-            </div>
+    <header class="bar">
+        <div class="wrap">
+            <a href="index.html">Abhinay Kotla</a>
+            <nav aria-label="Main">
+                <a href="index.html#work">Work</a>
+                <a href="index.html#lab">Lab</a>
+                <a class="wide-only" href="index.html#projects">Projects</a>
+                <a href="blog.html" class="active">Writing</a>
+                <a class="js-resume" href="js/data/Abhinay_s_CV.pdf" download="Abhinay_Kotla_Resume.pdf">Resume</a>
+                <a class="wide-only" href="index.html#contact">Contact</a>
+            </nav>
         </div>
-    </div>
+    </header>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <p>&copy; 2025 Abhinay Kotla. All rights reserved.</p>
-                <p>Built with modern web technologies and lots of ☕</p>
-            </div>
+    <main class="wrap">
+        <div class="sh grid page-head">
+            <h1 class="display">Writing</h1>
+            <p>Notes on AI agents, machine learning and the things I build. More posts are coming soon.</p>
+        </div>
+        <div id="writing-rows"></div>
+    </main>
+
+    <footer class="end wrap end-links">
+        <div class="ft">
+            <a href="index.html">Back to the home page</a>
+            <nav aria-label="Contact links">
+                <a class="js-resume" href="js/data/Abhinay_s_CV.pdf" download="Abhinay_Kotla_Resume.pdf">Resume (PDF)</a>
+                <a href="mailto:abhinaykotla@gmail.com">Email</a>
+                <a href="https://linkedin.com/in/abhinaykotla" target="_blank" rel="noopener">LinkedIn</a>
+            </nav>
         </div>
     </footer>
 
-    <!-- Scripts -->
-    <!-- Modular Data Files -->
-    <script src="js/data/personal.js"></script>
-    <script src="js/data/education.js"></script>
-    <script src="js/data/skills.js"></script>
-    <script src="js/data/experience.js"></script>
-    <script src="js/data/projects.js"></script>
-    <script src="js/data/blog.js"></script>
-    <script src="js/data/cli.js"></script>
-    <script src="js/data-loader.js"></script>
-    <script src="js/blog-new.js"></script>
-    <script src="js/web-interface.js?v=12"></script>
-    <script src="js/cli-interface.js?v=10"></script>
-    <script src="js/main.js"></script>
-
-    <script>
-        // Initialize the portfolio app for blog page
-        window.addEventListener('DOMContentLoaded', function () {
-            let isInitialized = false;
-            let blogPageInstance = null;
-
-            // Function to initialize the app once everything is ready
-            function initializeBlogApp() {
-                if (isInitialized) return;
-
-                if (window.portfolioData && window.PortfolioApp) {
-                    console.log('Initializing blog app with portfolio data');
-                    isInitialized = true;
-                    window.portfolioApp = new PortfolioApp();
-
-                    // Initialize the BlogPage after a small delay to ensure all data is loaded
-                    setTimeout(() => {
-                        if (window.blogData && window.blogHelpers) {
-                            console.log('Initializing BlogPage with blog data');
-                            blogPageInstance = new BlogPage();
-                        }
-                    }, 100);
-                } else {
-                    console.log('Waiting for portfolio data and PortfolioApp...');
-                    // Use exponential backoff to reduce console spam
-                    setTimeout(initializeBlogApp, 200);
-                }
-            }
-
-            // Listen for data loaded event (primary method)
-            window.addEventListener('portfolioDataLoaded', function (event) {
-                console.log('Portfolio data loaded for blog page:', event.detail);
-                // Small delay to ensure PortfolioApp class is available
-                setTimeout(initializeBlogApp, 50);
-            });
-
-            // Fallback: Start initialization attempt
-            setTimeout(initializeBlogApp, 100);
-        });
-    </script>
+    <script src="js/data/blog.js?v=22"></script>
+    <script src="js/blog.js?v=1"></script>
+    <script src="js/main.js?v=31"></script>
 </body>
 
 </html>

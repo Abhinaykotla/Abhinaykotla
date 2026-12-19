@@ -16,44 +16,87 @@ recruiters and hiring managers:
 Static vanilla HTML/CSS/JS: no build step, no package.json, no framework, no tests. Run locally
 with `python serve.py` on http://localhost:8000 (it also forces PDFs to download).
 
+### Look
+
+Near-black page, one typeface, thin line drawings, one yellow accent. That is the whole kit:
+
+- Archivo, self-hosted as a variable font (`fonts/archivo-latin.woff2`), set in three widths:
+  wide for display (`.display`, `--wide`), normal for text, narrow for labels inside drawings
+  (`--narrow`). Monospace appears only in the terminal and the simulation's audit log.
+- Yellow (`--accent`) marks the one thing to look at or click next. Nothing else is coloured.
+- No icon font, no photos or video in the page chrome, no cards. Content sits in ruled rows.
+- Every page is a `.wrap` (a size container, so display type can use `cqw`) holding a 12-column
+  `.grid` (4 columns under 760px). Shared pieces: `.bar` (top bar), `.sh` (section head), `.row`
+  (index row), `.btn`, `.end` (footer), `.page-head` and `.end-links` for inner pages.
+
 ### Layout
 
-- `index.html`: the main page, holding two views: `#web-interface` and `#cli-interface`, a
-  terminal emulator. Ctrl/Cmd+K swaps them.
+- `index.html`: the home page, holding two views: `#web-interface` and `#cli-interface`, a
+  terminal emulator. Ctrl/Cmd+K swaps them, Esc returns, `index.html#terminal` opens the terminal
+  directly, and any `[data-terminal]` element opens it on click.
+- Home, top to bottom: the name, one intro line, the career map, then Lab, Work, Projects, Stack,
+  Education, Writing and the contact footer. The HTML holds only empty containers.
 - `js/data/`: all content, as `window.<name>Data` globals (`personal`, `education`, `skills`,
-  `experience`, `projects`, `blog`, `cli`), plus `images/` and the resume PDF. Edit content here,
-  not in HTML.
-- `js/data-loader.js` merges the data into `window.portfolioData` (`js/data-patch.js` adds safe
-  accessors and fallbacks over it, loaded by `index.html`); `js/web-interface.js` renders
-  the web view; `js/cli-interface.js` runs the terminal; `js/main.js` runs the app shell,
-  animations and service worker registration.
-- `blog.html` lists posts (script: `js/blog-new.js`). `blog-post.html?slug=<slug>` renders one.
-  Each post is a full HTML string in `js/data/blog.js`, with images in
-  `js/data/images/blog/<slug>/`.
-- `css/main.css` only `@import`s the rest; theme tokens live in `css/variables.css`.
+  `experience`, `projects`, `map`, `lab`, `demo`, `blog`, `cli`), plus `images/`, `video/` and the
+  resume PDF. Edit content here, not in HTML.
+- The career map is an SVG drawn by `js/web-interface.js` from `js/data/map.js`: one stop per
+  role, placed by date, each linking to its row in Work or Education. Time is scaled so "Now" is
+  always the last point. On a phone it scrolls sideways and opens at the right end.
+- The Lab ("try the things I built") is one page per piece. `labData` in `js/data/lab.js` lists
+  the pieces; `js/lab-rows.js` draws them as rows on the home page and under "More in the Lab" on
+  each lab page. A job or project points at its pieces with `lab` in `experience.js` or
+  `projects.js`.
+  - `lab-request.html` + `js/lab-request.js`: "Follow one request", a pinned line drawing that
+    scrolling moves through six stops. The copy is `labRequestData`; the labels inside the drawing
+    are SVG text in the HTML.
+  - `lab-approve.html` + `js/lab-approve.js`: "Approve the plan", the Co-pilot simulation from
+    `js/data/demo.js` (plan approval, spend ledger, audit log, "try to break it"). It is labelled
+    a simulation; keep it that way.
+  - `lab-shrink.html` + `js/lab-shrink.js`: "Shrink a model", two squares drawn to scale from
+    `labShrinkData`.
+  - The terminal is the fourth piece.
+- `js/data-loader.js` merges the data into `window.portfolioData`; `js/web-interface.js` renders
+  the home view from it; `js/cli-interface.js` runs the terminal; `js/main.js` is the shell on
+  every page (view switch, resume download, active nav, service worker).
+- `blog.html` lists posts and `blog-post.html?slug=<slug>` renders one. The posts are in
+  `js/data/blog.js` (each a full HTML string, with images in `js/data/images/blog/<slug>/`) and
+  `js/blog.js` renders both pages.
+- `css/main.css` imports `variables.css` (theme tokens and the font), `base.css` (the shared
+  pieces above) and `components/cli.css`. Page styles are linked on their own:
+  `css/pages/home.css`, `lab.css`, `blog.css`, `resume.css`.
 - `resume.html` is a fallback download page. `serve.py` and `start-server.bat` are local only.
-- Leftover files: `js/blog.js` is empty and `js/data.js` is unused. Leave them unless asked.
+- Leftover files: `js/data.js` is unused, and the blog cover images (the `image` field in
+  `js/data/blog.js`) are no longer shown. Leave them unless asked.
 
 ### Resume
 
 - The LaTeX source lives outside this repo. The owner compiles it to `js/data/Abhinay_s_CV.pdf`
   (renamed from `Abhinay's_CV.pdf` on 2026-10-06). A rename breaks outside links to the old URL
-  and must update every reference: `index.html` (2), `resume.html` (2), `js/web-interface.js`,
-  `js/cli-interface.js`, `sw.js` and `readme.md`.
-- The web buttons fetch the PDF and save it as `Abhinay_Kotla_Resume.pdf`, falling back to
-  `resume.html`. The CLI `resume` command downloads it directly under the same name.
+  and must update every reference: every `.html` page (the Resume links in the top bar and the
+  footer), `js/data/personal.js`, `js/cli-interface.js`, `sw.js` and `readme.md`.
+- The web buttons (any `.js-resume` link, handled in `js/main.js`) fetch the PDF and save it as
+  `Abhinay_Kotla_Resume.pdf`, falling back to `resume.html`. The CLI `resume` command downloads
+  it directly under the same name.
 - To ship a new resume: commit the PDF, bump `CACHE_NAME` in `sw.js`, then push. Without the bump,
   returning visitors keep downloading the old PDF from the service worker cache.
 
 ### Gotchas
 
-- Career facts are hand-copied into five places, and a change must land in all of them:
-  `js/data/*.js`, the CLI strings in `js/data/cli.js` (the CLI does not read the other data
-  files), the subtitle at `index.html:43`, `readme.md`, and the resume PDF.
-- Bump the `?v=NN` on the `<script>`/`<link>` tag of any JS/CSS file you change.
-- `sw.js` serves its precached files first (`index.html`, core JS/CSS, the resume PDF), so
-  returning visitors keep old copies until `CACHE_NAME` is bumped. Bump it whenever one of those
-  changes. Locally, tick "Update on reload" in DevTools before judging a change.
+- Career facts are hand-copied into several places, and a change must land in all of them:
+  `js/data/*.js` (the map stops in `map.js` and the Lab copy in `lab.js` repeat roles, dates and
+  numbers), the CLI strings in `js/data/cli.js` (the CLI reads only those and `projects.js`),
+  `readme.md`, and the resume PDF. A few facts also sit in HTML: the section intros in
+  `index.html` (e.g. "Six roles and two products I co-founded"), the `<meta>` descriptions, and
+  the drawing labels in `lab-request.html`.
+- Public pages (site, README) leave out the exact database-hole counts and the ad spend that
+  the resume carries, the same rule as LinkedIn. No city either: "Remote or Dallas-Fort Worth".
+- Bump the `?v=NN` on the `<script>`/`<link>` tag of any JS/CSS file you change, on every page
+  that loads it. `variables.css`, `base.css` and `cli.css` are imported by `main.css` and have no
+  tag of their own; `CACHE_NAME` covers them.
+- `sw.js` serves its precached files first (`index.html`, `blog.html`, the imported CSS, the
+  font, the resume PDF), so returning visitors keep old copies until `CACHE_NAME` is bumped. Bump
+  it whenever one of those changes. Locally, tick "Update on reload" in DevTools or hard reload
+  before judging a change.
 
 ## Working with me
 

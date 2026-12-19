@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shrink a model | Lab | Abhinay Kotla</title>
+    <meta name="description"
+        content="A 669 MB vision model and its 6.5 MB distilled student, drawn to scale. From Abhinay Kotla's ML research on knowledge distillation.">
+    <meta name="theme-color" content="#0c0c0b">
+    <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/main.css?v=34">
+    <link rel="stylesheet" href="css/pages/lab.css?v=4">
+</head>
+
+<body>
+    <header class="bar">
+        <div class="wrap">
+            <a href="index.html">Abhinay Kotla</a>
+            <nav aria-label="Main">
+                <a href="index.html#work">Work</a>
+                <a href="index.html#lab" class="active">Lab</a>
+                <a class="wide-only" href="index.html#projects">Projects</a>
+                <a href="blog.html">Writing</a>
+                <a class="js-resume" href="js/data/Abhinay_s_CV.pdf" download="Abhinay_Kotla_Resume.pdf">Resume</a>
+                <a class="wide-only" href="index.html#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <div class="sh grid page-head">
+            <h1 class="display">Shrink a model</h1>
+            <p>A large image classifier, distilled into a student that is 99% smaller and still 97% accurate. Switch
+                between them to see the difference at true scale.</p>
+        </div>
+        <div class="shrink" id="shrink-app"></div>
+
+        <section class="section" id="more">
+            <div class="sh grid">
+                <h2 class="display">More in the Lab</h2>
+                <p>Other pieces of my work you can try on this site.</p>
+            </div>
+            <div id="lab-more" data-current="shrink"></div>
+        </section>
+    </main>
+
+    <footer class="end wrap end-links">
+        <div class="ft">
+            <a href="index.html">Back to the home page</a>
+            <nav aria-label="Contact links">
+                <a class="js-resume" href="js/data/Abhinay_s_CV.pdf" download="Abhinay_Kotla_Resume.pdf">Resume (PDF)</a>
+                <a href="mailto:abhinaykotla@gmail.com">Email</a>
+                <a href="https://linkedin.com/in/abhinaykotla" target="_blank" rel="noopener">LinkedIn</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="js/data/lab.js?v=3"></script>
+    <script src="js/lab-rows.js?v=1"></script>
+    <script src="js/lab-shrink.js?v=1"></script>
+    <script src="js/main.js?v=31"></script>
+</body>
+
+</html>

@@ -1,32 +1,13 @@
-// Skills and Technical Competencies
-const skillsData = {
-    "Programming & Core CS": {
-        items: ["Python (Advanced)", "JavaScript", "C++", "Java", "SQL", "Data Structures", "Algorithms", "Systems Design"],
-        category: "technical"
-    },
-    "ML & AI": {
-        items: ["Machine Learning", "Deep Learning", "Generative AI", "LLMs", "NLP", "Computer Vision", "GANs", "Transfer Learning", "Feature Engineering"],
-        category: "technical"
-    },
-    "Frameworks & Tools": {
-        items: ["PyTorch", "TensorFlow", "Keras", "scikit-learn", "OpenCV", "Pandas", "Spark", "Hugging Face Transformers", "Matplotlib"],
-        category: "technical"
-    },
-    "Cloud, DevOps & MLOps": {
-        items: ["AWS", "Azure", "Google Cloud", "Docker", "Kubernetes", "CI/CD", "GitHub Actions", "Model Deployment", "Terraform"],
-        category: "technical"
-    },
-    "Web & Data Engineering": {
-        items: ["React", "Next.js", "Node.js", "REST APIs", "Firebase", "ETL Pipelines", "Kafka Streams", "SQL Optimization", "Hadoop"],
-        category: "technical"
-    },
-    "Leadership & Soft Skills": {
-        items: ["Research & Innovation", "Team Leadership", "Technical Documentation", "Project Management", "Mentoring", "Full-Stack Development"],
-        category: "soft"
-    }
-};
+// Skills by category, in the order the resume lists them.
+const skillsData = [
+    { category: "AI and agents", items: ["AI agents", "Multi-agent systems", "Tool calling", "MCP", "RAG", "Vector databases", "LangGraph", "LangChain", "Prompt engineering", "Model evaluation"] },
+    { category: "AI-assisted delivery", items: ["Claude Code", "Codex", "Agent skills", "CI merge gates", "Row-level security"] },
+    { category: "Languages and data", items: ["Python", "TypeScript", "JavaScript", "SQL", "PostgreSQL", "Supabase"] },
+    { category: "Backend and frontend", items: ["Node.js", "Django", "REST APIs", "React", "Next.js", "React Native", "Stripe"] },
+    { category: "Machine learning", items: ["PyTorch", "TensorFlow", "scikit-learn", "Hugging Face Transformers"] },
+    { category: "Cloud and DevOps", items: ["AWS", "GCP", "Azure", "Docker", "Kubernetes", "GitHub Actions", "OpenTelemetry"] }
+];
 
-// Export for both browser and Node.js
 if (typeof window !== 'undefined') {
     window.skillsData = skillsData;
 }
