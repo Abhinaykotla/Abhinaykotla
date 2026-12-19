@@ -1,61 +1,16 @@
-// Service Worker for Abhinay Kotla Portfolio
-// Basic service worker for offline functionality
+// This site no longer uses a service worker. The old one served saved copies of the pages first,
+// so returning visitors kept seeing an old site. This file stays for the browsers that still have
+// it installed: they pick this up on their next visit, and it removes the old worker and its saved
+// copies, then reloads the open pages so they come from the server.
+// Keep it for as long as an old visitor might come back. Nothing registers it any more.
+self.addEventListener('install', () => self.skipWaiting());
 
-const CACHE_NAME = 'abhinay-portfolio-v7';
-const urlsToCache = [
-    '/',
-    '/index.html',
-    '/blog.html',
-    '/css/main.css',
-    '/css/variables.css',
-    '/css/base.css',
-    '/css/components/cli.css',
-    '/css/pages/home.css',
-    '/fonts/archivo-latin.woff2',
-    '/js/main.js',
-    '/js/data-loader.js',
-    '/js/web-interface.js',
-    '/js/data/Abhinay_s_CV.pdf'
-];
-
-// Install event - cache resources
-self.addEventListener('install', function (event) {
-    event.waitUntil(
-        caches.open(CACHE_NAME)
-            .then(function (cache) {
-                console.log('Opened cache');
-                return cache.addAll(urlsToCache);
-            })
-            .catch(function (error) {
-                console.log('Cache install failed:', error);
-            })
-    );
-});
-
-// Fetch event - serve cached content when offline
-self.addEventListener('fetch', function (event) {
-    event.respondWith(
-        caches.match(event.request)
-            .then(function (response) {
-                // Return cached version or fetch from network
-                return response || fetch(event.request);
-            }
-            )
-    );
-});
-
-// Activate event - cleanup old caches
-self.addEventListener('activate', function (event) {
-    event.waitUntil(
-        caches.keys().then(function (cacheNames) {
-            return Promise.all(
-                cacheNames.map(function (cacheName) {
-                    if (cacheName !== CACHE_NAME) {
-                        console.log('Deleting old cache:', cacheName);
-                        return caches.delete(cacheName);
-                    }
-                })
-            );
-        })
-    );
+self.addEventListener('activate', (event) => {
+    event.waitUntil((async () => {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((key) => caches.delete(key)));
+        await self.registration.unregister();
+        const pages = await self.clients.matchAll({ type: 'window' });
+        pages.forEach((page) => page.navigate(page.url));
+    })());
 });

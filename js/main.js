@@ -1,4 +1,4 @@
-// App shell: web/terminal view switch, resume downloads, active nav link and the service worker.
+// App shell: web/terminal view switch, resume downloads and the active nav link.
 // Pages without a terminal (Writing, the Lab pages) load it too; each part skips what the page doesn't have.
 class PortfolioApp {
     constructor() {
@@ -14,7 +14,6 @@ class PortfolioApp {
         this.setupViewToggle();
         this.setupResumeLinks();
         this.setupActiveNav();
-        this.setupServiceWorker();
     }
 
     showView(view) {
@@ -89,13 +88,6 @@ class PortfolioApp {
         links.forEach(l => {
             const section = document.querySelector(l.getAttribute('href'));
             if (section) observer.observe(section);
-        });
-    }
-
-    setupServiceWorker() {
-        if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
-        window.addEventListener('load', () => {
-            navigator.serviceWorker.register('/sw.js').catch(() => { });
         });
     }
 }

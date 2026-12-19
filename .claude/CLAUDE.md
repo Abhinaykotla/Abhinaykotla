@@ -57,7 +57,7 @@ Near-black page, one typeface, thin line drawings, one yellow accent. That is th
   - The terminal is the fourth piece.
 - `js/data-loader.js` merges the data into `window.portfolioData`; `js/web-interface.js` renders
   the home view from it; `js/cli-interface.js` runs the terminal; `js/main.js` is the shell on
-  every page (view switch, resume download, active nav, service worker).
+  every page (view switch, resume download, active nav).
 - `blog.html` lists posts and `blog-post.html?slug=<slug>` renders one. The posts are in
   `js/data/blog.js` (each a full HTML string, with images in `js/data/images/blog/<slug>/`) and
   `js/blog.js` renders both pages.
@@ -73,12 +73,11 @@ Near-black page, one typeface, thin line drawings, one yellow accent. That is th
 - The LaTeX source lives outside this repo. The owner compiles it to `js/data/Abhinay_s_CV.pdf`
   (renamed from `Abhinay's_CV.pdf` on 2026-10-06). A rename breaks outside links to the old URL
   and must update every reference: every `.html` page (the Resume links in the top bar and the
-  footer), `js/data/personal.js`, `js/cli-interface.js`, `sw.js` and `readme.md`.
+  footer), `js/data/personal.js`, `js/cli-interface.js` and `readme.md`.
 - The web buttons (any `.js-resume` link, handled in `js/main.js`) fetch the PDF and save it as
   `Abhinay_Kotla_Resume.pdf`, falling back to `resume.html`. The CLI `resume` command downloads
   it directly under the same name.
-- To ship a new resume: commit the PDF, bump `CACHE_NAME` in `sw.js`, then push. Without the bump,
-  returning visitors keep downloading the old PDF from the service worker cache.
+- To ship a new resume: commit the PDF and push. Nothing else caches it.
 
 ### Gotchas
 
@@ -92,11 +91,11 @@ Near-black page, one typeface, thin line drawings, one yellow accent. That is th
   the resume carries, the same rule as LinkedIn. No city either: "Remote or Dallas-Fort Worth".
 - Bump the `?v=NN` on the `<script>`/`<link>` tag of any JS/CSS file you change, on every page
   that loads it. `variables.css`, `base.css` and `cli.css` are imported by `main.css` and have no
-  tag of their own; `CACHE_NAME` covers them.
-- `sw.js` serves its precached files first (`index.html`, `blog.html`, the imported CSS, the
-  font, the resume PDF), so returning visitors keep old copies until `CACHE_NAME` is bumped. Bump
-  it whenever one of those changes. Locally, tick "Update on reload" in DevTools or hard reload
-  before judging a change.
+  tag of their own: a browser may reuse them for up to ten minutes (GitHub Pages caching), so hard
+  reload before judging a change to one of them.
+- There is no service worker. `sw.js` is a removal script for browsers that still hold the old
+  one (it cached pages and served them stale): it deletes that cache, unregisters and reloads.
+  Nothing registers it; leave the file in place and do not add caching to it.
 
 ## Working with me
 
