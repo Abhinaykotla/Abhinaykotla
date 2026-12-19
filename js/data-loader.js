@@ -7,6 +7,8 @@
         skills: window.skillsData || [],
         experience: window.experienceData || [],
         projects: window.projectsData || [],
+        cases: window.casesData || [],
+        demo: window.demoData || null,
         blogPosts: window.blogData || [],
         cliCommands: window.cliData || {}
     };

@@ -19,15 +19,22 @@ const personalData = {
         { value: "7,450", label: "unit tests behind every merge" }
     ],
 
-    // The hero card: how one paid agent run moves through the guardrails.
-    agentRun: [
-        { actor: "copilot", text: "Plan ready: 3 video clips and a voiceover" },
-        { actor: "you", text: "Approve plan", tone: "ok" },
-        { actor: "ledger", text: "Reserve credits for this run" },
-        { actor: "agent", text: "Generate across 2 providers" },
-        { actor: "ledger", text: "Settle what ran, release the rest" },
-        { actor: "audit", text: "Logged, within the spend cap", tone: "ok" }
+    // Hero background loop: js/data/video/<name>.webm|.mp4, poster js/data/images/<name>-poster.webp.
+    heroVideo: {
+        name: "hero",
+        caption: "Hero video made with Veo 3.1 in the AI studio I built"
+    },
+
+    // "How this site was built": replayed like a terminal when it scrolls into view.
+    buildLog: [
+        { cmd: "research", text: "Studied standout portfolios and what recruiters skim for" },
+        { cmd: "plan", text: "Picked the concept: show the guardrails, don't describe them" },
+        { cmd: "generate", text: "Hero still on Nano Banana Pro, then an 8s loop on Veo 3.1, in the studio I built" },
+        { cmd: "build", text: "Claude Code wrote the demo, data and styles to my plan" },
+        { cmd: "check", text: "Playwright on desktop and phone: no console errors, no layout shift" },
+        { cmd: "review", text: "Shipped as a pull request, reviewed before merge" }
     ],
+    buildRepo: "https://github.com/Abhinaykotla/Abhinaykotla/pulls?q=is%3Apr",
 
     // How I work.
     pillars: [

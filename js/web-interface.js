@@ -19,24 +19,49 @@
         ? `<ul class="tag-list">${items.map(t => `<li class="tag">${esc(t)}</li>`).join('')}</ul>`
         : '';
     const bullets = (items = []) => `<ul class="bullets">${items.map(b => `<li>${esc(b)}</li>`).join('')}</ul>`;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // A muted looping clip with a poster. Below-the-fold clips load and play only near the viewport.
+    const videoTag = (name, poster, { eager = false } = {}) => `
+        <video class="loop-video" muted loop playsinline ${eager ? 'autoplay preload="auto"' : 'preload="none" data-lazy'}
+            poster="${esc(poster)}" aria-hidden="true">
+            <source src="js/data/video/${esc(name)}.webm" type="video/webm">
+            <source src="js/data/video/${esc(name)}.mp4" type="video/mp4">
+        </video>`;
 
     const socialLinks = `
         <a href="${esc(data.linkedin)}" target="_blank" rel="noopener">${icon('linkedin')} LinkedIn</a>
         <a href="${esc(data.github)}" target="_blank" rel="noopener">${icon('github')} GitHub</a>
         <a href="mailto:${esc(data.email)}">${icon('mail')} ${esc(data.email)}</a>`;
 
-    // Hero. "guardrails" in the pitch gets the accent gradient.
+    // ---------- Hero ----------
     set('hero-status', esc(data.statusShort));
     set('hero-role', esc(data.title));
     set('hero-title', esc(data.pitch).replace('guardrails', '<span class="accent">guardrails</span>'));
     set('hero-summary', esc(data.summary));
     set('hero-links', socialLinks);
-    set('run-steps', (data.agentRun || []).map(step => `
-        <li class="run-step${step.tone === 'ok' ? ' ok' : ''}">
-            <span class="run-actor">${esc(step.actor)}</span>
-            <span class="run-text">${esc(step.text)}</span>
-            <span class="run-check" aria-hidden="true">&#10003;</span>
-        </li>`).join(''));
+
+    const hero = data.heroVideo;
+    if (hero) {
+        const poster = `js/data/images/${hero.name}-poster.webp`;
+        set('hero-media', reducedMotion
+            ? `<img src="${poster}" alt="" fetchpriority="high">`
+            : videoTag(hero.name, poster, { eager: true }));
+        set('hero-caption', esc(hero.caption));
+
+        const toggle = document.getElementById('hero-video-toggle');
+        const video = document.querySelector('#hero-media video');
+        if (toggle && video) {
+            toggle.hidden = false;
+            toggle.setAttribute('aria-label', 'Pause the background video');
+            toggle.addEventListener('click', () => {
+                const paused = video.paused;
+                paused ? video.play() : video.pause();
+                toggle.querySelector('use').setAttribute('href', paused ? '#i-pause' : '#i-play');
+                toggle.setAttribute('aria-label', paused ? 'Pause the background video' : 'Play the background video');
+            });
+        }
+    }
 
     set('proof-list', (data.stats || []).map(s => `
         <li class="proof-item">
@@ -44,33 +69,49 @@
             <span class="proof-label">${esc(s.label)}</span>
         </li>`).join(''));
 
-    // Current role: the first entry with grouped bullets.
+    // ---------- What I built ----------
     const [current, ...earlier] = data.experience;
-    if (current) {
-        set('current-role', `
-            <article class="role-card">
-                <div class="role-head">
-                    <h3 class="role-title">${esc(current.role)} <span class="at">@ ${esc(current.company)}</span></h3>
-                    <span class="role-meta">${esc(current.dates)}${current.type ? ` / ${esc(current.type)}` : ''}</span>
-                </div>
-                <p class="role-context">${esc(current.context)}</p>
-                <div class="role-groups">
-                    ${(current.groups || []).map(g => `
-                        <div class="role-group">
-                            <h4>${esc(g.heading)}</h4>
-                            ${bullets(g.bullets)}
-                        </div>`).join('')}
-                </div>
-                ${tags(current.tags)}
-            </article>`);
-    }
+    if (current) set('work-lead', esc(current.context));
 
+    set('case-grid', (data.cases || []).map(c => `
+        <article class="case-card" id="case-${esc(c.id)}">
+            ${c.video ? `<div class="case-media">${reducedMotion
+                ? `<img src="js/data/images/cases/${esc(c.video)}.webp" alt="" loading="lazy">`
+                : videoTag(c.video, `js/data/images/cases/${esc(c.video)}.webp`)}</div>` : ''}
+            <div class="case-body">
+                <span class="case-kicker">${esc(c.kicker)}</span>
+                <h3>${esc(c.title)}</h3>
+                <dl class="case-story">
+                    <div><dt>Problem</dt><dd>${esc(c.problem)}</dd></div>
+                    <div><dt>What I built</dt><dd>${esc(c.built)}</dd></div>
+                </dl>
+                <ul class="case-metrics">
+                    ${(c.metrics || []).map(m => `<li><strong>${esc(m.value)}</strong><span>${esc(m.label)}</span></li>`).join('')}
+                </ul>
+                <details class="case-more">
+                    <summary>How it works ${icon('chevron')}</summary>
+                    ${bullets(c.details)}
+                </details>
+            </div>
+        </article>`).join(''));
+
+    // ---------- How this site was built ----------
     set('pillars', (data.pillars || []).map(p => `
         <article class="pillar">
             <h3>${esc(p.title)}</h3>
             <p>${esc(p.body)}</p>
         </article>`).join(''));
 
+    set('build-steps', (data.buildLog || []).map(step => `
+        <li class="build-step">
+            <span class="build-cmd">$ ${esc(step.cmd)}</span>
+            <span class="build-text">${esc(step.text)}</span>
+            <span class="build-ok" aria-hidden="true">${icon('check')}</span>
+        </li>`).join(''));
+    const buildLink = document.getElementById('build-link');
+    if (buildLink && data.buildRepo) buildLink.href = data.buildRepo;
+
+    // ---------- Projects ----------
     set('project-grid', data.projects.map(p => `
         <article class="project-card">
             <span class="project-kind">${esc(p.kind)}</span>
@@ -83,15 +124,23 @@
             </div>` : ''}
         </article>`).join(''));
 
+    // ---------- Earlier roles, as collapsibles ----------
     set('timeline', earlier.map(job => `
-        <li class="timeline-item">
-            <div class="timeline-date">${esc(job.dates)}${job.type ? `<small>${esc(job.type)}</small>` : ''}</div>
-            <div class="timeline-body">
-                <h3>${esc(job.role)}, <span class="company">${esc(job.company)}</span></h3>
+        <details class="role">
+            <summary>
+                <span class="role-line">
+                    <strong>${esc(job.role)}</strong>
+                    <span class="company">${esc(job.company)}</span>
+                </span>
+                <span class="role-dates">${esc(job.dates)}</span>
+                ${icon('chevron')}
+            </summary>
+            <div class="role-body">
+                ${job.type ? `<p class="role-type">${esc(job.type)}</p>` : ''}
                 ${bullets(job.bullets)}
                 ${tags(job.tags)}
             </div>
-        </li>`).join(''));
+        </details>`).join(''));
 
     set('skill-rows', data.skills.map(s => `
         <div class="skill-row">
@@ -122,4 +171,38 @@
     const email = document.getElementById('contact-email');
     if (email) email.href = `mailto:${data.email}`;
     set('contact-links', socialLinks);
+
+    // ---------- In-view behaviour ----------
+    if (!('IntersectionObserver' in window)) return;
+
+    // Lazy clips: attach sources and play near the viewport, pause when far away.
+    const clipObserver = new IntersectionObserver(entries => {
+        entries.forEach(({ target, isIntersecting }) => {
+            if (isIntersecting) {
+                if (target.dataset.lazy !== undefined) {
+                    target.preload = 'auto';
+                    delete target.dataset.lazy;
+                    target.load();
+                }
+                target.play().catch(() => { });
+            } else {
+                target.pause();
+            }
+        });
+    }, { rootMargin: '200px 0px' });
+    document.querySelectorAll('.case-media video').forEach(v => clipObserver.observe(v));
+
+    // Build log: ticks each step in turn the first time it scrolls into view.
+    const log = document.getElementById('build-steps');
+    if (log && !reducedMotion) {
+        log.classList.add('is-pending');
+        const logObserver = new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting) return;
+            logObserver.disconnect();
+            log.querySelectorAll('.build-step').forEach((step, i) => {
+                setTimeout(() => step.classList.add('is-done'), 350 * (i + 1));
+            });
+        }, { threshold: 0.4 });
+        logObserver.observe(log);
+    }
 })();

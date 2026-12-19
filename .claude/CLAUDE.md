@@ -21,8 +21,14 @@ with `python serve.py` on http://localhost:8000 (it also forces PDFs to download
 - `index.html`: the main page, holding two views: `#web-interface` and `#cli-interface`, a
   terminal emulator. Ctrl/Cmd+K swaps them.
 - `js/data/`: all content, as `window.<name>Data` globals (`personal`, `education`, `skills`,
-  `experience`, `projects`, `blog`, `cli`), plus `images/` and the resume PDF. Edit content here,
-  not in HTML.
+  `experience`, `projects`, `cases`, `demo`, `blog`, `cli`), plus `images/`, `video/` and the
+  resume PDF. Edit content here, not in HTML.
+- `js/demo.js` runs the "Try it" Co-pilot simulation from `js/data/demo.js` (plan approval,
+  spend ledger, audit log, "try to break it"). It is labelled a simulation; keep it that way.
+- Video: AI clips made in Abhi's Anthum account (project "Portfolio site"), encoded to
+  `js/data/video/<name>.webm` + `.mp4` (no audio, about 1 MB each) with a `.webp` poster in
+  `js/data/images/`. The hero loops behind the headline with a pause button; case-study clips
+  load lazily and play only on screen. Reduced motion shows the poster only.
 - `js/data-loader.js` merges the data into `window.portfolioData`; `js/web-interface.js` renders
   the whole web view from it (the HTML holds only empty containers); `js/cli-interface.js` runs
   the terminal; `js/main.js` is the shell (view switch, mobile menu, resume download, active nav,
