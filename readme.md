@@ -1,64 +1,57 @@
-# Hi, I'm Abhinay Kotla 👋
+# Hi there, I'm Abhinay Kotla 👋
 
-### Founding Engineer | AI Agents and Guardrails
+[![Portfolio](https://img.shields.io/badge/Portfolio-%230000.svg?logo=firefox&logoColor=white)](https://abhinaykotla.com) [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/abhinaykotla) [![email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:abhinaykotla@gmail.com) [![Resume](https://img.shields.io/badge/Resume-PDF-555555?logo=readthedocs&logoColor=white)](https://abhinaykotla.com/js/data/Abhinay_s_CV.pdf) [![Discord](https://img.shields.io/badge/Discord-%237289DA.svg?logo=discord&logoColor=white)](https://discord.gg/T5vjpAWxG7) [![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?logo=Instagram&logoColor=white)](https://instagram.com/abhinay_kotla) [![YouTube](https://img.shields.io/badge/YouTube-%23FF0000.svg?logo=YouTube&logoColor=white)](https://youtube.com/@NukeYT)
 
-**I build AI agents, and the guardrails that let them spend real money.**
-
-[![Portfolio](https://img.shields.io/badge/Portfolio-abhinaykotla.com-ff8c42?logo=firefox&logoColor=white)](https://abhinaykotla.com) [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/abhinaykotla) [![Email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:abhinaykotla@gmail.com) [![Resume](https://img.shields.io/badge/Resume-PDF-555555?logo=readthedocs&logoColor=white)](https://abhinaykotla.com/js/data/Abhinay_s_CV.pdf)
-
-Founding engineer at a 3-person startup. I build agentic AI systems that spend real credits, plus the approval, spend tracking and audit controls that make them safe to run. I ship with Claude Code and Codex behind CI and tests, on top of ML and full-stack work since 2020.
-
-🟢 Open to my next role building AI agents and AI products, remote or in Dallas-Fort Worth.
-
-| 394 | 15K+ | 7 | 7,450 |
-|:---:|:---:|:---:|:---:|
-| merged PRs in ten months | AI generations a month | AI providers behind one API | unit tests behind every merge |
+I'm the founding engineer at Anthum.ai and work across the whole product, mostly on the AI agent and payments. Before that I spent six years on ML and full-stack work, from audio models to production web apps. I like owning things end to end, from the first rough version to keeping it running in production.
 
 ---
 
-## 🚀 Now: Founding Engineer at Anthum Inc. (General Creative)
+## 🚀 At Anthum.ai
 
-An AI creator platform with about 10,700 users: **Anthum**, where creators make AI images, video and audio, and **General Creative**, where brands run creator video ad campaigns.
+Anthum is an AI ad-creation platform: creators make video, image and audio with frontier models, and brands pay them on contests and attributed Shopify sales. Since February 2026 I've merged 283 PRs and written 57% of all human commits.
 
-- 🎬 **Built the AI generation studio from scratch:** a node-based canvas and a multi-track video editor, with 7 AI providers behind one API, running 15,000 to 20,000 generations a month.
-- 🤖 **Added the Co-pilot**, an AI agent with memory and tool calling that asks the user to approve a plan before any paid run. A spend ledger reserves and settles each paid call, so overlapping runs can't overspend.
-- 🔌 **Shipped an MCP server** so outside AI assistants can act on a creator's account, with spend caps, consent and audit records.
-- 🧪 **Led design and review for 394 merged PRs in ten months**, with Claude Code and Codex writing the code. Every merge passes CI, type checks and about 7,450 unit tests.
-- 🛠️ **Wrote the skills our coding agents follow**, an indexed knowledge base they document into, and an hourly job that drafts a PR for each bug report.
-- 💳 **Built ad attribution, creator pay and billing:** Meta Conversions API tracking per creator video, payouts by CPC, CPM, order or sales share, and Stripe events processed exactly once.
-- ⚡ **Made it fast and locked it down:** video submits from up to 48s to 610ms, 1.2 MB cut from every creator page, 48% of database time freed, and row-level security audited with CI gates against regressions.
+- 🤖 Built the AI agent from scratch, then rebuilt it to generate images, video and audio with budget and approval gates
+- 💳 Built subscriptions, billing and creator payouts from scratch on Stripe and Shopify, including revenue share with order attribution, clawbacks and fraud holds
+- 🛍️ Took the Shopify app through App Store submission and integrated Meta Ads to publish approved creator videos as ads
+- 🎬 Integrated about 30 generative models (Veo 3.1, Sora 2, Kling, Seedance, FLUX, ElevenLabs) across six providers behind one model registry; an async pipeline cut Kling submit time from up to 48s to 610ms
+- 🔒 Closed 66 publicly writable database functions, cut anonymously callable functions from 242 to 12 and re-scoped 296 Row-Level Security policies, with CI checks to block regressions
+- ⚡ Reworked a health check that used 48.6% of production database time and cut 1.2 MB (gzipped) from every creator page
+- 🧪 Shipped with Claude Code and Codex, backed by about 7,450 unit tests and 540 Deno tests
 
-## 🧭 How I work
+## 🧭 Before that
 
-1. **Guardrails before autonomy.** Nothing an agent does spends money until a person approves the plan, and every paid call is reserved, settled and logged.
-2. **AI-native delivery.** I plan, design and review; coding agents write the code behind tests and merge gates.
-3. **Fast, end to end.** From the first rough version to production, then I keep it running.
-
-## 💼 Before that
-
-- 💡 **Co-Founder (part-time), FinAI and Tudu** (2024 to 2026): a multi-agent finance app, and an AI task planner that turns plain notes into scheduled tasks
-- 🎓 **Graduate Research Assistant (part-time), UT Arlington IT Operations** (2024 to 2025): a ServiceNow support assistant with RAG that cut ticket resolution time 18%
-- 🧩 **AI Engineer, Saintech Solutions LLC** (2022 to 2023): first technical hire; AI features and full-stack apps from scratch to production
-- 🌐 **Full Stack Engineer, HA Talent Tech** (2021 to 2022): a full-stack app with secure auth and role-based access control
-- 🧠 **ML Engineer Intern, SmartKnower and 1StopAI** (2020): course recommenders for 10,000+ learners and emotion detection on support-call audio
+- 🏫 **Information Technology Operations Specialist, UT Arlington** (2024 to 2025): built an AI support assistant wired into ServiceNow that cut ticket resolution time 18%
+- 🧩 **AI Engineer, Saintech Solutions LLC** (2022 to 2023): first technical hire; took AI features and full-stack systems from zero to production
+- 🌐 **Full Stack Engineer, HA Talent Tech** (2021 to 2022): built and deployed a production React and Node.js app with secure auth at 99.99% uptime
+- 🧠 **ML engineering at SmartKnower and 1StopAI** (2020): course recommendation models for 10,000+ learners and emotion detection on support-call audio
 - 🎓 **MS in Computer Science, UT Arlington** (GPA 4.0/4.0)
 
 ## 🚧 Projects
 
-- 💰 **[FinAI](https://github.com/FinaiWorld)** (co-founded): a multi-agent AI assistant for personal investing that scores risk from news sentiment and benchmarks holdings against the S&P 500.
-- 📉 **[Knowledge distillation for vision](https://github.com/Abhinaykotla/Knowledge_Distilation_for_Smaller_Models_in_CV)**: a 669 MB CNN shrunk to 6.5 MB at 97% accuracy.
-- 🎨 **[EdgeConnect+ image inpainting](https://github.com/Abhinaykotla/EdgeConnect_Plus_Inpainting_with_Edge_and_Color_Guidance)**: a dual-GAN guided by edge and color priors that cut perceptual loss 7%. [Write-up](https://abhinaykotla.com/blog-post.html?slug=edgeconnect-plus-inpainting)
-- 🧑‍🏫 **[TutorConnect](https://github.com/Abhinaykotla/Tutor_Connect_Group2)** (team lead): a tutoring platform with an AI study assistant and real-time chat.
+- 💰 **[FinAI](https://github.com/FinaiWorld)**: a multi-agent finance assistant. Specialized agents read live Plaid transactions to track spending, predict budgets and recommend actions, with LLM-summarized market news for context.
+- 🧠 **[Knowledge Distillation for Efficient Vision Models](https://github.com/Abhinaykotla/Knowledge_Distilation_for_Smaller_Models_in_CV)**: compressed a 669 MB teacher CNN into a 6.5 MB student (99% smaller) at 97% accuracy using pruning and quantization.
+- 🎨 **[EdgeConnect+ Image Inpainting](https://github.com/Abhinaykotla/EdgeConnect_Plus_Inpainting_with_Edge_and_Color_Guidance)**: a dual-GAN model guided by edge and color priors that cut perceptual loss 7% on CelebA and Places2.
 
 ---
 
-## 🧰 Stack
+# 💻 Tech Stack
 
 ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![Postgres](https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white) ![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white) ![Deno](https://img.shields.io/badge/deno-%23000000.svg?style=for-the-badge&logo=deno&logoColor=white) ![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white) ![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB) ![Next JS](https://img.shields.io/badge/Next-black?style=for-the-badge&logo=next.js&logoColor=white) ![Claude](https://img.shields.io/badge/Claude-D97757?style=for-the-badge&logo=claude&logoColor=white) ![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=for-the-badge&logo=openai&logoColor=white) ![Google Cloud](https://img.shields.io/badge/GoogleCloud-%234285F4.svg?style=for-the-badge&logo=google-cloud&logoColor=white) ![Stripe](https://img.shields.io/badge/Stripe-5469d4?style=for-the-badge&logo=stripe&logoColor=white) ![Shopify](https://img.shields.io/badge/shopify-%237AB55C.svg?style=for-the-badge&logo=shopify&logoColor=white) ![Meta](https://img.shields.io/badge/Meta%20Ads-0467DF?style=for-the-badge&logo=meta&logoColor=white) ![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=Cloudflare&logoColor=white) ![AWS](https://img.shields.io/badge/AWS-%23FF9900.svg?style=for-the-badge&logo=amazon-aws&logoColor=white) ![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/github%20actions-%232671E5.svg?style=for-the-badge&logo=githubactions&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-%23EE4C2C.svg?style=for-the-badge&logo=PyTorch&logoColor=white)
 
-## 📊 GitHub Stats
+# 📊 GitHub Stats
 
-![](https://github-readme-stats.vercel.app/api?username=Abhinaykotla&theme=darcula&hide_border=true&include_all_commits=false&count_private=false)
-![](https://github-readme-stats.vercel.app/api/top-langs/?username=Abhinaykotla&theme=darcula&hide_border=true&layout=compact)
+![](https://github-readme-stats.vercel.app/api?username=Abhinaykotla&theme=darcula&hide_border=false&include_all_commits=false&count_private=false)<br/>
+![](https://nirzak-streak-stats.vercel.app/?user=Abhinaykotla&theme=darcula&hide_border=false)<br/>
+![](https://github-readme-stats.vercel.app/api/top-langs/?username=Abhinaykotla&theme=darcula&hide_border=false&include_all_commits=false&count_private=false&layout=compact)
 
-Building AI agents? Let's talk: **[abhinaykotla@gmail.com](mailto:abhinaykotla@gmail.com)**, or see the full story at **[abhinaykotla.com](https://abhinaykotla.com)**.
+## 🏆 GitHub Trophies
+
+![](https://github-profile-trophy.vercel.app/?username=Abhinaykotla&theme=radical&no-frame=true&no-bg=true&margin-w=4)
+
+### ✍️ Random Dev Quote
+
+![](https://quotes-github-readme.vercel.app/api?type=horizontal&theme=radical)
+
+[![](https://visitcount.itsvg.in/api?id=Abhinaykotla&icon=0&color=0)](https://visitcount.itsvg.in)
+
+Thanks for stopping by! Grab my [resume](https://abhinaykotla.com/js/data/Abhinay_s_CV.pdf), visit [abhinaykotla.com](https://abhinaykotla.com) or reach me at **<abhinaykotla@gmail.com>** 😊
