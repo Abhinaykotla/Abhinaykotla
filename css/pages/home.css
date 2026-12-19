@@ -212,6 +212,15 @@
     margin-top: 0;
 }
 
+.built .when {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.built .when + p {
+    margin-top: 6px;
+}
+
 .row .d .links a {
     margin-right: 18px;
 }

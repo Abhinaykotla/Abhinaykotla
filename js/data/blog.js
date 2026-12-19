@@ -96,7 +96,7 @@ const blogData = [
     },
     {
         title: "Building a Community Forum Platform with React and Firebase",
-        excerpt: "A comprehensive guide to developing TuneParams.ai's community platform. Learn about implementing user authentication, real-time discussions, admin dashboards, and scalable architecture using React and Firebase.",
+        excerpt: "How I built the community forum for TuneParams.ai on React and Firebase: sign-in, live discussions and an admin dashboard.",
         date: "2025-01-20",
         readTime: "14 min read",
         tags: ["React", "Firebase", "Web Development", "Full-Stack", "Community Platform"],
@@ -110,7 +110,7 @@ const blogData = [
     },
     {
         title: "Transformer Architecture: Beyond BERT and GPT",
-        excerpt: "An in-depth exploration of transformer models, attention mechanisms, and their evolution in modern NLP. Understanding the mathematical foundations and practical implementations.",
+        excerpt: "How transformer models work, from attention to what came after BERT and GPT, with the math and working code.",
         date: "2025-02-01",
         readTime: "12 min read",
         tags: ["Transformers", "NLP", "Attention"],

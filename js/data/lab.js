@@ -5,7 +5,7 @@ const labData = [
     {
         id: "request",
         title: "Follow one request",
-        text: "Send one paid request through the guardrails I built: approval, spend ledger, seven AI providers.",
+        text: "Watch one paid request go through the guardrails I built: approval, spend ledger, seven AI providers.",
         source: "From Anthum, 2026",
         href: "lab-request.html",
         glyph: "switch"

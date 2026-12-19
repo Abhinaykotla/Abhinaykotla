@@ -121,6 +121,8 @@
                     ${job.links?.length ? `<span>${job.links.map(outLink).join('')}</span>` : ''}
                 </div>
                 ${built ? `<div class="built" id="${built}" hidden>
+                    <p class="when">${esc(job.dates)}</p>
+                    ${job.context ? `<p>${esc(job.context)}</p>` : ''}
                     ${job.groups.map(group => `${group.heading ? `<h4>${esc(group.heading)}</h4>` : ''}${paragraphs(group.bullets)}`).join('')}
                 </div>` : ''}
                 ${job.tags?.length ? `<p class="note">${esc(job.tags.join(', '))}</p>` : ''}
