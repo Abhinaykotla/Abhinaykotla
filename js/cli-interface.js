@@ -306,7 +306,7 @@ Type 'projects' to see all projects.`;
             link.click();
             document.body.removeChild(link);
 
-            this.addSuccess('✅ Resume download initiated successfully!');
+            this.addSuccess('Resume download started.');
         }, 1000);
     }
 
@@ -503,9 +503,9 @@ Each name is a command: try 'guardrails' or 'experience'.`);
             }
 
             if (command === 'sudo make coffee') {
-                this.addResponse('☕ Coffee is brewing... Please wait.');
+                this.addResponse('Coffee is brewing. Please wait.');
                 setTimeout(() => {
-                    this.addSuccess('☕ Your coffee is ready! Enjoy coding!');
+                    this.addSuccess('Your coffee is ready.');
                 }, 2000);
                 return;
             }
