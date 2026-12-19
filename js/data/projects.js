@@ -1,5 +1,6 @@
 // Projects, strongest first. The terminal's `project <name>` command reads this list too.
-// `lab` names a Lab piece (js/data/lab.js) where the project can be tried.
+// `lab` names a Lab piece (js/data/lab.js) where the project can be tried, `post` is a write-up on this site,
+// `site` is the project's own live page and `github` its code.
 const projectsData = [
     {
         title: "FinAI",
@@ -42,6 +43,7 @@ const projectsData = [
         kind: "Sole developer",
         description: "A paid AI and ML course platform built end to end: course catalog with live seat counts, PayPal checkout with automatic enrollment, coupons, receipts, a community forum and an admin dashboard.",
         technologies: ["React", "Firebase", "Firestore", "PayPal"],
+        site: "https://tuneparams.ai",
         github: "https://github.com/TuneParams-ai/platform-frontend"
     }
 ];

@@ -18,6 +18,8 @@
         `<article class="row grid ${cls}"${id ? ` id="${esc(id)}"` : ''}>${inner}</article>`;
     const paragraphs = (items = []) => items.map(text => `<p>${esc(text)}</p>`).join('');
     const labById = Object.fromEntries((data.lab || []).map(piece => [piece.id, piece]));
+    const outLink = (link) =>
+        `<a class="plain" href="${esc(link.href)}" target="_blank" rel="noopener">${esc(link.label)}</a>`;
     const labLink = (id) => {
         const piece = labById[id];
         return piece && piece.href ? `<a class="link" href="${esc(piece.href)}">${esc(piece.title)} &rarr;</a>` : '';
@@ -107,28 +109,40 @@
     set('work-rows', (data.experience || []).map(job => {
         const place = job.type ? `${job.company}, ${job.type.toLowerCase()}` : job.company;
         const labLinks = (job.lab || []).map(labLink).join('');
-        const details = job.groups ? `
-            <details class="more">
-                <summary>What I built there</summary>
-                ${job.groups.map(group => `<h4>${esc(group.heading)}</h4>${paragraphs(group.bullets)}`).join('')}
-            </details>` : '';
+        const built = job.groups?.length ? `built-${job.id}` : '';
         return row(`work-${job.id}`, `
             <span class="y">${esc(job.years)}</span>
             <h3 class="t">${esc(job.role)}<small>${esc(place)}</small></h3>
             <div class="d">
                 ${job.summary ? `<p>${esc(job.summary)}</p>` : paragraphs(job.bullets)}
-                ${labLinks ? `<p class="note">Try it in the Lab: ${labLinks}</p>` : ''}
-                ${details}
+                <div class="acts">
+                    ${built ? `<button type="button" class="more" aria-expanded="false" aria-controls="${built}"><b>What I built there</b></button>` : ''}
+                    ${labLinks ? `<span>Try it in the Lab: ${labLinks}</span>` : ''}
+                    ${job.links?.length ? `<span>${job.links.map(outLink).join('')}</span>` : ''}
+                </div>
+                ${built ? `<div class="built" id="${built}" hidden>
+                    ${job.groups.map(group => `${group.heading ? `<h4>${esc(group.heading)}</h4>` : ''}${paragraphs(group.bullets)}`).join('')}
+                </div>` : ''}
                 ${job.tags?.length ? `<p class="note">${esc(job.tags.join(', '))}</p>` : ''}
             </div>`);
     }).join(''));
+
+    // "What I built there" opens the panel under its own line.
+    document.getElementById('work-rows')?.addEventListener('click', (event) => {
+        const button = event.target.closest('button.more');
+        if (!button) return;
+        const open = button.getAttribute('aria-expanded') !== 'true';
+        button.setAttribute('aria-expanded', String(open));
+        document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+    });
 
     // ---------- Projects ----------
     set('project-rows', (data.projects || []).map(project => {
         const links = [
             project.lab ? labLink(project.lab) : '',
             project.post ? `<a class="plain" href="${esc(project.post)}">Read the post</a>` : '',
-            project.github ? `<a class="plain" href="${esc(project.github)}" target="_blank" rel="noopener">GitHub</a>` : ''
+            project.site ? outLink({ label: new URL(project.site).hostname, href: project.site }) : '',
+            project.github ? outLink({ label: 'GitHub', href: project.github }) : ''
         ].join('');
         return row('', `
             <span class="y">${esc(project.kind)}</span>

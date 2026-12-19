@@ -142,58 +142,81 @@
     display: none;
 }
 
-/* ---------- Work: the current role opens up ---------- */
-.more {
-    margin-top: 14px;
+/* ---------- Work: one line of actions under each role, and the panel it opens ---------- */
+.acts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 24px;
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--muted);
 }
 
-.more summary {
+/* A label and its links: they wrap as separate pieces on a narrow screen. */
+.acts span {
     display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 15px;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 16px;
+}
+
+.more {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 9px;
     color: var(--ink);
-    cursor: pointer;
-    list-style: none;
 }
 
-.more summary::-webkit-details-marker {
-    display: none;
+.more b {
+    font-weight: inherit;
 }
 
-.more summary::before {
+.more::before {
     content: "+";
-    display: inline-block;
-    width: 12px;
-    font-size: 18px;
+    width: 11px;
+    font-size: 17px;
     line-height: 1;
     color: var(--accent);
 }
 
-.more[open] summary::before {
+.more[aria-expanded="true"]::before {
     content: "\2212";
 }
 
-.more summary:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+@media (hover: hover) {
+    .more:hover b {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
 }
 
-.more h4 {
+.built {
+    margin-top: 6px;
+    padding-bottom: 8px;
+}
+
+.built h4 {
     margin: 20px 0 6px;
     font-size: 15px;
     font-weight: 500;
     color: var(--ink);
 }
 
-.more p {
+.built p {
+    margin-top: 12px;
     font-size: 16px;
+}
+
+.built h4 + p {
+    margin-top: 0;
 }
 
 .row .d .links a {
     margin-right: 18px;
 }
 
+.row .d .acts .plain,
 .row .d .links .plain {
     color: var(--body);
     text-decoration: underline;

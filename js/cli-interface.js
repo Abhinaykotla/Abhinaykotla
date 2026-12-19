@@ -273,7 +273,7 @@ Project: ${project.title} (${project.kind})
 ${project.description}
 
 Tech: ${project.technologies.join(', ')}
-${project.github ? '\nCode: ' + project.github : ''}${project.post ? '\nWrite-up: ' + project.post : ''}
+${project.site ? '\nSite: ' + project.site : ''}${project.github ? '\nCode: ' + project.github : ''}${project.post ? '\nWrite-up: ' + project.post : ''}
 
 Type 'projects' to see all projects.`;
 

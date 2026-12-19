@@ -1,7 +1,7 @@
 // Service Worker for Abhinay Kotla Portfolio
 // Basic service worker for offline functionality
 
-const CACHE_NAME = 'abhinay-portfolio-v6';
+const CACHE_NAME = 'abhinay-portfolio-v7';
 const urlsToCache = [
     '/',
     '/index.html',
