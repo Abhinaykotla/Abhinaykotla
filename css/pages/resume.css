@@ -1,0 +1,26 @@
+/* The resume page (resume.html): the fallback when a Resume button cannot save the PDF itself. */
+
+.get {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.steps {
+    padding-left: 22px;
+    list-style: decimal;
+}
+
+.steps li + li {
+    margin-top: 8px;
+}
+
+.steps li::marker {
+    color: var(--muted);
+}
+
+@media (max-width: 760px) {
+    .get {
+        margin-top: 8px;
+    }
+}
