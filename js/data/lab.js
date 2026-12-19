@@ -11,6 +11,14 @@ const labData = [
         glyph: "switch"
     },
     {
+        id: "approve",
+        title: "Approve the plan",
+        text: "Play the user. A simulated Co-pilot proposes paid runs and waits for your yes.",
+        source: "A simulation of the Co-pilot at Anthum, 2026",
+        href: "lab-approve.html",
+        glyph: "plan"
+    },
+    {
         id: "terminal",
         title: "Terminal",
         text: "This whole site as a command line, for people who would rather type.",

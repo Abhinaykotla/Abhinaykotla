@@ -1,4 +1,4 @@
-// The "Try the Co-pilot" simulation on the home page (js/demo.js runs it).
+// The "Approve the plan" simulation in the Lab (lab-approve.html; js/lab-approve.js runs it).
 // Credits here are made up for the demo; the rules match the real Co-pilot and spend ledger.
 const demoData = {
     wallet: { balance: 120, cap: 40 },

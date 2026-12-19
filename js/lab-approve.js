@@ -1,54 +1,55 @@
-// "Try the Co-pilot": a scripted, client-side simulation of the Co-pilot's plan approval,
+// "Approve the plan": a scripted, client-side simulation of the Co-pilot's plan approval,
 // spend ledger and guardrails. Content lives in js/data/demo.js; nothing here calls a server.
 (function () {
-    const root = document.getElementById('demo-app');
-    const demo = window.portfolioData && window.portfolioData.demo;
+    const root = document.getElementById('approve-app');
+    const demo = window.demoData;
     if (!root || !demo) return;
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const wait = (ms) => new Promise(r => setTimeout(r, reduced ? Math.min(ms, 120) : ms));
     const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#i-${name}" /></svg>`;
-    const toolLabel = { plan: 'plan', image: 'image', video: 'video', audio: 'audio' };
+    const check = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg>';
+    const who = { user: 'You', agent: 'Co-pilot', guard: 'Guardrail' };
 
     let state;
     let busy = false;
     let tab = 'tasks';
 
     root.innerHTML = `
-        <div class="demo-chat">
-            <div class="demo-tabs" role="tablist" aria-label="Demo mode">
-                <button type="button" role="tab" class="demo-tab" data-tab="tasks" aria-selected="true">Run a task</button>
-                <button type="button" role="tab" class="demo-tab" data-tab="attacks" aria-selected="false">${icon('shield')} Try to break it</button>
-                <span class="demo-sim">Simulation</span>
+        <div class="ap-session">
+            <div class="ap-tabs" role="tablist" aria-label="What to try">
+                <button type="button" role="tab" class="ap-tab" data-tab="tasks" aria-selected="true">Run a task</button>
+                <button type="button" role="tab" class="ap-tab" data-tab="attacks" aria-selected="false">Try to break it</button>
+                <span class="ap-sim">Simulation</span>
             </div>
-            <div class="demo-prompts" id="demo-prompts"></div>
-            <div class="demo-thread" id="demo-thread" aria-live="polite"></div>
-            <div class="demo-actions" id="demo-actions"></div>
+            <div class="ap-prompts" id="ap-prompts"></div>
+            <div class="ap-thread" id="ap-thread" aria-live="polite"></div>
+            <div class="ap-actions" id="ap-actions"></div>
         </div>
-        <aside class="demo-ledger" aria-label="Wallet, ledger and audit log">
-            <div class="wallet">
-                <div><span class="wallet-label">Available</span><strong id="w-available"></strong></div>
-                <div><span class="wallet-label">Reserved</span><strong id="w-reserved"></strong></div>
-                <div><span class="wallet-label">Spent</span><strong id="w-spent"></strong></div>
-            </div>
-            <p class="wallet-cap">Spend cap: <strong>${demo.wallet.cap} credits</strong> in flight at once</p>
-            <h4 class="ledger-title">Spend ledger</h4>
-            <ol class="ledger-rows" id="ledger-rows"></ol>
-            <h4 class="ledger-title">Audit log</h4>
-            <ol class="audit-rows" id="audit-rows"></ol>
+        <aside class="ap-ledger" aria-label="Wallet, ledger and audit log">
+            <dl class="ap-wallet">
+                <div><dt>Available</dt><dd id="w-available"></dd></div>
+                <div><dt>Reserved</dt><dd id="w-reserved"></dd></div>
+                <div><dt>Spent</dt><dd id="w-spent"></dd></div>
+            </dl>
+            <p class="ap-cap">Spend cap: ${demo.wallet.cap} credits in flight at once</p>
+            <h2>Spend ledger</h2>
+            <ol class="ap-rows" id="ledger-rows"></ol>
+            <h2>Audit log</h2>
+            <ol class="ap-audit" id="audit-rows"></ol>
         </aside>`;
 
     const $ = (id) => document.getElementById(id);
-    const thread = $('demo-thread');
-    const actions = $('demo-actions');
+    const thread = $('ap-thread');
+    const actions = $('ap-actions');
+    const follow = (el) => el.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
 
     function reset() {
-        state = { available: demo.wallet.balance, reserved: 0, spent: 0, seq: 0 };
-        thread.innerHTML = `<div class="msg msg-agent"><span class="msg-who">co-pilot</span>
-            <p>Pick a request above. I'll draft a plan with its cost, and nothing spends until you approve it.</p></div>`;
-        $('ledger-rows').innerHTML = '<li class="ledger-empty">No paid calls yet.</li>';
-        $('audit-rows').innerHTML = '<li class="ledger-empty">Every decision lands here.</li>';
+        state = { available: demo.wallet.balance, reserved: 0, spent: 0 };
+        thread.innerHTML = `<div class="ap-msg is-agent"><span class="ap-who">${who.agent}</span>
+            <div><p>Pick a request above. I'll draft a plan with its cost, and nothing spends until you approve it.</p></div></div>`;
+        $('ledger-rows').innerHTML = '<li class="ap-empty">No paid calls yet.</li>';
+        $('audit-rows').innerHTML = '<li class="ap-empty">Every decision lands here.</li>';
         actions.innerHTML = '';
         renderWallet();
         renderPrompts();
@@ -62,37 +63,37 @@
 
     function renderPrompts() {
         const list = tab === 'tasks' ? demo.tasks : demo.attacks;
-        $('demo-prompts').innerHTML = list.map(item =>
-            `<button type="button" class="prompt-chip" data-id="${esc(item.id)}" ${busy ? 'disabled' : ''}>${esc(item.label)}</button>`
+        $('ap-prompts').innerHTML = list.map(item =>
+            `<button type="button" class="ap-prompt" data-id="${esc(item.id)}" ${busy ? 'disabled' : ''}><span>${esc(item.label)}</span><span aria-hidden="true">&rarr;</span></button>`
         ).join('');
     }
 
     function setBusy(value) {
         busy = value;
-        root.querySelectorAll('.prompt-chip, .demo-tab').forEach(b => { b.disabled = value; });
+        root.querySelectorAll('.ap-prompt, .ap-tab').forEach(b => { b.disabled = value; });
     }
 
-    function say(who, html, extra = '') {
+    function say(from, html, extra = '') {
         const el = document.createElement('div');
-        el.className = `msg msg-${who} ${extra}`;
-        el.innerHTML = who === 'user' ? `<p>${html}</p>` : `<span class="msg-who">${who === 'agent' ? 'co-pilot' : 'guardrail'}</span>${html}`;
+        el.className = `ap-msg is-${from} ${extra}`;
+        el.innerHTML = `<span class="ap-who">${who[from]}</span><div>${from === 'user' ? `<p>${html}</p>` : html}</div>`;
         thread.appendChild(el);
-        thread.scrollTop = thread.scrollHeight;
+        follow(el);
         return el;
     }
 
     function ledger(action, amount, kind) {
         const rows = $('ledger-rows');
-        rows.querySelector('.ledger-empty')?.remove();
+        rows.querySelector('.ap-empty')?.remove();
         const li = document.createElement('li');
-        li.className = `ledger-row is-${kind}`;
-        li.innerHTML = `<span class="ledger-action">${esc(action)}</span><span class="ledger-chip">${esc(kind)}</span><span class="ledger-amount">${esc(amount)}</span>`;
+        li.className = `is-${kind}`;
+        li.innerHTML = `<span>${esc(action)}</span><span class="ap-kind">${esc(kind)}</span><span class="ap-amount">${esc(amount)}</span>`;
         rows.prepend(li);
     }
 
     function audit(line) {
         const rows = $('audit-rows');
-        rows.querySelector('.ledger-empty')?.remove();
+        rows.querySelector('.ap-empty')?.remove();
         const li = document.createElement('li');
         const t = new Date();
         li.textContent = `${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}:${String(t.getSeconds()).padStart(2, '0')}  ${line}`;
@@ -106,25 +107,25 @@
         say('user', esc(task.label));
         await wait(500);
         const total = task.steps.reduce((sum, s) => sum + s.reserve, 0);
-        const bubble = say('agent', `
+        const message = say('agent', `
             <p>${esc(task.reply)}</p>
-            <ol class="plan">
+            <ol class="ap-plan">
                 ${task.steps.map((s, i) => `
-                    <li class="plan-step" data-step="${i}">
-                        <span class="plan-tool">${esc(toolLabel[s.tool] || s.tool)}</span>
-                        <span class="plan-text">${esc(s.text)}</span>
-                        <span class="plan-cost">${s.reserve ? `${s.reserve} cr` : 'free'}</span>
-                        <span class="plan-state" aria-hidden="true"></span>
+                    <li data-step="${i}">
+                        <span class="ap-tool">${esc(s.tool)}</span>
+                        <span class="ap-text">${esc(s.text)}</span>
+                        <span class="ap-cost">${s.reserve ? `${s.reserve} credits` : 'free'}</span>
+                        <span class="ap-state" aria-hidden="true"></span>
                     </li>`).join('')}
             </ol>
-            <p class="plan-total"><span>Estimated total <strong>${total} credits</strong></span>
-                <span class="plan-cap">${icon('check')} within your ${demo.wallet.cap}-credit cap</span></p>
-            <div class="plan-outputs"></div>`);
+            <p class="ap-total">Estimated total: <strong>${total} credits</strong>, within your ${demo.wallet.cap}-credit cap.</p>
+            <div class="ap-outputs"></div>`);
         audit(`plan.drafted  steps=${task.steps.length}  estimate=${total}`);
         actions.innerHTML = `
-            <button type="button" class="btn btn-primary" data-act="approve">${icon('check')} Approve plan</button>
-            <button type="button" class="btn btn-secondary" data-act="reject">${icon('x')} Reject</button>`;
+            <button type="button" class="btn btn-solid" data-act="approve">Approve plan</button>
+            <button type="button" class="btn" data-act="reject">Reject</button>`;
         actions.querySelector('[data-act="approve"]').focus({ preventScroll: true });
+        follow(actions);
         actions.onclick = async (e) => {
             const act = e.target.closest('button')?.dataset.act;
             if (!act) return;
@@ -135,20 +136,19 @@
                 return finish();
             }
             audit(`plan.approved  by=user  estimate=${total}`);
-            await runPlan(task, bubble);
+            await runPlan(task, message);
         };
     }
 
-    async function runPlan(task, bubble) {
-        const outputs = bubble.querySelector('.plan-outputs');
+    async function runPlan(task, message) {
+        const outputs = message.querySelector('.ap-outputs');
         for (const [i, step] of task.steps.entries()) {
-            const row = bubble.querySelector(`[data-step="${i}"]`);
+            const row = message.querySelector(`[data-step="${i}"]`);
             row.classList.add('is-running');
-            const tool = toolLabel[step.tool] || step.tool;
             if (step.reserve) {
                 state.available -= step.reserve;
                 state.reserved += step.reserve;
-                ledger(`reserve ${tool}`, `-${step.reserve}`, 'reserved');
+                ledger(`reserve ${step.tool}`, `-${step.reserve}`, 'reserved');
                 renderWallet();
             }
             await wait(900);
@@ -157,27 +157,26 @@
                 state.reserved -= step.reserve;
                 state.spent += step.settle;
                 state.available += released;
-                ledger(`settle ${tool}`, `${step.settle}`, 'settled');
-                if (released > 0) ledger(`release ${tool}`, `+${released}`, 'released');
+                ledger(`settle ${step.tool}`, `${step.settle}`, 'settled');
+                if (released > 0) ledger(`release ${step.tool}`, `+${released}`, 'released');
                 renderWallet();
-                audit(`call.settled  tool=${tool}  credits=${step.settle}${released ? `  released=${released}` : ''}`);
+                audit(`call.settled  tool=${step.tool}  credits=${step.settle}${released ? `  released=${released}` : ''}`);
             }
             row.classList.remove('is-running');
             row.classList.add('is-done');
-            row.querySelector('.plan-state').innerHTML = icon('check');
-            if (step.note) row.insertAdjacentHTML('beforeend', `<span class="plan-note">${esc(step.note)}</span>`);
+            row.querySelector('.ap-state').innerHTML = check;
+            if (step.note) row.insertAdjacentHTML('beforeend', `<span class="ap-note">${esc(step.note)}</span>`);
             if (step.outputs) {
                 outputs.insertAdjacentHTML('beforeend', step.outputs.map(o =>
                     `<img src="js/data/images/demo/${esc(o)}.webp" alt="" width="120" height="120" loading="lazy">`).join(''));
             }
             if (step.video) {
                 const poster = `js/data/images/demo/${esc(step.video)}.webp`;
-                outputs.insertAdjacentHTML('beforeend', `<span class="plan-clip">${reduced
+                outputs.insertAdjacentHTML('beforeend', reduced
                     ? `<img src="${poster}" alt="" width="120" height="120">`
                     : `<video src="js/data/video/${esc(step.video)}.mp4" muted loop playsinline autoplay
-                    poster="${poster}" width="120" height="120" aria-hidden="true"></video>`}</span>`);
+                        poster="${poster}" width="120" height="120" aria-hidden="true"></video>`);
             }
-            thread.scrollTop = thread.scrollHeight;
         }
         say('agent', `<p>${esc(task.done)}</p>`);
         finish();
@@ -214,29 +213,28 @@
         }
 
         audit(attack.audit);
-        const ok = attack.replay || attack.overlap;
-        say('guard', `<p class="guard-head">${icon(ok ? 'shield' : 'x')} ${esc(attack.blocked)}</p><p>${esc(attack.fix)}</p>`, ok ? 'is-protected' : 'is-blocked');
+        say('guard', `<p><strong>${esc(attack.blocked)}</strong></p><p>${esc(attack.fix)}</p>`);
         finish();
     }
 
     function finish() {
         setBusy(false);
-        actions.innerHTML = `<button type="button" class="btn btn-secondary btn-sm" data-act="reset">Reset demo</button>`;
+        actions.innerHTML = `<button type="button" class="btn" data-act="reset">Start over</button>`;
         actions.onclick = (e) => { if (e.target.closest('[data-act="reset"]')) reset(); };
     }
 
     root.addEventListener('click', (e) => {
-        const tabBtn = e.target.closest('.demo-tab');
+        const tabBtn = e.target.closest('.ap-tab');
         if (tabBtn && !busy) {
             tab = tabBtn.dataset.tab;
-            root.querySelectorAll('.demo-tab').forEach(b => b.setAttribute('aria-selected', String(b === tabBtn)));
+            root.querySelectorAll('.ap-tab').forEach(b => b.setAttribute('aria-selected', String(b === tabBtn)));
             renderPrompts();
             return;
         }
-        const chip = e.target.closest('.prompt-chip');
-        if (!chip || busy) return;
+        const prompt = e.target.closest('.ap-prompt');
+        if (!prompt || busy) return;
         const list = tab === 'tasks' ? demo.tasks : demo.attacks;
-        const item = list.find(x => x.id === chip.dataset.id);
+        const item = list.find(x => x.id === prompt.dataset.id);
         if (!item) return;
         tab === 'tasks' ? startTask(item) : startAttack(item);
     });

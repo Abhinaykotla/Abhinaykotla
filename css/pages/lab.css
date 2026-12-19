@@ -243,3 +243,351 @@
         display: none;
     }
 }
+
+/* ---------- Page head shared by the lab pages that are not pinned drawings ---------- */
+.lab-head {
+    padding-top: 70px;
+}
+
+/* ---------- Approve the plan (lab-approve.html) ---------- */
+.approve {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: 72px;
+    align-items: start;
+    padding-top: 36px;
+}
+
+.ap-tabs {
+    display: flex;
+    align-items: baseline;
+    gap: 28px;
+    font-size: 17px;
+}
+
+.ap-tab {
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+    color: var(--muted);
+    transition: color var(--fade), border-color var(--fade);
+}
+
+.ap-tab:hover {
+    color: var(--ink);
+}
+
+.ap-tab[aria-selected="true"] {
+    border-color: var(--accent);
+    color: var(--ink);
+}
+
+.ap-sim {
+    margin-left: auto;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.ap-prompts {
+    margin-top: 18px;
+    border-top: 1px solid var(--rule);
+}
+
+.ap-prompt {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 19px;
+    letter-spacing: -0.01em;
+    transition: color var(--fade);
+}
+
+.ap-prompt span:last-child {
+    color: var(--accent);
+}
+
+.ap-prompt:hover:not(:disabled) span:first-child {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.ap-prompt:disabled,
+.ap-tab:disabled {
+    color: var(--line);
+    cursor: default;
+}
+
+.ap-prompt:disabled span:last-child {
+    color: var(--line);
+}
+
+.ap-thread {
+    margin-top: 34px;
+}
+
+.ap-msg {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    column-gap: 16px;
+    padding: 16px 0;
+    border-top: 1px solid var(--rule);
+    font-size: 17px;
+    line-height: 1.45;
+    color: var(--body);
+    scroll-margin: 90px 0 24px;
+}
+
+.ap-who {
+    padding-top: 2px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.ap-msg.is-user {
+    color: var(--ink);
+}
+
+.ap-msg p + p,
+.ap-msg p + ol {
+    margin-top: 10px;
+}
+
+.ap-msg.is-guard strong {
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.ap-msg.is-guard .ap-who {
+    color: var(--accent);
+}
+
+.ap-plan li {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) auto 18px;
+    column-gap: 14px;
+    align-items: baseline;
+    padding: 9px 0;
+    border-top: 1px solid var(--rule);
+    font-size: 16px;
+    color: var(--muted);
+    transition: color var(--fade);
+}
+
+.ap-plan li:last-child {
+    border-bottom: 1px solid var(--rule);
+}
+
+.ap-plan .ap-tool {
+    font-size: 14px;
+}
+
+.ap-plan .ap-cost {
+    font-variant-numeric: tabular-nums;
+}
+
+.ap-plan .ap-state svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.8;
+}
+
+.ap-plan .is-running,
+.ap-plan .is-done {
+    color: var(--ink);
+}
+
+.ap-plan .is-running .ap-state::before {
+    content: "";
+    display: block;
+    width: 8px;
+    height: 8px;
+    margin: 0 4px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.ap-plan .ap-note {
+    grid-column: 2 / 4;
+    margin-top: 2px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.ap-total {
+    margin-top: 12px;
+    font-size: 15px;
+}
+
+.ap-total strong {
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.ap-outputs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.ap-outputs:empty {
+    display: none;
+}
+
+.ap-outputs img,
+.ap-outputs video {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+}
+
+.ap-actions {
+    display: flex;
+    gap: 12px;
+    min-height: 46px;
+    margin-top: 18px;
+    scroll-margin: 90px 0 24px;
+}
+
+.ap-ledger {
+    position: sticky;
+    top: calc(var(--bar-h) + 24px);
+    padding-top: 6px;
+}
+
+.ap-wallet {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    padding: 14px 0;
+}
+
+.ap-wallet dt {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.ap-wallet dd {
+    margin-top: 2px;
+    font-size: 34px;
+    font-weight: 540;
+    font-stretch: 108%;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.ap-cap {
+    padding-top: 10px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.ap-ledger h2 {
+    margin: 30px 0 8px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.ap-rows li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 80px 48px;
+    column-gap: 12px;
+    padding: 7px 0;
+    border-top: 1px solid var(--rule);
+    font-size: 15px;
+    color: var(--body);
+}
+
+.ap-rows .ap-kind {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.ap-rows .ap-amount {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.ap-rows .is-held .ap-kind,
+.ap-rows .is-blocked .ap-kind,
+.ap-rows .is-replayed .ap-kind {
+    color: var(--accent);
+}
+
+.ap-rows .ap-empty,
+.ap-audit .ap-empty {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.ap-audit li {
+    padding: 5px 0;
+    border-top: 1px solid var(--rule);
+    font: 400 12.5px/1.5 var(--font-mono);
+    color: var(--muted);
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+@media (max-width: 900px) {
+    .approve {
+        grid-template-columns: 1fr;
+        row-gap: 44px;
+    }
+
+    .ap-ledger {
+        position: static;
+    }
+}
+
+@media (max-width: 760px) {
+    .lab-head {
+        padding-top: 36px;
+    }
+
+    .ap-tabs {
+        gap: 20px;
+        font-size: 16px;
+    }
+
+    .ap-prompt {
+        font-size: 17px;
+    }
+
+    .ap-msg {
+        grid-template-columns: 1fr;
+        row-gap: 4px;
+        font-size: 16px;
+    }
+
+    .ap-plan li {
+        grid-template-columns: 48px minmax(0, 1fr) 18px;
+    }
+
+    .ap-plan .ap-cost {
+        grid-column: 2;
+        grid-row: 2;
+        font-size: 14px;
+    }
+
+    .ap-plan .ap-state {
+        grid-column: 3;
+        grid-row: 1;
+    }
+
+    .ap-plan .ap-note {
+        grid-column: 2 / 4;
+    }
+
+    .ap-wallet dd {
+        font-size: 28px;
+    }
+}
