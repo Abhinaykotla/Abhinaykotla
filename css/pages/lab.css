@@ -576,10 +576,17 @@
     scroll-margin: 90px 0 24px;
 }
 
+/* The ledger stays beside the conversation. Once it is taller than the screen it scrolls by
+   itself, so the audit log under it can always be reached. */
 .ap-ledger {
     position: sticky;
     top: calc(var(--bar-h) + 24px);
+    max-height: calc(100vh - var(--bar-h) - 48px);
+    max-height: calc(100svh - var(--bar-h) - 48px);
     padding-top: 6px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rule) transparent;
 }
 
 .ap-wallet {
@@ -668,6 +675,8 @@
 
     .ap-ledger {
         position: static;
+        max-height: none;
+        overflow: visible;
     }
 }
 

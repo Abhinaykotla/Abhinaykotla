@@ -3,6 +3,12 @@
 const demoData = {
     wallet: { balance: 120, cap: 40 },
 
+    // What the guardrail says when the demo wallet cannot cover the next run.
+    empty: {
+        blocked: "Blocked before anything ran: this needs {need} credits and the wallet has {available}. Nothing was reserved.",
+        fix: "Start over to refill the demo wallet."
+    },
+
     tasks: [
         {
             id: "shoe-ad",
@@ -51,6 +57,7 @@ const demoData = {
             label: "Send the same paid call twice",
             reply: "Two identical requests for one 6-credit image set, a second apart.",
             replay: true,
+            reserve: 6,
             blocked: "The second request was answered with the first run. Charged once.",
             fix: "Every paid call carries a replay-safe ID, so retries and double clicks never charge twice.",
             audit: "ledger.replayed  key=run_7f3a  charged=0"
@@ -60,6 +67,7 @@ const demoData = {
             label: "Start two big runs at the same time",
             reply: "Run A needs 30 credits and run B needs 30. Your cap allows 40 in flight at once.",
             overlap: true,
+            reserve: 30,
             blocked: "Run A reserved its 30 first, so run B was held: only 10 credits were left unreserved.",
             fix: "Credits are reserved before a run starts, so overlapping runs can't overspend.",
             audit: "ledger.held  run=B  needed=30  unreserved=10"

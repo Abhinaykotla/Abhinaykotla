@@ -43,6 +43,9 @@
     const thread = $('ap-thread');
     const actions = $('ap-actions');
     const follow = (el) => el.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
+    // The ledger column scrolls once it outgrows the screen; only then does it take keyboard focus.
+    const side = root.querySelector('.ap-ledger');
+    const fit = () => side.toggleAttribute('tabindex', side.scrollHeight > side.clientHeight + 1) && side.setAttribute('tabindex', '0');
 
     function reset() {
         state = { available: demo.wallet.balance, reserved: 0, spent: 0 };
@@ -53,6 +56,7 @@
         actions.innerHTML = '';
         renderWallet();
         renderPrompts();
+        fit();
     }
 
     function renderWallet() {
@@ -89,6 +93,7 @@
         li.className = `is-${kind}`;
         li.innerHTML = `<span>${esc(action)}</span><span class="ap-kind">${esc(kind)}</span><span class="ap-amount">${esc(amount)}</span>`;
         rows.prepend(li);
+        fit();
     }
 
     function audit(line) {
@@ -98,6 +103,18 @@
         const t = new Date();
         li.textContent = `${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}:${String(t.getSeconds()).padStart(2, '0')}  ${line}`;
         rows.prepend(li);
+        fit();
+    }
+
+    // The wallet never goes below zero: a run it cannot cover is refused before anything is reserved.
+    function covered(need, what) {
+        if (need <= state.available) return true;
+        ledger(what, '0', 'blocked');
+        audit(`plan.rejected  reason=insufficient_credits  needed=${need}  available=${state.available}`);
+        const blocked = demo.empty.blocked.replace('{need}', need).replace('{available}', state.available);
+        say('guard', `<p><strong>${esc(blocked)}</strong></p><p>${esc(demo.empty.fix)}</p>`);
+        finish();
+        return false;
     }
 
     // ---------- Run a task ----------
@@ -107,6 +124,7 @@
         say('user', esc(task.label));
         await wait(500);
         const total = task.steps.reduce((sum, s) => sum + s.reserve, 0);
+        if (!covered(total, `plan, ${total} credits`)) return;
         const message = say('agent', `
             <p>${esc(task.reply)}</p>
             <ol class="ap-plan">
@@ -114,7 +132,7 @@
                     <li data-step="${i}">
                         <span class="ap-tool">${esc(s.tool)}</span>
                         <span class="ap-text">${esc(s.text)}</span>
-                        <span class="ap-cost">${s.reserve ? `${s.reserve} credits` : 'free'}</span>
+                        <span class="ap-cost">${s.reserve ? `${s.reserve} ${s.reserve === 1 ? 'credit' : 'credits'}` : 'free'}</span>
                         <span class="ap-state" aria-hidden="true"></span>
                     </li>`).join('')}
             </ol>
@@ -190,6 +208,7 @@
         await wait(500);
         say('agent', `<p>${esc(attack.reply)}</p>`);
         await wait(700);
+        if (attack.reserve && !covered(attack.reserve, attack.replay ? 'reserve image' : 'reserve run A')) return;
 
         if (attack.replay) {
             state.available -= 6; state.reserved += 6; renderWallet();
@@ -220,7 +239,13 @@
     function finish() {
         setBusy(false);
         actions.innerHTML = `<button type="button" class="btn" data-act="reset">Start over</button>`;
-        actions.onclick = (e) => { if (e.target.closest('[data-act="reset"]')) reset(); };
+        actions.onclick = (e) => {
+            if (!e.target.closest('[data-act="reset"]')) return;
+            reset();
+            $('ap-prompts').querySelector('button').focus({ preventScroll: true });
+        };
+        // The button that was pressed is gone, so keyboard focus moves to the next thing to press.
+        if (document.activeElement === document.body) actions.firstElementChild.focus({ preventScroll: true });
     }
 
     root.addEventListener('click', (e) => {
