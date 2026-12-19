@@ -25,8 +25,8 @@
             <div class="sk-tabs" role="tablist" aria-label="Which model to show">
                 ${data.models.map((model, i) => `<button type="button" role="tab" class="ap-tab" data-model="${esc(model.id)}" aria-selected="${i === 0}">${esc(model.label)}</button>`).join('')}
             </div>
-            <p class="sk-size display" id="sk-size" aria-live="polite">${esc(format(big.size))}</p>
-            <p class="sk-note" id="sk-note">${esc(big.note)}</p>
+            <p class="sk-size display" id="sk-size">${esc(format(big.size))}</p>
+            <p class="sk-note" id="sk-note" aria-live="polite">${esc(big.note)}</p>
             <p class="sk-caption">${esc(data.caption)}</p>
             <dl class="sk-facts">
                 ${data.facts.map(fact => `<div><dt>${esc(fact.value)}</dt><dd>${esc(fact.label)}</dd></div>`).join('')}
@@ -65,8 +65,16 @@
         frame = requestAnimationFrame(tick);
     }
 
+    // It shrinks once by itself, a moment after the page opens, so nobody has to guess that the
+    // switch is there. A click before that cancels it, and nothing moves under reduced motion.
+    const first = reduced ? 0 : setTimeout(() => {
+        if (document.visibilityState === 'visible') show(data.models[data.models.length - 1]);
+    }, 1800);
+
     root.addEventListener('click', (e) => {
         const tab = e.target.closest('[data-model]');
-        if (tab) show(data.models.find(model => model.id === tab.dataset.model));
+        if (!tab) return;
+        clearTimeout(first);
+        show(data.models.find(model => model.id === tab.dataset.model));
     });
 })();

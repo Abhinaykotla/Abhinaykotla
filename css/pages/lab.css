@@ -725,15 +725,17 @@
     display: grid;
     grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
     column-gap: 72px;
-    align-items: end;
+    align-items: start;
     padding-top: 44px;
 }
 
-/* The stage is a square; the model is a square inside it whose side follows --side (0 to 1). */
+/* The stage is a square; the model is a square inside it whose side follows --side (0 to 1).
+   The stage gives way on a short screen, so both squares stay in view without scrolling. */
 .sk-stage {
     position: relative;
     width: 100%;
     max-width: 560px;
+    max-width: min(560px, max(260px, calc(100svh - 430px)));
     aspect-ratio: 1;
 }
 
@@ -747,12 +749,12 @@
     --side: 1;
     position: absolute;
     left: 0;
-    bottom: 0;
+    top: 0;
     width: 100%;
     height: 100%;
     background: var(--ink);
     transform: scale(var(--side));
-    transform-origin: left bottom;
+    transform-origin: left top;
     transition: transform 0.9s cubic-bezier(0.6, 0, 0.2, 1), background-color 0.9s ease;
 }
 
@@ -819,6 +821,14 @@
 
     .sk-stage {
         max-width: 420px;
+        max-width: min(420px, max(220px, calc(100svh - 400px)));
+    }
+
+    /* The switch is under the squares here, so the small one stays in the corner next to it. */
+    .sk-model {
+        top: auto;
+        bottom: 0;
+        transform-origin: left bottom;
     }
 }
 
