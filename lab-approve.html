@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Approve the plan | Lab | Abhinay Kotla</title>
+    <meta name="description"
+        content="A simulation of the Co-pilot and spend ledger Abhinay Kotla built: approve a plan, watch the ledger, then try to break it.">
+    <link rel="canonical" href="https://abhinaykotla.com/lab-approve.html">
+    <meta property="og:title" content="Approve the plan | Lab | Abhinay Kotla">
+    <meta property="og:description" content="A simulation of the Co-pilot and spend ledger Abhinay Kotla built: approve a plan, watch the ledger, then try to break it.">
+    <meta property="og:url" content="https://abhinaykotla.com/lab-approve.html">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://abhinaykotla.com/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Abhinay Kotla, Founding Engineer, AI Agents and Guardrails, above a line drawing of a career from 2020 to now.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta name="theme-color" content="#0c0c0b">
+    <script>
+        // Parts of this page are drawn by its scripts. Until they have run, css/base.css keeps those
+        // parts hidden, so nothing shows half-built and then jumps. js/main.js lifts this.
+        document.documentElement.classList.add('pending');
+        setTimeout(function () { document.documentElement.classList.remove('pending'); }, 4000);
+    </script>
+    <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/main.css?v=34">
+    <link rel="stylesheet" href="css/pages/lab.css?v=8">
+</head>
+
+<body>
+    <header class="bar">
+        <div class="wrap">
+            <a href="index.html">Abhinay Kotla</a>
+            <nav aria-label="Main">
+                <a href="index.html#work">Work</a>
+                <a href="index.html#lab" class="active">Lab</a>
+                <a class="wide-only" href="index.html#projects">Projects</a>
+                <a href="blog.html">Writing</a>
+                <a class="js-resume" href="js/data/Abhinay_s_CV.pdf" download="Abhinay_Kotla_Resume.pdf">Resume</a>
+                <a class="wide-only" href="index.html#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <div class="sh grid page-head">
+            <h1 class="display">Approve the plan</h1>
+            <p>A simulation of the Co-pilot and spend ledger I built at Anthum. Same rules, made-up credits. Run a
+                task, then try to break it.</p>
+        </div>
+        <div class="approve" id="approve-app"></div>
+
+        <section class="section" id="more">
+            <div class="sh grid">
+                <h2 class="display">More in the Lab</h2>
+                <p>Other pieces of my work you can try on this site.</p>
+            </div>
+            <div id="lab-more" data-current="approve"></div>
+        </section>
+    </main>
+
+    <footer class="end wrap end-links">
+        <div class="ft">
+            <a href="index.html">Back to the home page</a>
+            <nav aria-label="Contact links">
+                <a class="js-resume" href="js/data/Abhinay_s_CV.pdf" download="Abhinay_Kotla_Resume.pdf">Resume (PDF)</a>
+                <a href="mailto:abhinaykotla@gmail.com">Email</a>
+                <a href="https://linkedin.com/in/abhinaykotla" target="_blank" rel="noopener">LinkedIn</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="js/data/lab.js?v=5"></script>
+    <script src="js/data/demo.js?v=5"></script>
+    <script src="js/lab-rows.js?v=1"></script>
+    <script src="js/lab-approve.js?v=5"></script>
+    <script src="js/main.js?v=34"></script>
+</body>
+
+</html>

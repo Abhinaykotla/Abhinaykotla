@@ -1,591 +1,192 @@
-// Web Interface JavaScript
-class WebInterface {
-    constructor() {
-        this.init();
-    }
+// Renders the home page (index.html) from window.portfolioData: the intro, the career map,
+// and the Lab, Work, Projects, Stack, Education and Writing indexes, plus the contact footer.
+// Runs as soon as it loads (the script sits at the end of <body>), so content is in place before first paint.
+(function () {
+    const data = window.portfolioData;
+    if (!data) return;
 
-    init() {
-        this.setupNavigation();
-        this.setupSmoothScrolling();
-        this.setupAnimations();
-        this.loadContent();
-        this.setupContactForm();
-        this.setupMobileOptimizations();
-        this.setupResumeDownload();
-    }
+    const esc = (value) => String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    const set = (id, html) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = html;
+    };
+    const row = (id, inner, cls = '') =>
+        `<article class="row grid ${cls}"${id ? ` id="${esc(id)}"` : ''}>${inner}</article>`;
+    const paragraphs = (items = []) => items.map(text => `<p>${esc(text)}</p>`).join('');
+    const labById = Object.fromEntries((data.lab || []).map(piece => [piece.id, piece]));
+    const outLink = (link) =>
+        `<a class="plain" href="${esc(link.href)}" target="_blank" rel="noopener">${esc(link.label)}</a>`;
+    const labLink = (id) => {
+        const piece = labById[id];
+        return piece && piece.href ? `<a class="link" href="${esc(piece.href)}">${esc(piece.title)} &rarr;</a>` : '';
+    };
 
-    setupMobileOptimizations() {
-        this.setupTouchGestures();
-        this.setupViewportHandling();
-        this.setupMobileMenuAutoClose();
-        this.setupResponsiveImages();
-    }
+    // ---------- Intro ----------
+    const [role, focus] = String(data.title || '').split(' | ');
+    set('intro', `
+        <p class="i1"><b>${esc(role)}</b>${esc(focus)}</p>
+        <p class="i2">${esc(data.pitch)} ${esc(data.background)}</p>
+        <p class="i3"><b>${esc(data.availability?.label)}</b>${esc(data.availability?.where)}</p>`);
 
-    setupTouchGestures() {
-        // Add touch feedback for interactive elements
-        const interactiveElements = document.querySelectorAll('.btn, .project-link, .filter-btn, .nav-link');
+    // ---------- Career map ----------
+    // One drawing, 1360 units wide. Time runs left to right and today is always the last stop.
+    function renderMap(map) {
+        const X0 = 70, X1 = 1311, MAIN = 160, UPPER = 70, LOWER = 250;
+        const today = new Date();
+        const yearStart = new Date(today.getFullYear(), 0, 1);
+        const now = today.getFullYear() + (today - yearStart) / (365.25 * 864e5);
+        const x = (t) => Math.round((X0 + (t - map.from) * (X1 - X0) / (now - map.from)) * 10) / 10;
+        const lineY = { main: MAIN, upper: UPPER, lower: LOWER };
 
-        interactiveElements.forEach(element => {
-            element.addEventListener('touchstart', () => {
-                element.style.transform = 'scale(0.95)';
-            });
+        const years = [];
+        for (let y = map.from; y <= Math.floor(now); y++) years.push(y);
+        const guides = years.map(y => `M${x(y)} 20V312`).join('');
+        const yearLabels = years.map(y => `<text class="yr" x="${x(y)}" y="334" text-anchor="middle">${y}</text>`).join('');
 
-            element.addEventListener('touchend', () => {
-                setTimeout(() => {
-                    element.style.transform = '';
-                }, 100);
-            });
-        });
-    }
+        const a = x(map.split.from), b = x(map.split.to);
+        const run = x(map.split.from + 0.33) - a;
+        const branch = (y) => `M${a} ${MAIN}C${a + run * 0.5} ${MAIN} ${a + run * 0.5} ${y} ${a + run} ${y}`
+            + `H${b - run}C${b - run * 0.5} ${y} ${b - run * 0.5} ${MAIN} ${b} ${MAIN}`;
 
-    setupViewportHandling() {
-        // Handle viewport changes and orientation
-        const handleViewportChange = () => {
-            // Close mobile menu on orientation change
-            const hamburger = document.querySelector('.hamburger');
-            const navMenu = document.querySelector('.nav-menu');
-
-            if (hamburger && navMenu) {
-                hamburger.classList.remove('active');
-                navMenu.classList.remove('active');
-            }
-
-            // Adjust terminal height on mobile
-            if (window.innerWidth <= 768) {
-                const terminal = document.querySelector('.terminal');
-                if (terminal) {
-                    terminal.style.height = `${window.innerHeight - 40}px`;
-                }
-            }
+        const label = (stop, cx, cy) => {
+            const left = stop.side === 'below-left';
+            const above = stop.side === 'above';
+            const tx = left ? cx - 12 : cx - 6;
+            const anchor = left ? ' text-anchor="end"' : '';
+            const y1 = above ? cy - 36 : cy + 29;
+            return `<text x="${tx}" y="${y1}"${anchor}>${esc(stop.label)}</text>`
+                + `<text class="sub" x="${tx}" y="${y1 + 17}"${anchor}>${esc(stop.sub)}</text>`;
         };
-
-        window.addEventListener('orientationchange', handleViewportChange);
-        window.addEventListener('resize', handleViewportChange);
-    }
-
-    setupMobileMenuAutoClose() {
-        // Close mobile menu when clicking outside
-        document.addEventListener('click', (e) => {
-            const hamburger = document.querySelector('.hamburger');
-            const navMenu = document.querySelector('.nav-menu');
-
-            if (navMenu && navMenu.classList.contains('active')) {
-                if (!navMenu.contains(e.target) && !hamburger.contains(e.target)) {
-                    hamburger.classList.remove('active');
-                    navMenu.classList.remove('active');
-                }
-            }
-        });
-    }
-
-    setupResponsiveImages() {
-        // Handle responsive project images (if they exist)
-        const projectImages = document.querySelectorAll('.project-image');
-        projectImages.forEach(img => {
-            img.style.backgroundSize = 'cover';
-            img.style.backgroundPosition = 'center';
-        });
-    }
-
-    setupNavigation() {
-        // Mobile menu toggle
-        const hamburger = document.querySelector('.hamburger');
-        const navMenu = document.querySelector('.nav-menu');
-
-        if (hamburger && navMenu) {
-            hamburger.addEventListener('click', () => {
-                hamburger.classList.toggle('active');
-                navMenu.classList.toggle('active');
-            });
-
-            // Close menu when clicking on a link
-            document.querySelectorAll('.nav-link').forEach(link => {
-                link.addEventListener('click', () => {
-                    hamburger.classList.remove('active');
-                    navMenu.classList.remove('active');
-                });
-            });
-        }
-
-        // Active navigation highlighting
-        this.setupActiveNavigation();
-    }
-
-    setupActiveNavigation() {
-        const sections = document.querySelectorAll('.section[id]');
-        const navLinks = document.querySelectorAll('.nav-link');
-
-        const observerOptions = {
-            threshold: 0.3,
-            rootMargin: '-100px 0px -100px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const id = entry.target.getAttribute('id');
-
-                    // Remove active class from all links
-                    navLinks.forEach(link => link.classList.remove('active'));
-
-                    // Add active class to current link
-                    const activeLink = document.querySelector(`.nav-link[href="#${id}"]`);
-                    if (activeLink) {
-                        activeLink.classList.add('active');
-                    }
-                }
-            });
-        }, observerOptions);
-
-        sections.forEach(section => observer.observe(section));
-    }
-
-    setupSmoothScrolling() {
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    const headerOffset = 80;
-                    const elementPosition = target.getBoundingClientRect().top;
-                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-                    window.scrollTo({
-                        top: offsetPosition,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-    }
-
-    setupAnimations() {
-        // Enhanced Intersection Observer for scroll-reveal animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -80px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('fade-in');
-                    entry.target.classList.add('revealed');
-                }
-            });
-        }, observerOptions);
-
-        // Observe elements for animation
-        document.querySelectorAll('.skill-category, .timeline-item, .project-card, .blog-card').forEach(el => {
-            observer.observe(el);
-        });
-
-        // Setup additional reveal animations
-        this.setupContactReveal();
-        this.setupAboutReveal();
-
-        // Typing animation for hero title
-        this.setupTypingAnimation();
-    }
-
-    setupContactReveal() {
-        const contactInfo = document.querySelector('.contact-info');
-        const contactForm = document.querySelector('.contact-form');
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('revealed');
-                }
-            });
-        }, { threshold: 0.2 });
-
-        if (contactInfo) observer.observe(contactInfo);
-        if (contactForm) observer.observe(contactForm);
-    }
-
-    setupAboutReveal() {
-        const aboutContent = document.querySelector('.about-content');
-        const education = document.querySelector('.education');
-        const certifications = document.querySelector('.certifications');
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('revealed');
-                }
-            });
-        }, { threshold: 0.2 });
-
-        if (aboutContent) observer.observe(aboutContent);
-        if (education) observer.observe(education);
-        if (certifications) observer.observe(certifications);
-    }
-
-    setupTypingAnimation() {
-        const typingElements = document.querySelectorAll('.typing-text');
-        if (!typingElements.length) return;
-
-        let elementIndex = 0;
-
-        const typeElement = (element) => {
-            const text = element.textContent;
-            element.textContent = '';
-            let i = 0;
-
-            const typeWriter = () => {
-                if (i < text.length) {
-                    element.textContent += text.charAt(i);
-                    i++;
-                    setTimeout(typeWriter, 100);
-                } else {
-                    // Move to next element after finishing current one
-                    elementIndex++;
-                    if (elementIndex < typingElements.length) {
-                        setTimeout(() => typeElement(typingElements[elementIndex]), 200);
-                    }
-                }
-            };
-
-            typeWriter();
-        };
-
-        // Start typing animation after a delay
-        setTimeout(() => typeElement(typingElements[0]), 1000);
-    }
-
-    loadContent() {
-        // Try multiple ways to access the data
-        let data = portfolioData;
-        if (typeof data === 'undefined') {
-            data = window.portfolioData;
-        }
-
-        if (typeof data === 'undefined') {
-            setTimeout(() => this.loadContent(), 200);
-            return;
-        }
-
-        window.portfolioData = data; // Ensure it's globally available
-
-        this.loadAboutContent();
-        this.loadSkillsContent();
-        this.loadExperienceContent();
-        this.loadProjectsContent();
-        this.loadBlogContent();
-
-        // Setup project filters after content is loaded
-        setTimeout(() => this.setupProjectFilters(), 100);
-    }
-
-    loadAboutContent() {
-        const aboutSummary = document.getElementById('about-summary');
-        const educationList = document.getElementById('education-list');
-        const certificationsList = document.getElementById('certifications-list');
-
-        const data = window.portfolioData || portfolioData;
-        console.log('loadAboutContent called with data:', data);
-
-        if (aboutSummary && data?.summary) {
-            console.log('Setting about summary:', data.summary);
-            aboutSummary.textContent = data.summary;
-        } else {
-            console.warn('About summary not loaded:', { aboutSummary, summary: data?.summary });
-        }
-
-        if (educationList && data?.education) {
-            educationList.innerHTML = data.education.map(edu => `
-                <div class="education-item">
-                    <div class="degree">${edu.degree}</div>
-                    <div class="institution">${edu.institution}</div>
-                </div>
-            `).join('');
-        }
-
-        if (certificationsList && data?.certifications) {
-            certificationsList.innerHTML = `
-                <ul class="certification-list">
-                    ${data.certifications.map(cert => {
-                // Handle both old string format and new object format
-                if (typeof cert === 'string') {
-                    return `<li>${cert}</li>`;
-                } else if (cert.name && cert.link) {
-                    return `<li><a href="${cert.link}" target="_blank" rel="noopener noreferrer" class="certification-link">${cert.name}</a></li>`;
-                } else {
-                    return `<li>${cert.name || cert}</li>`;
-                }
-            }).join('')}
-                </ul>
-            `;
-        }
-    }
-
-    loadSkillsContent() {
-        const skillsContent = document.getElementById('skills-content');
-        if (!skillsContent) return;
-
-        const skillsHTML = Object.entries(portfolioData.skills).map(([category, data]) => {
-            const icon = this.getSkillIcon(category);
-            return `
-                <div class="skill-category">
-                    <h3>
-                        <i class="${icon}"></i>
-                        ${category}
-                    </h3>
-                    <div class="skill-tags">
-                        ${data.items.map(skill => `
-                            <span class="skill-tag">${skill}</span>
-                        `).join('')}
-                    </div>
-                </div>
-            `;
+        const stops = map.stops.map(stop => {
+            const cx = x(stop.at), cy = lineY[stop.line];
+            return `<a href="${esc(stop.href)}"><circle class="hit" cx="${cx}" cy="${cy}" r="16"/>`
+                + `<circle class="stop" cx="${cx}" cy="${cy}" r="6"/>${label(stop, cx, cy)}</a>`;
         }).join('');
 
-        skillsContent.innerHTML = skillsHTML;
-    }
+        const study = map.study;
+        const sx = Math.max(X0, x(study.from)), sEnd = x(study.to);
+        const studyLine = `${x(study.from) < X0 ? `<path class="quiet" d="M24 ${LOWER}H${X0}" stroke-dasharray="3 5"/>` : ''}`
+            + `<path class="quiet" d="M${sx} ${LOWER}H${sEnd}"/><circle class="stop quiet" cx="${sEnd}" cy="${LOWER}" r="5"/>`
+            + `<a href="${esc(study.href)}"><text x="${sx}" y="${LOWER + 26}">${esc(study.label)}</text>`
+            + `<text class="sub" x="${sx}" y="${LOWER + 43}">${esc(study.sub)}</text></a>`;
 
-    getSkillIcon(category) {
-        const icons = {
-            'Programming Languages': 'fas fa-code',
-            'Machine Learning & AI': 'fas fa-brain',
-            'Frameworks & Libraries': 'fas fa-layer-group',
-            'Big Data & Cloud': 'fas fa-cloud',
-            'DevOps & Deployment': 'fas fa-cogs',
-            'Soft Skills': 'fas fa-users'
-        };
-        return icons[category] || 'fas fa-star';
-    }
-
-    loadExperienceContent() {
-        const timeline = document.getElementById('timeline');
-        if (!timeline) return;
-
-        const experienceHTML = portfolioData.experience.map(exp => `
-            <div class="timeline-item">
-                <div class="timeline-content">
-                    <h3 class="experience-title">${exp.title}</h3>
-                    <div class="experience-company">${exp.company}</div>
-                    <div class="experience-period">${exp.period} | ${exp.location}</div>
-                    <p class="experience-description">${exp.description}</p>
-                    <div class="experience-technologies">
-                        ${exp.technologies.map(tech => `
-                            <span class="tech-tag">${tech}</span>
-                        `).join('')}
-                    </div>
-                </div>
+        return `
+            <div class="map-scroll" id="map-scroll">
+                <svg viewBox="0 14 1360 330" role="group" aria-label="Career map from ${map.from} to now. Each stop links to that part of the page.">
+                    <path class="guide" d="${guides}"/>${yearLabels}
+                    ${studyLine}
+                    <path class="route" d="M${x(map.stops[0].at)} ${MAIN}H${a}"/>
+                    <path class="route" d="${branch(UPPER)}"/>
+                    <path class="route" d="${branch(LOWER)}"/>
+                    <path class="route" d="M${b} ${MAIN}H${X1}"/>
+                    <path class="route" d="M${X1} ${MAIN}H1356" stroke-dasharray="3 5"/>
+                    ${stops}
+                    <circle class="now-halo" cx="${X1}" cy="${MAIN}" r="12"/>
+                    <circle class="now" cx="${X1}" cy="${MAIN}" r="5.5"/>
+                    <text x="${X1}" y="${MAIN + 34}" text-anchor="middle">${esc(map.now)}</text>
+                </svg>
             </div>
-        `).join('');
-
-        timeline.innerHTML = experienceHTML;
+            <figcaption class="map-cap">
+                <span>${esc(map.caption)} <span class="wide-only">${esc(map.hint)}</span><span class="narrow-only">${esc(map.hintTouch)}</span></span>
+                <span class="wide-only"><i aria-hidden="true">&#9679;</i> ${esc(map.legend)}</span>
+            </figcaption>`;
+    }
+    if (data.map) {
+        set('map', renderMap(data.map));
+        // On a phone the map is wider than the screen: start at today, swipe back in time.
+        const scroller = document.getElementById('map-scroll');
+        if (scroller) scroller.scrollLeft = scroller.scrollWidth;
     }
 
-    loadProjectsContent() {
-        const projectsGrid = document.getElementById('projects-grid');
-        if (!projectsGrid) return;
+    // ---------- Lab ----------
+    set('lab-rows', window.labRows ? window.labRows(data.lab) : '');
 
-        const projectsHTML = portfolioData.projects.map(project => `
-            <div class="project-card" data-category="${project.category}">
-                <div class="project-image" style="background-image: url('${project.image || 'images/projects/placeholder.svg'}')" role="img" aria-label="${project.title} project preview"></div>
-                <div class="project-content">
-                    <h3 class="project-title">${project.title}</h3>
-                    <p class="project-description">${project.description}</p>
-                    <div class="project-technologies">
-                        ${project.technologies.map(tech => `
-                            <span class="tech-tag">${tech}</span>
-                        `).join('')}
-                    </div>
-                    <div class="project-links">
-                        <a href="${project.github}" class="project-link" target="_blank" aria-label="View ${project.title} on GitHub">
-                            <i class="fab fa-github" aria-hidden="true"></i>
-                            GitHub
-                        </a>
-                    </div>
+    // ---------- Work ----------
+    set('work-rows', (data.experience || []).map(job => {
+        const place = job.type ? `${job.company}, ${job.type.toLowerCase()}` : job.company;
+        const labLinks = (job.lab || []).map(labLink).join('');
+        const built = job.groups?.length ? `built-${job.id}` : '';
+        return row(`work-${job.id}`, `
+            <span class="y">${esc(job.years)}</span>
+            <h3 class="t">${esc(job.role)}<small>${esc(place)}</small></h3>
+            <div class="d">
+                ${job.summary ? `<p>${esc(job.summary)}</p>` : paragraphs(job.bullets)}
+                <div class="acts">
+                    ${built ? `<button type="button" class="more" aria-expanded="false" aria-controls="${built}"><b>What I built there</b></button>` : ''}
+                    ${labLinks ? `<span>Try it in the Lab: ${labLinks}</span>` : ''}
+                    ${job.links?.length ? `<span>${job.links.map(outLink).join('')}</span>` : ''}
                 </div>
-            </div>
-        `).join('');
+                ${built ? `<div class="built" id="${built}" hidden>
+                    <p class="when">${esc(job.dates)}</p>
+                    ${job.context ? `<p>${esc(job.context)}</p>` : ''}
+                    ${job.groups.map(group => `${group.heading ? `<h4>${esc(group.heading)}</h4>` : ''}${paragraphs(group.bullets)}`).join('')}
+                </div>` : ''}
+                ${job.tags?.length ? `<p class="note">${esc(job.tags.join(', '))}</p>` : ''}
+            </div>`);
+    }).join(''));
 
-        projectsGrid.innerHTML = projectsHTML;
-    }
+    // "What I built there" opens the panel under its own line.
+    document.getElementById('work-rows')?.addEventListener('click', (event) => {
+        const button = event.target.closest('button.more');
+        if (!button) return;
+        const open = button.getAttribute('aria-expanded') !== 'true';
+        button.setAttribute('aria-expanded', String(open));
+        document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+    });
 
-    loadBlogContent() {
-        const blogGrid = document.getElementById('blog-grid');
-        if (!blogGrid) return;
+    // ---------- Projects ----------
+    set('project-rows', (data.projects || []).map(project => {
+        const links = [
+            project.lab ? labLink(project.lab) : '',
+            project.post ? `<a class="plain" href="${esc(project.post)}">Read the post</a>` : '',
+            project.site ? outLink({ label: new URL(project.site).hostname, href: project.site }) : '',
+            project.github ? outLink({ label: 'GitHub', href: project.github }) : ''
+        ].join('');
+        return row('', `
+            <span class="y">${esc(project.kind)}</span>
+            <h3 class="t">${esc(project.title)}</h3>
+            <div class="d">
+                <p>${esc(project.description)}</p>
+                <p class="note">${esc((project.technologies || []).join(', '))}</p>
+                ${links ? `<p class="note links">${links}</p>` : ''}
+            </div>`);
+    }).join(''));
 
-        const blogHTML = portfolioData.blogPosts.map(post => `
-            <article class="blog-card" onclick="window.location.href='blog-post.html?slug=${post.slug}'" style="cursor: pointer;" tabindex="0" role="button" aria-label="Read article: ${post.title}">
-                <div class="blog-image" style="background-image: url('${post.image || 'images/blog/placeholder.svg'}')" role="img" aria-label="${post.title} article preview"></div>
-                <div class="blog-content">
-                    <h3 class="blog-title">${post.title}</h3>
-                    <p class="blog-excerpt">${post.excerpt}</p>
-                    <div class="blog-meta">
-                        <span class="blog-date">${this.formatDate(post.date)}</span>
-                        <span class="blog-read-time">${post.readTime}</span>
-                    </div>
-                    <div class="blog-tags">
-                        ${post.tags.map(tag => `
-                            <span class="blog-tag">${tag}</span>
-                        `).join('')}
-                    </div>
-                </div>
-            </article>
-        `).join('');
+    // ---------- Stack ----------
+    set('stack-rows', (data.skills || []).map(group => row('', `
+        <h3 class="t">${esc(group.category)}</h3>
+        <div class="d"><p>${esc(group.items.join(', '))}</p></div>`, 'stack')).join(''));
 
-        blogGrid.innerHTML = blogHTML;
-    }
+    // ---------- Education ----------
+    set('education-rows', (data.education || []).map(school => row('', `
+        <span class="y">${esc(school.years)}</span>
+        <h3 class="t">${esc(school.degree)}</h3>
+        <div class="d"><p>${esc(school.school)}</p><p class="note">${esc(school.detail)}</p></div>`)).join(''));
 
-    setupProjectFilters() {
-        const filterButtons = document.querySelectorAll('.filter-btn');
-        const projectCards = document.querySelectorAll('.project-card');
+    // ---------- Writing ----------
+    const month = (iso) => new Date(`${iso}T00:00:00`).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+    set('writing-rows', (data.blogPosts || []).map(post => {
+        const live = post.status === 'published';
+        return row('', `
+            <span class="y">${live ? esc(month(post.date)) : 'Coming soon'}</span>
+            <h3 class="t">${live ? `<a class="plain" href="blog-post.html?slug=${esc(post.slug)}">${esc(post.title)}</a>` : esc(post.title)}</h3>
+            <div class="d"><p>${esc(post.excerpt)}</p>${live ? `<p class="note">${esc(post.readTime)}</p>` : ''}</div>`, live ? '' : 'soon');
+    }).join(''));
 
-        filterButtons.forEach(button => {
-            button.addEventListener('click', () => {
-                const filter = button.getAttribute('data-filter');
-
-                // Update active button
-                filterButtons.forEach(btn => btn.classList.remove('active'));
-                button.classList.add('active');
-
-                // Filter projects
-                projectCards.forEach(card => {
-                    const category = card.getAttribute('data-category');
-                    if (filter === 'all' || category === filter) {
-                        card.style.display = 'block';
-                        setTimeout(() => {
-                            card.style.opacity = '1';
-                            card.style.transform = 'translateY(0)';
-                        }, 10);
-                    } else {
-                        card.style.opacity = '0';
-                        card.style.transform = 'translateY(20px)';
-                        setTimeout(() => {
-                            card.style.display = 'none';
-                        }, 300);
-                    }
-                });
-            });
-        });
-    }
-
-    setupContactForm() {
-        const form = document.getElementById('contact-form');
-        if (!form) return;
-
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
-
-            const formData = new FormData(form);
-            const data = {
-                name: formData.get('name'),
-                email: formData.get('email'),
-                message: formData.get('message')
-            };
-
-            // Here you would typically send the data to a server
-            // For now, we'll just show a success message
-            this.showNotification('Message sent successfully! I\'ll get back to you soon.', 'success');
-            form.reset();
-        });
-    }
-
-    showNotification(message, type = 'info') {
-        const notification = document.createElement('div');
-        notification.className = `notification notification-${type}`;
-        notification.textContent = message;
-
-        // Add styles
-        Object.assign(notification.style, {
-            position: 'fixed',
-            top: '20px',
-            right: '20px',
-            background: type === 'success' ? 'var(--accent-success)' : 'var(--accent-primary)',
-            color: 'var(--bg-primary)',
-            padding: '12px 24px',
-            borderRadius: '8px',
-            boxShadow: 'var(--shadow-lg)',
-            zIndex: '10000',
-            transform: 'translateX(100%)',
-            transition: 'transform 0.3s ease'
-        });
-
-        document.body.appendChild(notification);
-
-        // Animate in
-        setTimeout(() => {
-            notification.style.transform = 'translateX(0)';
-        }, 10);
-
-        // Remove after 3 seconds
-        setTimeout(() => {
-            notification.style.transform = 'translateX(100%)';
-            setTimeout(() => {
-                if (notification.parentNode) {
-                    notification.parentNode.removeChild(notification);
-                }
-            }, 300);
-        }, 3000);
-    }
-
-    formatDate(dateString) {
-        const options = { year: 'numeric', month: 'long', day: 'numeric' };
-        return new Date(dateString).toLocaleDateString('en-US', options);
-    }
-
-    setupResumeDownload() {
-        // Enhanced resume download with fallback options
-        const resumeLinks = document.querySelectorAll('.nav-download, .btn[href*="CV.pdf"]');
-
-        resumeLinks.forEach(link => {
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
-                this.downloadResume(link);
-            });
-        });
-    }
-
-    async downloadResume(element) {
-        const resumePath = './js/data/Abhinay_s_CV.pdf';
-        const resumePagePath = './resume.html';
-        const filename = 'Abhinay_Kotla_Resume.pdf';
-
-        try {
-            // Method 1: Try direct download with fetch
-            const response = await fetch(resumePath);
-
-            if (response.ok) {
-                const blob = await response.blob();
-                const url = window.URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = filename;
-                a.style.display = 'none';
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                window.URL.revokeObjectURL(url);
-
-                this.showNotification('Resume downloaded successfully!', 'success');
-            } else {
-                throw new Error('File not found');
-            }
-        } catch (error) {
-            console.error('Download failed:', error);
-
-            // Method 2: Fallback to dedicated resume page
-            try {
-                window.open(resumePagePath, '_blank');
-                this.showNotification('Opened dedicated resume page with download options.', 'info');
-            } catch (fallbackError) {
-                console.error('Fallback failed:', fallbackError);
-
-                // Method 3: Final fallback - direct navigation
-                this.showNotification('Redirecting to resume page...', 'info');
-                window.location.href = resumePagePath;
-            }
-        }
-    }
-}
-
-// Export for use in main.js
-if (typeof window !== 'undefined') {
-    window.WebInterface = WebInterface;
-}
+    // ---------- Contact ----------
+    set('contact', `
+        <a class="mail display" href="mailto:${esc(data.email)}">${esc(data.email)}</a>
+        <div class="ft">
+            <span>${esc(data.status)}</span>
+            <nav aria-label="Contact links">
+                <a class="js-resume" href="${esc(data.resume)}" download="Abhinay_Kotla_Resume.pdf">Resume (PDF)</a>
+                <a href="${esc(data.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="${esc(data.github)}" target="_blank" rel="noopener">GitHub</a>
+            </nav>
+        </div>
+        <p class="legal">&copy; ${new Date().getFullYear()} ${esc(data.name)}</p>`);
+})();

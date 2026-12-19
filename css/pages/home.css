@@ -1,0 +1,315 @@
+/* Home page: the name, the intro, the career map, and what is particular to its index rows. */
+
+/* ---------- Name ---------- */
+.name {
+    margin: 26px 0 0 -0.055em;
+    font-size: 15.3cqw;
+    line-height: 0.84;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+}
+
+/* ---------- Intro ---------- */
+.intro {
+    margin-top: 34px;
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.intro b {
+    display: block;
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.intro .i1 {
+    grid-column: 1 / 4;
+}
+
+.intro .i2 {
+    grid-column: 5 / 10;
+    font-size: 21px;
+    line-height: 1.34;
+    letter-spacing: -0.012em;
+    color: var(--ink);
+}
+
+.intro .i3 {
+    grid-column: 10 / 13;
+    justify-self: end;
+}
+
+/* ---------- Career map ---------- */
+.map {
+    margin-top: 38px;
+    padding-top: 8px;
+    border-top: 1px solid var(--rule);
+}
+
+.map svg {
+    width: 100%;
+    height: auto;
+}
+
+.map .guide {
+    fill: none;
+    stroke: var(--guide);
+}
+
+.map .route {
+    fill: none;
+    stroke: var(--route);
+    stroke-width: 1.5;
+}
+
+.map .quiet {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 1.5;
+}
+
+.map .stop {
+    fill: var(--bg);
+    stroke: var(--route);
+    stroke-width: 1.5;
+    transition: fill var(--fade), stroke var(--fade);
+}
+
+.map .stop.quiet {
+    stroke: var(--line);
+}
+
+.map .hit {
+    fill: transparent;
+}
+
+.map text {
+    font-family: var(--font-sans);
+    font-stretch: var(--narrow);
+    font-size: 15px;
+    letter-spacing: 0.005em;
+    fill: var(--ink);
+}
+
+.map text.sub {
+    font-size: 13px;
+    fill: var(--muted);
+}
+
+.map text.yr {
+    font-size: 12.5px;
+    fill: var(--muted);
+}
+
+.map a:hover .stop,
+.map a:focus-visible .stop {
+    fill: var(--accent);
+    stroke: var(--accent);
+}
+
+.map a:hover text:first-of-type,
+.map a:focus-visible text:first-of-type {
+    text-decoration: underline;
+}
+
+.map a:focus-visible {
+    outline: none;
+}
+
+.map .now {
+    fill: var(--accent);
+}
+
+.map .now-halo {
+    fill: none;
+    stroke: var(--accent-soft);
+}
+
+.map-cap {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 6px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.map-cap i {
+    font-style: normal;
+    color: var(--accent);
+}
+
+.narrow-only {
+    display: none;
+}
+
+/* ---------- Work: one line of actions under each role, and the panel it opens ---------- */
+.acts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 24px;
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* A label and its links: they wrap as separate pieces on a narrow screen. */
+.acts span {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 16px;
+}
+
+.more {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 9px;
+    color: var(--ink);
+}
+
+.more b {
+    font-weight: inherit;
+}
+
+.more::before {
+    content: "+";
+    width: 11px;
+    font-size: 17px;
+    line-height: 1;
+    color: var(--accent);
+}
+
+.more[aria-expanded="true"]::before {
+    content: "\2212";
+}
+
+@media (hover: hover) {
+    .more:hover b {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+}
+
+.built {
+    margin-top: 6px;
+    padding-bottom: 8px;
+}
+
+.built h4 {
+    margin: 20px 0 6px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.built p {
+    margin-top: 12px;
+    font-size: 16px;
+}
+
+.built h4 + p {
+    margin-top: 0;
+}
+
+.built .when {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.built .when + p {
+    margin-top: 6px;
+}
+
+.row .d .links a {
+    margin-right: 18px;
+}
+
+.row .d .acts .plain,
+.row .d .links .plain {
+    color: var(--body);
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 4px;
+}
+
+.stack .t {
+    grid-column: 1 / 6;
+    font-size: 22px;
+}
+
+
+@media (max-width: 760px) {
+    .name {
+        margin-top: 18px;
+        font-size: 21.4cqw;
+        line-height: 0.86;
+        white-space: normal;
+    }
+
+    .intro {
+        margin-top: 22px;
+        row-gap: 16px;
+    }
+
+    .intro .i1,
+    .intro .i2,
+    .intro .i3 {
+        grid-column: 1 / 5;
+        justify-self: start;
+    }
+
+    .intro .i2 {
+        font-size: 19px;
+    }
+
+    .map {
+        margin: 28px calc(var(--pad) * -1) 0;
+        padding-top: 4px;
+    }
+
+    .map-scroll {
+        overflow-x: auto;
+        padding: 0 var(--pad);
+        scrollbar-width: none;
+    }
+
+    .map-scroll::-webkit-scrollbar {
+        display: none;
+    }
+
+    .map svg {
+        width: 1010px;
+        max-width: none;
+    }
+
+    .map text {
+        font-size: 17px;
+    }
+
+    .map text.sub {
+        font-size: 15px;
+    }
+
+    .map text.yr {
+        font-size: 14px;
+    }
+
+    .map-cap {
+        padding: 6px var(--pad) 0;
+        font-size: 13px;
+    }
+
+    .narrow-only {
+        display: inline;
+    }
+
+    .map-cap .wide-only {
+        display: none;
+    }
+
+    .stack .t {
+        grid-column: 1 / 5;
+        font-size: 20px;
+    }
+}

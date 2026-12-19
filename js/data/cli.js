@@ -1,408 +1,293 @@
-// CLI Commands and Responses for Developer Mode
+// Terminal mode (Ctrl+K) commands and their responses.
+// The terminal reads only this file and projects.js, so career facts here must match js/data/*.js.
 const cliData = {
     help: {
         description: "Show available commands",
         response: `Available commands:
 
-📋 Portfolio Commands:
-• about          - Display personal information and bio
-• education      - Show educational background
-• skills         - List technical and soft skills
-• experience     - Display work experience and internships
-• projects       - Show all projects
-• project <name> - Get detailed info about a specific project
-• blog           - List recent blog posts
-• contact        - Show contact information
-• resume         - Download my resume/CV
-• interests      - Display research interests and future plans
-• certifications - List professional certifications with verification links
+Portfolio
+• about          - Who I am, in one screen
+• guardrails     - How a paid AI agent run works in the studio I built
+• run            - Watch the Co-pilot run a paid plan, step by step
+• mcp            - Watch an outside AI assistant call the MCP server
+• experience     - Work history
+• projects       - Projects I co-founded, led and researched
+• project <name> - Details on one project (tab completes)
+• skills         - The stack I ship with
+• education      - Degrees
+• blog           - Posts
+• contact        - How to reach me
+• resume         - Download my resume
+• status         - What I'm looking for next
 
-🎮 Fun & Interactive:
-• whoami         - Display current user info
-• banner         - Show ASCII art banner
-• ls / dir       - List available sections
-• tree           - Show portfolio structure
-• stats          - Portfolio statistics
-• quote          - Random tech quote
-• sudo           - Try it and see... 😏
-• matrix         - Enter the Matrix
-• ping           - Check system status
-• history        - Show command history
+Fun
+• whoami, ls, pwd, tree, stats, banner, quote, ping, matrix, sudo, history
 
-🛠️ Utilities:
+Utilities
 • clear          - Clear the terminal
-• help           - Show this help message
-
-Tip: Use tab completion for project names!`
+• exit           - Back to the web view (or press Esc, or Ctrl+K)`
     },
     about: {
         description: "Display personal information",
-        response: `Abhinay Kotla - IT Operations @ UTA | AI/ML Engineer | Full Stack Developer
+        response: `Abhinay Kotla
+Founding Engineer | AI Agents and Guardrails
 
-Experienced professional specializing in AI/ML engineering, automation, and full-stack development. Currently working in IT Operations at UT Arlington, developing AI-powered solutions including NLP chatbots and automation systems. Notable experience in developing AI solutions like emotion-aware chatbots, image recognition systems, and community platforms using React and Firebase. Proficient in TensorFlow, PyTorch, NLP frameworks, and modern web technologies.
+I build AI agents, and the guardrails that let them spend real money.
 
-Current Status: MSCS @ UT Arlington (GPA: 4.0/4.0) | IT Operations Professional
-Location: Arlington, TX
-Specialization: AI, Machine Learning, Deep Learning, NLP, Computer Vision, Full-Stack Development, Automation
+Founding engineer at Anthum Inc. (General Creative), a 3-person startup with
+about 10,700 users. I built its AI generation studio from scratch, then its
+Co-pilot agent and an MCP server, each behind plan approval, a spend ledger
+and audit records. I ship with Claude Code and Codex behind CI and tests,
+on top of ML and full-stack roles since 2020.
 
-Type 'education' for academic background or 'experience' for work history.`
+MS in Computer Science, UT Arlington (GPA 4.0/4.0).
+Remote, or Dallas-Fort Worth.
+
+Try 'guardrails', 'experience' or 'projects'.`
     },
-    education: {
-        description: "Show educational background",
-        response: `Educational Background:
+    guardrails: {
+        description: "How a paid agent run works",
+        response: `How one paid AI agent run moves through the guardrails:
 
-🎓 Masters in Computer Science
-   The University of Texas at Arlington
-   Aug 2025 | GPA: 4.0/4.0 | Arlington, TX
+  copilot ─▶ plan ready: 3 video clips and a voiceover
+      you ─▶ approve plan                              ✓
+   ledger ─▶ reserve credits for this run
+    agent ─▶ generate across 2 providers
+   ledger ─▶ settle what ran, release the rest
+    audit ─▶ logged, within the spend cap               ✓
 
-🎓 BE in Computer Science  
-   Gandhi Institute of Technology and Management
-   April 2023 | CGPA: 8.47 | Hyderabad, India
-
-Type 'certifications' to see professional certifications.`
+Why it matters:
+• Nothing spends until a person approves the plan.
+• Every paid call is reserved, then settled or released, so overlapping
+  runs can't overspend.
+• Outside AI assistants reach an account through MCP with spend caps,
+  consent and audit records.`
     },
-    skills: {
-        description: "List technical and soft skills",
-        response: `Technical Skills:
+    run: {
+        description: "Simulated Co-pilot run",
+        response: `$ copilot "make a 15s ad for a running shoe"
 
-Programming Languages:
-• Python (Advanced), JavaScript, C++, Java, Scala, R, SQL, Bash
+plan (nothing spends until you approve)
+  1. write a 3-shot list ........ free
+  2. 3 product shots ............ 6 cr
+  3. animate the best shot ...... 12 cr
+  4. 15s voiceover .............. 3 cr
+  estimate 21 cr, within your 40 cr cap
 
-Machine Learning & AI:
-• Deep Learning, Generative AI, NLP, Transformer Models
-• GANs, Transfer Learning, Computer Vision, Statistical Analysis
+? approve plan  [y/N] y
 
-Web Development:
-• React, Next.js, Node.js, Firebase, Firestore
-• React Router, Context API, HTML5, CSS3, Responsive Design
+ledger  reserve image   -6   → settle 6
+ledger  reserve video  -12   → settle 10, release +2
+ledger  reserve audio   -3   → settle 3
+audit   plan.approved  spent=19  released=2
 
-Frameworks & Libraries:
-• PyTorch, TensorFlow, Keras, scikit-learn, OpenCV
-• Pandas, Spark, Matplotlib, Hugging Face Transformers
+Simulated. Try the clickable version: type 'exit' and open "Approve the plan" in the Lab.`
+    },
+    mcp: {
+        description: "Simulated MCP tool call",
+        response: `$ assistant → mcp.generate_video { prompt: "sneaker spin", seconds: 6 }
 
-Big Data & Cloud:
-• Apache Spark, Hadoop, Kubernetes, AWS, Google Cloud, Azure, Firebase
+check consent ........... missing
+  ✗ denied: this assistant has no consent to spend from the account
+audit  mcp.denied  tool=generate_video  reason=no_consent
 
-DevOps & Deployment:
-• MLOps, Model Deployment, Docker, GitHub Actions
+owner approves on the consent page, assistant retries
 
-Soft Skills:
-• Research & Innovation, Team Leadership, Technical Documentation
-• Project Management, Mentoring, Full-Stack Development
+check consent ........... ok
+check spend cap ......... 12 cr of 40 cr, ok
+ledger  reserve -12 → settle 12
+audit  mcp.settled  tool=generate_video  credits=12
 
-Type 'experience' to see how I've applied these skills.`
+Every MCP call is consented, capped and logged. (Simulated.)`
     },
     experience: {
         description: "Display work experience",
         response: `Work Experience:
 
-💻 IT Operations
-   UT Arlington Office of Information Technology | Sep 2024 - Present
-   • Designed AI-powered chatbot using Python and NLP for campus IT
-   • Automated support queries through model-based intent detection
-   • Improved ticket resolution time by 18%
-   • Deployed retraining pipelines with ServiceNow integration
-   • Developed automation scripts and optimized infrastructure workflows
-   Technologies: Python, NLP, Machine Learning, AI, ServiceNow, Automation
+Founding Engineer
+   Anthum Inc. (General Creative) | Feb 2026 - Present | Remote
+   • Built the AI generation studio from scratch: node-based canvas and a
+     multi-track video editor, 7 AI providers behind one API, 15,000 to
+     20,000 generations a month
+   • Added the Co-pilot, an AI agent that asks before any paid run, with a
+     spend ledger so overlapping runs can't overspend
+   • Shipped an MCP server for outside AI assistants, with spend caps,
+     consent and audit records
+   • Led design and review for 394 merged PRs in ten months, with Claude
+     Code and Codex writing the code, behind about 7,450 unit tests
+   • Built ad attribution, creator pay and Stripe billing
 
-🛠️ OIT Tech Support
-   UT Arlington Office of Information Technology | Aug 2024 - Sep 2024
-   • Supported ~5,000+ users, resolving hardware, software, and network issues
-   • Documented IT workflows and created knowledge-base SOPs
-   • Reduced ticket escalations by 20%
-   • Assisted in device imaging, switch configurations, network maintenance
-   Technologies: Linux, macOS, Windows, Technical Documentation, IT Support
+Co-Founder (part-time)
+   FinAI and Tudu | May 2024 - Jan 2026
+   • FinAI: multi-agent finance app (holdings, news risk, Plaid spending)
+   • Tudu: AI task planner that turns plain notes into scheduled tasks
 
-🌐 Full Stack Developer
-   Saintechinc | Feb 2023 - Nov 2023 | Remote
-   • Built and deployed responsive full-stack application
-   • Achieved 99.9% uptime and improved SEO metrics by 40%
-   • Implemented secure user roles and real-time analytics
-   • Applied component-based architecture for scalability
-   Technologies: Python, React, Node.js, REST APIs, Authentication, Deployment
+Graduate Research Assistant (part-time)
+   UT Arlington, IT Operations | Aug 2024 - Dec 2025
+   • ServiceNow support assistant with RAG; resolution time fell 18%
 
-📚 ML Content Developer
-   SmartKnowers | Jun 2022 - Jul 2022 | Remote
-   • Designed ML learning modules on model evaluation and data pipelines
-   • Delivered interactive Jupyter notebooks and exercises
-   • Increased course engagement by 30%
-   Technologies: Machine Learning, Jupyter, Content Creation, Cloud Deployment
+AI Engineer
+   Saintech Solutions LLC | Aug 2022 - Dec 2023 | Remote
+   • First technical hire: AI features and full-stack apps to production
 
-🤖 Machine Learning Engineer
-   1StopAI | Nov 2021 - Jan 2022 | Remote
-   • Developed real-time mood and gender classification models
-   • Improved routing accuracy by 15% through emotion detection
-   • Deployed trained models in production using lightweight inference APIs
-   Technologies: Python, scikit-learn, Audio Processing, ML Deployment
+Full Stack Engineer
+   HA Talent Tech | Jan 2021 - Aug 2022
+   • Full-stack app with secure auth and role-based access control
 
-Type 'projects' to see my technical projects.`
+ML Engineer Intern, SmartKnower | Jul 2020 - Dec 2020
+   • Course recommenders for 10,000+ learners, engagement up 23%
+
+ML Engineer Intern, 1StopAI | Jan 2020 - Jun 2020
+   • Emotion detection on support-call audio for call routing
+
+Type 'projects' to see what I build on the side.`
     },
     projects: {
         description: "Show all projects",
         response: `Projects:
 
-🎨 Edge- and Color-Aware Adversarial Image Inpainting [FEATURED]
-    Technologies: Python, GANs, Deep Learning, Computer Vision
-    Achievement: 7% reduction in perceptual loss on CelebA and Places2
+FinAI (co-founded)
+   Multi-agent AI assistant for personal investing
+   Python, OpenAI API, Plaid, Streamlit
 
-🤖 Emotionally Intelligent Chatbot [FEATURED]
-    Technologies: Python, NLP, Hugging Face Transformers, TensorFlow, PyTorch
-    Features: Real-time emotion recognition, multimodal input
+Tudu (co-founded)
+   AI task planner: plain notes in, scheduled tasks out
+   Django REST, React Native, GPT API, Azure, GCP
 
-📰 News Summarization using T5 Transformer [FEATURED]
-    Technologies: Python, T5, NLP, Transformers
-    Performance: ROUGE-1: 0.532, ROUGE-2: 0.351, ROUGE-L: 0.427
+Knowledge distillation for vision
+   669 MB CNN down to 6.5 MB at 97% accuracy
+   PyTorch, quantization
 
-📊 Efficient Computer Vision Models with Knowledge Distillation [FEATURED]
-    Technologies: Python, CNNs, Quantization, PyTorch
-    Achievement: 669MB → 6.5MB (99% smaller), 97% accuracy maintained
+EdgeConnect+ image inpainting
+   Dual-GAN guided by edge and color priors, 7% lower perceptual loss
+   PyTorch, GANs
 
-💰 FinAI – AI-Powered Personal Finance Assistant [FEATURED]
-    Technologies: Python, LLMs, OpenAI API, Streamlit, Plaid, Multi-Agent Systems
-    Features: Automated expense tracking, AI budgeting, sentiment analysis
+TutorConnect (team lead)
+   Tutoring platform with an AI study assistant
+   React, Node.js, PostgreSQL, Socket.io, Groq
 
-🌐 TuneParams.ai Community Platform [FEATURED]
-    Technologies: React, Firebase, Firestore, CSS3, JavaScript, React Router
-    Features: User auth, real-time discussions, admin dashboard
+TuneParams.ai (sole developer)
+   Paid AI and ML course platform with checkout and enrollment
+   React, Firebase, PayPal
 
-🎤 Voice-Based Gender Recognition System
-    Technologies: Python, scikit-learn, ML
-    Performance: 98.5% accuracy with Random Forest, 32k samples
+Type 'project <name>' for details, e.g. 'project finai'.`
+    },
+    skills: {
+        description: "List technical skills",
+        response: `Skills:
 
-🛣️ Road Surface Analysis and Classification
-    Technologies: Python, scikit-learn, Qt Designer
-    Features: GUI-driven tool, 3,500 samples, predictive maintenance
+AI and agents
+• AI agents, multi-agent systems, tool calling, MCP, RAG, vector databases
+• LangGraph, LangChain, prompt engineering, model evaluation
 
-🌐 Saintechinc Website
-    Technologies: React, Next.js, Node.js, CSS3, JavaScript
-    Features: Responsive design, SEO optimization, secure hosting
+AI-assisted delivery
+• Claude Code, Codex, agent skills, CI merge gates, row-level security
 
-Type 'project <name>' for detailed information about any project.
-Example: 'project image inpainting' or 'project tuneparams' or 'project finai'`
+Languages and data
+• Python, TypeScript, JavaScript, SQL, PostgreSQL, Supabase
+
+Backend and frontend
+• Node.js, Django, REST APIs, React, Next.js, React Native, Stripe
+
+Machine learning
+• PyTorch, TensorFlow, scikit-learn, Hugging Face Transformers
+
+Cloud and DevOps
+• AWS, GCP, Azure, Docker, Kubernetes, GitHub Actions, OpenTelemetry`
+    },
+    education: {
+        description: "Show educational background",
+        response: `Education:
+
+MS in Computer Science
+   The University of Texas at Arlington
+   Jan 2024 - Dec 2025 | GPA 4.0/4.0
+
+BE in Computer Science
+   Gandhi Institute of Technology and Management
+   Jun 2019 - Apr 2023 | CGPA 8.47/10`
     },
     blog: {
-        description: "List recent blog posts",
-        response: `Recent Blog Posts:
+        description: "List blog posts",
+        response: `Blog:
 
-📝 EdgeConnect+: Adversarial Inpainting with Edge and Color Guidance
-   July 29, 2025 | 10 min read | FEATURED
-   A three-stage deep learning pipeline that enhances image inpainting
-   Tags: Deep Learning, Computer Vision, GANs, Image Inpainting
+EdgeConnect+: Adversarial Inpainting with Edge and Color Guidance
+   Jul 30, 2025 | 10 min read
+   A three-stage pipeline that guides inpainting with edges and color.
 
-🌐 Building a Community Forum Platform with React and Firebase
-   January 20, 2025 | 14 min read | COMING SOON
-   Comprehensive guide to developing TuneParams.ai's community platform
-   Tags: React, Firebase, Web Development, Full-Stack
-
-🧠 Transformer Architecture: Beyond BERT and GPT
-   February 1, 2025 | 12 min read | COMING SOON
-   In-depth exploration of transformer models and attention mechanisms
-   Tags: Transformers, NLP, Attention
-
-Visit the blog section for full articles and more posts!`
+More posts are coming soon. Read them at abhinaykotla.com/blog.html`
     },
     contact: {
         description: "Show contact information",
-        response: `Contact Me:
+        response: `Contact:
 
-📧 Email: abhinaykotla@gmail.com
-📱 Phone: +1 469 674 1021
-📍 Location: Arlington, TX
+Email:    abhinaykotla@gmail.com
+LinkedIn: linkedin.com/in/abhinaykotla
+GitHub:   github.com/Abhinaykotla
+Resume:   type 'resume'
 
-🔗 LinkedIn: linkedin.com/in/abhinaykotla
-💻 GitHub: github.com/abhinaykotla
-
-Feel free to reach out for collaborations, research opportunities, 
-or just to discuss AI and technology!`
+Building AI agents? Let's talk.`
     },
     resume: {
-        description: "Download resume/CV",
-        response: `📄 Resume/CV Download
-
-Downloading Abhinay Kotla's Resume...
-
-The resume includes:
-• Complete professional experience
-• Educational background and achievements
-• Technical skills and certifications  
-• Featured projects and research
-• Contact information
-
-File: Abhinay_Kotla_Resume.pdf
-Status: Download initiated...
-
-Note: If download doesn't start automatically, you can also find the 
-download button in the web interface (switch back using 'web' command).`
+        description: "Download resume",
+        response: `Downloading Abhinay_Kotla_Resume.pdf ...`
     },
-    interests: {
-        description: "Display research interests",
-        response: `Research Interests & Future Plans:
+    status: {
+        description: "What I'm looking for",
+        response: `Status: open to my next role
 
-🔬 AI Research & Innovation
-   • Deep Learning & Neural Networks
-   • Natural Language Processing
-   • Computer Vision & Image Processing
+• Building AI agents and AI products: AI engineer, founding engineer,
+  forward deployed or full-stack roles
+• Remote, or Dallas-Fort Worth
+• Can start soon
 
-🤖 Emerging Technologies
-   • Generative AI & Large Language Models  
-   • Autonomous Systems & Robotics
-   • Real-time AI Applications
-
-⚙️  Production & Scalability
-   • MLOps & Scalable AI Deployment
-   • Vision Transformers (ViTs)
-   • Multimodal AI for real-world problem-solving
-
-🎯 Career Goals
-   Contributing to cutting-edge AI research, particularly in autonomous 
-   systems, generative AI, and real-time ML applications.`
+Say hi: abhinaykotla@gmail.com`
     },
-    certifications: {
-        description: "List professional certifications",
-        response: `Professional Certifications:
+    dir: {
+        description: "List available sections",
+        response: `Directory of C:\\Users\\Abhinay\\portfolio
 
-🏆 Neural Networks and Deep Learning by DeepLearning.AI
-   Platform: Coursera | Status: Verified
-   
-🏆 Robotic Process Automation (RPA)
-   Platform: Coursera | Status: Verified
-   
-🏆 IBM Big Data with Spark and Hadoop
-   Platform: Coursera | Status: Verified
-   
-🏆 Wordcloud Using NLP and TF-IDF
-   Platform: Coursera | Status: Verified
-   
-🏆 Google Technical Support Fundamentals
-   Platform: Coursera | Status: Verified
+12/18/2026  09:00 AM    <DIR>          experience
+12/18/2026  09:00 AM    <DIR>          blog
+12/18/2026  09:00 AM             1,337 about.txt
+12/18/2026  09:00 AM               394 guardrails.md
+12/18/2026  09:00 AM             2,048 projects.json
+12/18/2026  09:00 AM            41,302 resume.pdf
 
-Note: All certifications include verification links in the web interface.
-Visit the About section for clickable verification links.`
+Each name is a command. Try 'guardrails'.`
     },
-
-    // Individual project commands
-    "project image": {
-        description: "EdgeConnect+ Image Inpainting project details",
-        response: `🎨 Edge- and Color-Aware Adversarial Image Inpainting
-
-Description:
-Developed a dual-GAN image inpainting model that integrates edge and color 
-guidance for semantically coherent and photorealistic reconstructions.
-
-Key Achievements:
-• 7% reduction in perceptual loss on CelebA and Places2 benchmarks
-• Three-stage pipeline: Edge Generator → Color Guidance → Inpainting Generator
-• Enhanced fusion strategy for improved semantic and perceptual fidelity
-
-Technologies: Python, GANs, Deep Learning, Computer Vision
-GitHub: github.com/Abhinaykotla/EdgeConnect_Plus_Inpainting_with_Edge_and_Color_Guidance
-Status: Featured Project | Published Research`
+    tree: {
+        description: "Show portfolio structure",
+        response: `abhinay
+├── now
+│   └── anthum-inc/  (studio, co-pilot, mcp, payments)
+├── co-founded
+│   ├── finai/
+│   └── tudu/
+├── before
+│   ├── uta-it-ops/
+│   ├── saintech/
+│   ├── ha-talent-tech/
+│   ├── smartknower/
+│   └── 1stopai/
+├── research
+│   ├── knowledge-distillation/
+│   └── edgeconnect-plus/
+└── contact`
     },
-
-    "project tuneparams": {
-        description: "TuneParams.ai Community Platform details",
-        response: `🌐 TuneParams.ai Community Platform
-
-Description:
-Built a comprehensive web-based community forum platform for AI/ML discussions.
-Full-stack application with modern React architecture and Firebase backend.
-
-Key Features:
-• User authentication and session management
-• Thread/reply system with real-time interactions
-• Admin dashboard for content moderation
-• Public read access for unauthenticated users
-• Responsive design for all devices
-• Scalable Firestore database architecture
-
-Technologies: React, Firebase, Firestore, CSS3, JavaScript, React Router, Context API
-GitHub: github.com/TuneParams-ai/platform-frontend
-Status: Featured Project | Production Ready`
+    stats: {
+        description: "Portfolio statistics",
+        response: `Stats
+═══════════════════════════════════════
+Merged PRs (10 months):     394
+AI generations a month:     15,000 to 20,000
+AI providers, one API:      7
+Unit tests on every merge:  about 7,450
+Users on the platform:      about 10,700
+Writing ML code since:      2020
+MS GPA:                     4.0/4.0
+═══════════════════════════════════════`
     },
-
-    "project chatbot": {
-        description: "Emotionally Intelligent Chatbot details",
-        response: `🤖 Emotionally Intelligent Chatbot
-
-Description:
-Built a multimodal chatbot capable of interpreting user sentiment via voice 
-and facial cues. Integrated real-time emotion recognition with transformer-based 
-language models to improve user engagement.
-
-Key Features:
-• Real-time emotion recognition from voice and facial expressions
-• Multimodal input processing
-• Transformer-based language understanding
-• Adaptive response generation based on emotional context
-• Enhanced user engagement metrics
-
-Technologies: Python, NLP, Hugging Face Transformers, TensorFlow, PyTorch
-Status: Featured Project | Research & Development`
-    },
-
-    "project summarization": {
-        description: "T5 News Summarization project details",
-        response: `📰 News Summarization using T5 Transformer
-
-Description:
-Developed a T5-based abstractive text summarization system with impressive 
-performance metrics highlighting improved semantic retention and summary coherence.
-
-Performance Metrics:
-• ROUGE-1: 0.532
-• ROUGE-2: 0.351  
-• ROUGE-L: 0.427
-• Cosine Similarity: 0.80
-
-Key Features:
-• Abstractive summarization (not extractive)
-• T5 transformer architecture
-• Semantic coherence optimization
-• Multi-document summarization support
-
-Technologies: Python, T5, NLP, Transformers
-GitHub: github.com/Abhinaykotla/news-summarization-T5-Transformer
-Status: Featured Project | Research Complete`
-    },
-
-    "project finai": {
-        description: "FinAI Personal Finance Assistant details",
-        response: `💰 FinAI – AI-Powered Personal Finance Assistant
-
-Description:
-Built an AI-driven finance assistant using Plaid-integrated transaction data 
-for automated expense tracking, budgeting, and personalized insights. Applied 
-LLM-based news summarization and sentiment analysis to contextualize financial 
-behavior with real-world market signals.
-
-Key Features:
-• Plaid API integration for real-time transaction data
-• Automated expense tracking and categorization
-• Multi-agent system architecture with specialized agents:
-  - Budget Analyzer: Analyzes spending patterns and trends
-  - Sentiment Analyzer: Processes financial news and market signals
-  - Spending Predictor: Forecasts future expenses and budgets
-  - News Summarizer: Delivers contextual financial news insights
-• LLM-powered personalized financial recommendations
-• Real-time budget alerts and notifications
-• Sentiment-aware financial decision support
-
-Technologies: Python, LLMs, OpenAI API, Streamlit, Plaid, Multi-Agent Systems, NLP
-GitHub: github.com/FinaiWorld
-Status: Featured Project | Production Ready`
-    },
-
-    whoami: {
-        description: "Display current user info",
-        response: `guest@abhinay-portfolio
-Role: Visitor
-Access Level: Public
-Session: Active
-Location: Portfolio Terminal v2.0
-
-Fun fact: You're exploring the portfolio of an AI/ML engineer who loves building intelligent systems! 🤖`
-    },
-
     banner: {
         description: "Show ASCII art banner",
         response: `
@@ -417,136 +302,25 @@ Fun fact: You're exploring the portfolio of an AI/ML engineer who loves building
  |_|\\_\\___/\\__|_\\__,_|
                       
 ═══════════════════════════════════════
-AI/ML Engineer | Full Stack Developer
-Building Intelligence, One Model at a Time
+Founding Engineer | AI Agents and Guardrails
+Agents that spend real money, safely
 ═══════════════════════════════════════`
-    },
-
-    ls: {
-        description: "List available sections",
-        response: `total 8
-drwxr-xr-x  about/
-drwxr-xr-x  education/
-drwxr-xr-x  skills/
-drwxr-xr-x  experience/
-drwxr-xr-x  projects/
-drwxr-xr-x  blog/
-drwxr-xr-x  contact/
--rw-r--r--  resume.pdf
--rw-r--r--  certifications.json
-
-Type any directory name to explore its contents!`
-    },
-
-    dir: {
-        description: "List available sections",
-        response: `Directory of C:\\Users\\Portfolio\\Abhinay
-
-26/01/2026  02:30 PM    <DIR>          about
-26/01/2026  02:30 PM    <DIR>          education
-26/01/2026  02:30 PM    <DIR>          skills
-26/01/2026  02:30 PM    <DIR>          experience
-26/01/2026  02:30 PM    <DIR>          projects
-26/01/2026  02:30 PM    <DIR>          blog
-26/01/2026  02:30 PM    <DIR>          contact
-26/01/2026  02:30 PM            52,148 resume.pdf
-26/01/2026  02:30 PM             8,742 certifications.json
-               2 File(s)         60,890 bytes
-               7 Dir(s)   ∞ bytes free
-
-Type any directory name to explore!`
-    },
-
-    tree: {
-        description: "Show portfolio structure",
-        response: `📁 Portfolio Structure
-│
-├── 👤 about
-│   ├── bio.txt
-│   └── summary.md
-│
-├── 🎓 education
-│   ├── masters/
-│   ├── bachelors/
-│   └── certifications/
-│
-├── 💻 skills
-│   ├── programming/
-│   ├── ml-ai/
-│   ├── web-dev/
-│   └── tools/
-│
-├── 💼 experience
-│   ├── uta-it-ops/
-│   ├── saintechinc/
-│   └── 1stopai/
-│
-├── 🚀 projects
-│   ├── edgeconnect/
-│   ├── tuneparams/
-│   ├── chatbot/
-│   ├── summarization/
-│   └── finai/
-│
-├── 📝 blog
-│   └── posts/
-│
-└── 📧 contact
-    └── socials/`
-    },
-
-    stats: {
-        description: "Portfolio statistics",
-        response: `📊 Portfolio Statistics
-═══════════════════════════════════════
-Total Projects:        5 featured
-Programming Languages: 10+
-Technologies:          30+
-Years of Experience:   3+
-Current GPA:           4.0/4.0
-GitHub Repos:          15+
-Blog Posts:            3+
-Certifications:        5+
-Coffee Consumed:       ∞ ☕
-Lines of Code:         50,000+
-Bug Fixes:             Too many to count 🐛
-═══════════════════════════════════════
-Status: Always Learning 🚀`
-    },
-
-    quote: {
-        description: "Random tech quote",
-        response: `💭 Random Tech Wisdom:
-
-"The best way to predict the future is to invent it."
-                                    - Alan Kay
-
-"Machine learning is the new electricity."
-                                    - Andrew Ng
-
-"Code is like humor. When you have to explain it, it's bad."
-                                    - Cory House
-
-Refresh with 'quote' for more inspiration!`
     },
 
     sudo: {
         description: "Try it and see",
         response: `[sudo] password for guest: ●●●●●●●●
 
-Permission denied. Nice try though! 😏
+Permission denied. Nice try.
 
-You don't need sudo privileges to explore this portfolio.
-Just type 'help' to see what you CAN do!
-
-Pro tip: This isn't a real terminal, but I appreciate your spirit! 🎩`
+You don't need sudo here. Type 'help' to see what you can do.`
     },
 
     matrix: {
         description: "Enter the Matrix",
         response: `Wake up, Neo...
 The Matrix has you...
-Follow the white rabbit... 🐰
+Follow the white rabbit...
 
 ⠀⠀⠀⠀⢀⣴⣾⣿⣿⣶⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⢠⣾⣿⣿⣿⣿⣿⣿⣿⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀
@@ -558,7 +332,7 @@ Follow the white rabbit... 🐰
 
 Reality: You're in Abhinay's portfolio
 Illusion: This is a real Matrix terminal
-Truth: Type 'projects' to see some real AI magic ✨`
+Truth: Type 'guardrails' to see how my agents spend money safely`
     },
 
     ping: {
@@ -574,27 +348,13 @@ Truth: Type 'projects' to see some real AI magic ✨`
 4 packets transmitted, 4 received, 0% packet loss
 round-trip min/avg/max = 0.038/0.040/0.042 ms
 
-✅ System Status: All systems operational
-🚀 Portfolio: Online and ready
-💻 Terminal: Responsive
-🎯 Mission: Help you explore my work!`
-    },
-
-    history: {
-        description: "Show command history",
-        response: `Command History:
-════════════════════════════════════════
-(History is tracked in your current session)
-
-Recent commands will appear here as you use them.
-Try running a few commands and then check back!
-
-Tip: Use the ↑ and ↓ arrow keys to navigate through
-     your command history!`
+System Status: All systems operational
+Portfolio: Online and ready
+Terminal: Responsive
+Mission: find a team building AI agents`
     }
 };
 
-// Export for both browser and Node.js
 if (typeof window !== 'undefined') {
     window.cliData = cliData;
 }

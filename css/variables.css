@@ -1,97 +1,47 @@
-/* ==========================================
-   CSS CUSTOM PROPERTIES (VARIABLES)
-   ========================================== */
+/* Theme tokens. Every color, font and shared size on the site comes from here. */
+@font-face {
+    font-family: "Archivo";
+    font-style: normal;
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    font-display: swap;
+    src: url("../fonts/archivo-latin.woff2") format("woff2");
+}
+
 :root {
-    /* Colors - Pitch Black Theme */
-    --bg-primary: #000000;
-    --bg-secondary: #0a0a0a;
-    --bg-tertiary: #121212;
-    --bg-card: #0d0d0d;
-    --bg-hover: #1a1a1a;
+    /* Surfaces and text */
+    --bg: #0c0c0b;
+    --ink: #f3f1eb;
+    --body: #c9c6bf;
+    --muted: #8d8a83;
 
-    --text-primary: #ffffff;
-    --text-secondary: #b3b3b3;
-    --text-muted: #737373;
-    --text-accent: #ff8c42;
+    /* Lines: drawing lines, section rules, map guides and the career route */
+    --line: #66635d;
+    --rule: #2a2927;
+    --guide: #1c1b1a;
+    --route: #d6d3cc;
 
-    --accent-primary: #ff8c42;
-    --accent-secondary: #ff4757;
-    --accent-tertiary: #10b981;
-    --accent-danger: #ef4444;
-    --accent-warning: #f59e0b;
-    --accent-success: #10b981;
+    /* The one accent: where you are, what you can try, what a request has lit up */
+    --accent: #ffd60a;
+    --accent-ink: #0c0c0b;
+    --accent-soft: rgba(255, 214, 10, 0.4);
 
-    --border-color: #1f1f1f;
-    --border-accent: #2d2d2d;
+    /* Type: one family in three widths */
+    --font-sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --wide: 112%;
+    --narrow: 84%;
 
-    /* Gradients */
-    --gradient-primary: linear-gradient(135deg, #ff8c42 0%, #ff4757 100%);
-    --gradient-secondary: linear-gradient(135deg, #ff8c42 0%, #ff6b35 100%);
-    --gradient-card: linear-gradient(145deg, #0d0d0d 0%, #1a1a1a 100%);
-
-    /* Typography */
-    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
-
-    --font-size-xs: 0.7rem;
-    --font-size-sm: 0.8rem;
-    --font-size-base: 0.9rem;
-    --font-size-lg: 1rem;
-    --font-size-xl: 1.1rem;
-    --font-size-2xl: 1.3rem;
-    --font-size-3xl: 1.6rem;
-    --font-size-4xl: 1.9rem;
-    --font-size-5xl: 2.4rem;
-
-    /* Spacing */
-    --space-xs: 0.2rem;
-    --space-sm: 0.4rem;
-    --space-md: 0.8rem;
-    --space-lg: 1.2rem;
-    --space-xl: 1.6rem;
-    --space-2xl: 2.4rem;
-    --space-3xl: 3.2rem;
-
-    /* Shadows */
-    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.6);
-    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.6), 0 2px 4px rgba(0, 0, 0, 0.5);
-    --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.7), 0 6px 6px rgba(0, 0, 0, 0.6);
-    --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.8);
-    --shadow-glow: 0 0 20px rgba(255, 140, 66, 0.4), 0 0 40px rgba(255, 140, 66, 0.2);
-
-    /* Animations */
-    --transition-fast: 0.2s ease;
-    --transition-normal: 0.3s ease;
-    --transition-slow: 0.5s ease;
-
-    /* Z-index */
-    --z-dropdown: 1000;
-    --z-sticky: 1020;
-    --z-fixed: 1030;
-    --z-modal-backdrop: 1040;
-    --z-modal: 1050;
-    --z-popover: 1060;
-    --z-tooltip: 1070;
+    /* Layout */
+    --pad: 40px;
+    --bar-h: 64px;
+    --page-max: 1760px;
+    --fade: 0.25s ease;
 }
 
-/* ==========================================
-   RESET & BASE STYLES
-   ========================================== */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-    font-size: 16px;
-}
-
-body {
-    font-family: var(--font-primary);
-    background-color: var(--bg-primary);
-    color: var(--text-primary);
-    line-height: 1.6;
-    overflow-x: hidden;
+@media (max-width: 760px) {
+    :root {
+        --pad: 18px;
+        --bar-h: 56px;
+    }
 }
