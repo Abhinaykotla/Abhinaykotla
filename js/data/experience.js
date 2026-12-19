@@ -1,9 +1,15 @@
 // Work history, newest first. The current role groups its bullets by theme.
+// `id` is the anchor the career map links to (js/data/map.js), `years` is the short label in the Work index,
+// `summary` is what shows before the details are opened, and `lab` lists Lab pieces (js/data/lab.js) to try.
 const experienceData = [
     {
         role: "Founding Engineer",
         company: "Anthum Inc. (General Creative)",
         dates: "Feb 2026 - Present",
+        id: "anthum",
+        years: "2026 to now",
+        summary: "Built the AI generation studio from scratch, the Co-pilot agent that asks before any paid run, and an MCP server for outside AI assistants. 394 merged PRs in ten months, with Claude Code and Codex writing the code.",
+        lab: ["request", "approve"],
         type: "Full-time, remote",
         context: "An AI creator platform with about 10,700 users: Anthum, where creators make AI images, video and audio, and General Creative, where brands run creator video ad campaigns.",
         groups: [
@@ -43,6 +49,8 @@ const experienceData = [
         role: "Co-Founder",
         company: "FinAI and Tudu",
         dates: "May 2024 - Jan 2026",
+        id: "founder",
+        years: "2024 to 2026",
         type: "Part-time",
         bullets: [
             "Co-founded FinAI, a multi-agent finance app that benchmarks holdings, scores risk from news and tracks spending through Plaid.",
@@ -54,6 +62,8 @@ const experienceData = [
         role: "Graduate Research Assistant",
         company: "UT Arlington, IT Operations",
         dates: "Aug 2024 - Dec 2025",
+        id: "uta-ra",
+        years: "2024 to 2025",
         type: "Part-time",
         bullets: [
             "Built a ServiceNow support assistant that answers from knowledge articles with RAG; ticket resolution time fell 18%."
@@ -64,6 +74,8 @@ const experienceData = [
         role: "AI Engineer",
         company: "Saintech Solutions LLC",
         dates: "Aug 2022 - Dec 2023",
+        id: "saintech",
+        years: "2022 to 2023",
         type: "Remote",
         bullets: [
             "First technical hire: built the company's AI features and full-stack apps from scratch to production."
@@ -74,6 +86,8 @@ const experienceData = [
         role: "Full Stack Engineer",
         company: "HA Talent Tech",
         dates: "Jan 2021 - Aug 2022",
+        id: "hatalent",
+        years: "2021 to 2022",
         bullets: [
             "Built and deployed a full-stack app with secure auth and role-based access control."
         ],
@@ -83,6 +97,8 @@ const experienceData = [
         role: "Machine Learning Engineer Intern",
         company: "SmartKnower",
         dates: "Jul 2020 - Dec 2020",
+        id: "smartknower",
+        years: "2020",
         bullets: [
             "Trained course recommendation models for 10,000+ learners, lifting engagement 23%."
         ],
@@ -92,6 +108,8 @@ const experienceData = [
         role: "ML Engineer Intern",
         company: "1StopAI",
         dates: "Jan 2020 - Jun 2020",
+        id: "onestopai",
+        years: "2020",
         bullets: [
             "Deployed emotion detection models on support-call audio, tuned for real-time call routing."
         ],

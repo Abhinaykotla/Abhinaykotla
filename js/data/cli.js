@@ -5,7 +5,7 @@ const cliData = {
         description: "Show available commands",
         response: `Available commands:
 
-📋 Portfolio
+Portfolio
 • about          - Who I am, in one screen
 • guardrails     - How a paid AI agent run works in the studio I built
 • run            - Watch the Co-pilot run a paid plan, step by step
@@ -20,10 +20,10 @@ const cliData = {
 • resume         - Download my resume
 • status         - What I'm looking for next
 
-🎮 Fun
+Fun
 • whoami, ls, pwd, tree, stats, banner, quote, ping, matrix, sudo, history
 
-🛠️ Utilities
+Utilities
 • clear          - Clear the terminal
 • exit           - Back to the web view (or press Esc, or Ctrl+K)`
     },
@@ -81,7 +81,7 @@ ledger  reserve video  -12   → settle 10, release +2
 ledger  reserve audio   -3   → settle 3
 audit   plan.approved  spent=19  released=2
 
-Simulated. Try the clickable version: type 'exit' and scroll to "Try it".`
+Simulated. Try the clickable version: type 'exit' and open "Approve the plan" in the Lab.`
     },
     mcp: {
         description: "Simulated MCP tool call",
@@ -104,7 +104,7 @@ Every MCP call is consented, capped and logged. (Simulated.)`
         description: "Display work experience",
         response: `Work Experience:
 
-🚀 Founding Engineer
+Founding Engineer
    Anthum Inc. (General Creative) | Feb 2026 - Present | Remote
    • Built the AI generation studio from scratch: node-based canvas and a
      multi-track video editor, 7 AI providers behind one API, 15,000 to
@@ -117,27 +117,27 @@ Every MCP call is consented, capped and logged. (Simulated.)`
      Code and Codex writing the code, behind about 7,450 unit tests
    • Built ad attribution, creator pay and Stripe billing
 
-💡 Co-Founder (part-time)
+Co-Founder (part-time)
    FinAI and Tudu | May 2024 - Jan 2026
    • FinAI: multi-agent finance app (holdings, news risk, Plaid spending)
    • Tudu: AI task planner that turns plain notes into scheduled tasks
 
-🎓 Graduate Research Assistant (part-time)
+Graduate Research Assistant (part-time)
    UT Arlington, IT Operations | Aug 2024 - Dec 2025
    • ServiceNow support assistant with RAG; resolution time fell 18%
 
-🤖 AI Engineer
+AI Engineer
    Saintech Solutions LLC | Aug 2022 - Dec 2023 | Remote
    • First technical hire: AI features and full-stack apps to production
 
-🌐 Full Stack Engineer
+Full Stack Engineer
    HA Talent Tech | Jan 2021 - Aug 2022
    • Full-stack app with secure auth and role-based access control
 
-🧠 ML Engineer Intern, SmartKnower | Jul 2020 - Dec 2020
+ML Engineer Intern, SmartKnower | Jul 2020 - Dec 2020
    • Course recommenders for 10,000+ learners, engagement up 23%
 
-🎧 ML Engineer Intern, 1StopAI | Jan 2020 - Jun 2020
+ML Engineer Intern, 1StopAI | Jan 2020 - Jun 2020
    • Emotion detection on support-call audio for call routing
 
 Type 'projects' to see what I build on the side.`
@@ -146,27 +146,27 @@ Type 'projects' to see what I build on the side.`
         description: "Show all projects",
         response: `Projects:
 
-💰 FinAI (co-founded)
+FinAI (co-founded)
    Multi-agent AI assistant for personal investing
    Python, OpenAI API, Plaid, Streamlit
 
-📅 Tudu (co-founded)
+Tudu (co-founded)
    AI task planner: plain notes in, scheduled tasks out
    Django REST, React Native, GPT API, Azure, GCP
 
-📉 Knowledge distillation for vision
+Knowledge distillation for vision
    669 MB CNN down to 6.5 MB at 97% accuracy
    PyTorch, quantization
 
-🎨 EdgeConnect+ image inpainting
+EdgeConnect+ image inpainting
    Dual-GAN guided by edge and color priors, 7% lower perceptual loss
    PyTorch, GANs
 
-🧑‍🏫 TutorConnect (team lead)
+TutorConnect (team lead)
    Tutoring platform with an AI study assistant
    React, Node.js, PostgreSQL, Socket.io, Groq
 
-📚 TuneParams.ai (sole developer)
+TuneParams.ai (sole developer)
    Paid AI and ML course platform with checkout and enrollment
    React, Firebase, PayPal
 
@@ -199,11 +199,11 @@ Cloud and DevOps
         description: "Show educational background",
         response: `Education:
 
-🎓 MS in Computer Science
+MS in Computer Science
    The University of Texas at Arlington
    Jan 2024 - Dec 2025 | GPA 4.0/4.0
 
-🎓 BE in Computer Science
+BE in Computer Science
    Gandhi Institute of Technology and Management
    Jun 2019 - Apr 2023 | CGPA 8.47/10`
     },
@@ -211,7 +211,7 @@ Cloud and DevOps
         description: "List blog posts",
         response: `Blog:
 
-📝 EdgeConnect+: Adversarial Inpainting with Edge and Color Guidance
+EdgeConnect+: Adversarial Inpainting with Edge and Color Guidance
    Jul 30, 2025 | 10 min read
    A three-stage pipeline that guides inpainting with edges and color.
 
@@ -221,16 +221,16 @@ More posts are coming soon. Read them at abhinaykotla.com/blog.html`
         description: "Show contact information",
         response: `Contact:
 
-📧 Email:    abhinaykotla@gmail.com
-🔗 LinkedIn: linkedin.com/in/abhinaykotla
-💻 GitHub:   github.com/Abhinaykotla
-📄 Resume:   type 'resume'
+Email:    abhinaykotla@gmail.com
+LinkedIn: linkedin.com/in/abhinaykotla
+GitHub:   github.com/Abhinaykotla
+Resume:   type 'resume'
 
 Building AI agents? Let's talk.`
     },
     resume: {
         description: "Download resume",
-        response: `📄 Downloading Abhinay_Kotla_Resume.pdf ...`
+        response: `Downloading Abhinay_Kotla_Resume.pdf ...`
     },
     status: {
         description: "What I'm looking for",
@@ -258,26 +258,26 @@ Each name is a command. Try 'guardrails'.`
     },
     tree: {
         description: "Show portfolio structure",
-        response: `📁 abhinay
-├── 🚀 now
+        response: `abhinay
+├── now
 │   └── anthum-inc/  (studio, co-pilot, mcp, payments)
-├── 💡 co-founded
+├── co-founded
 │   ├── finai/
 │   └── tudu/
-├── 💼 before
+├── before
 │   ├── uta-it-ops/
 │   ├── saintech/
 │   ├── ha-talent-tech/
 │   ├── smartknower/
 │   └── 1stopai/
-├── 🧪 research
+├── research
 │   ├── knowledge-distillation/
 │   └── edgeconnect-plus/
-└── 📧 contact`
+└── contact`
     },
     stats: {
         description: "Portfolio statistics",
-        response: `📊 Stats
+        response: `Stats
 ═══════════════════════════════════════
 Merged PRs (10 months):     394
 AI generations a month:     15,000 to 20,000
@@ -311,19 +311,19 @@ Agents that spend real money, safely
         description: "Try it and see",
         response: `[sudo] password for guest: ●●●●●●●●
 
-Permission denied. Nice try though! 😏
+Permission denied. Nice try though! 
 
 You don't need sudo privileges to explore this portfolio.
 Just type 'help' to see what you CAN do!
 
-Pro tip: This isn't a real terminal, but I appreciate your spirit! 🎩`
+Pro tip: This isn't a real terminal, but I appreciate your spirit! `
     },
 
     matrix: {
         description: "Enter the Matrix",
         response: `Wake up, Neo...
 The Matrix has you...
-Follow the white rabbit... 🐰
+Follow the white rabbit... 
 
 ⠀⠀⠀⠀⢀⣴⣾⣿⣿⣶⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⢠⣾⣿⣿⣿⣿⣿⣿⣿⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀
@@ -351,10 +351,10 @@ Truth: Type 'guardrails' to see how my agents spend money safely`
 4 packets transmitted, 4 received, 0% packet loss
 round-trip min/avg/max = 0.038/0.040/0.042 ms
 
-✅ System Status: All systems operational
-🚀 Portfolio: Online and ready
-💻 Terminal: Responsive
-🎯 Mission: find a team building AI agents`
+System Status: All systems operational
+Portfolio: Online and ready
+Terminal: Responsive
+Mission: find a team building AI agents`
     },
 
     history: {

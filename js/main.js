@@ -1,5 +1,5 @@
-// App shell: web/terminal view switch, mobile menu, resume downloads, active nav link and the service worker.
-// Pages without a terminal (the blog) load it too; each part skips what the page doesn't have.
+// App shell: web/terminal view switch, resume downloads, active nav link and the service worker.
+// Pages without a terminal (Writing, the Lab pages) load it too; each part skips what the page doesn't have.
 class PortfolioApp {
     constructor() {
         this.web = document.getElementById('web-interface');
@@ -12,7 +12,6 @@ class PortfolioApp {
         }
 
         this.setupViewToggle();
-        this.setupMenu();
         this.setupResumeLinks();
         this.setupActiveNav();
         this.setupServiceWorker();
@@ -34,10 +33,12 @@ class PortfolioApp {
         this.showView(this.currentView === 'cli' ? 'web' : 'cli');
     }
 
+    // Terminal mode opens with Ctrl/Cmd+K, from the Lab row, or from a link to index.html#terminal.
     setupViewToggle() {
         if (!this.cli) return;
-        const toggle = document.getElementById('toggle-view');
-        if (toggle) toggle.addEventListener('click', () => this.toggleView());
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('[data-terminal]')) this.showView('cli');
+        });
 
         document.addEventListener('keydown', (e) => {
             if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
@@ -49,28 +50,6 @@ class PortfolioApp {
         });
 
         if (location.hash === '#terminal') this.showView('cli');
-    }
-
-    setupMenu() {
-        const button = document.getElementById('menu-btn');
-        const nav = document.getElementById('site-nav');
-        if (!button || !nav) return;
-
-        const close = () => {
-            nav.classList.remove('open');
-            button.setAttribute('aria-expanded', 'false');
-        };
-        button.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const open = nav.classList.toggle('open');
-            button.setAttribute('aria-expanded', String(open));
-        });
-        nav.addEventListener('click', (e) => {
-            if (e.target.closest('a')) close();
-        });
-        document.addEventListener('click', (e) => {
-            if (!nav.contains(e.target)) close();
-        });
     }
 
     // Save the PDF as Abhinay_Kotla_Resume.pdf; if the fetch fails, open the fallback page instead.
@@ -97,7 +76,7 @@ class PortfolioApp {
     }
 
     setupActiveNav() {
-        const links = document.querySelectorAll('.site-nav a[href^="#"]');
+        const links = document.querySelectorAll('.bar nav a[href^="#"]');
         if (!links.length || !('IntersectionObserver' in window)) return;
 
         const observer = new IntersectionObserver(entries => {

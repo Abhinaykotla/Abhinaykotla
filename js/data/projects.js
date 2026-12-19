@@ -1,4 +1,5 @@
 // Projects, strongest first. The terminal's `project <name>` command reads this list too.
+// `lab` names a Lab piece (js/data/lab.js) where the project can be tried.
 const projectsData = [
     {
         title: "FinAI",
@@ -18,7 +19,8 @@ const projectsData = [
         kind: "ML research",
         description: "Shrank a 669 MB teacher CNN to a 6.5 MB student, 99% smaller, while keeping 97% accuracy, using residual pruning and quantized training in FP16 and FP8.",
         technologies: ["PyTorch", "CNNs", "Quantization"],
-        github: "https://github.com/Abhinaykotla/Knowledge_Distilation_for_Smaller_Models_in_CV"
+        github: "https://github.com/Abhinaykotla/Knowledge_Distilation_for_Smaller_Models_in_CV",
+        lab: "shrink"
     },
     {
         title: "EdgeConnect+ image inpainting",

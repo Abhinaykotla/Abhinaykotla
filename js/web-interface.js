@@ -1,4 +1,5 @@
-// Renders the web view of index.html from window.portfolioData.
+// Renders the home page (index.html) from window.portfolioData: the intro, the career map,
+// and the Lab, Work, Projects, Stack, Education and Writing indexes, plus the contact footer.
 // Runs as soon as it loads (the script sits at the end of <body>), so content is in place before first paint.
 (function () {
     const data = window.portfolioData;
@@ -9,199 +10,182 @@
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
-
-    const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#i-${name}" /></svg>`;
     const set = (id, html) => {
         const el = document.getElementById(id);
         if (el) el.innerHTML = html;
     };
-    const tags = (items = []) => items.length
-        ? `<ul class="tag-list">${items.map(t => `<li class="tag">${esc(t)}</li>`).join('')}</ul>`
-        : '';
-    const bullets = (items = []) => `<ul class="bullets">${items.map(b => `<li>${esc(b)}</li>`).join('')}</ul>`;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const row = (id, inner, cls = '') =>
+        `<article class="row grid ${cls}"${id ? ` id="${esc(id)}"` : ''}>${inner}</article>`;
+    const paragraphs = (items = []) => items.map(text => `<p>${esc(text)}</p>`).join('');
+    const labById = Object.fromEntries((data.lab || []).map(piece => [piece.id, piece]));
+    const labLink = (id) => {
+        const piece = labById[id];
+        return piece && piece.href ? `<a class="link" href="${esc(piece.href)}">${esc(piece.title)} &rarr;</a>` : '';
+    };
 
-    // A muted looping clip with a poster. Below-the-fold clips load and play only near the viewport.
-    const videoTag = (name, poster, { eager = false } = {}) => `
-        <video class="loop-video" muted loop playsinline ${eager ? 'autoplay preload="auto"' : 'preload="none" data-lazy'}
-            poster="${esc(poster)}" aria-hidden="true">
-            <source src="js/data/video/${esc(name)}.webm" type="video/webm">
-            <source src="js/data/video/${esc(name)}.mp4" type="video/mp4">
-        </video>`;
+    // ---------- Intro ----------
+    const [role, focus] = String(data.title || '').split(' | ');
+    set('intro', `
+        <p class="i1"><b>${esc(role)}</b>${esc(focus)}</p>
+        <p class="i2">${esc(data.pitch)} ${esc(data.background)}</p>
+        <p class="i3"><b>${esc(data.availability?.label)}</b>${esc(data.availability?.where)}</p>`);
 
-    const socialLinks = `
-        <a href="${esc(data.linkedin)}" target="_blank" rel="noopener">${icon('linkedin')} LinkedIn</a>
-        <a href="${esc(data.github)}" target="_blank" rel="noopener">${icon('github')} GitHub</a>
-        <a href="mailto:${esc(data.email)}">${icon('mail')} ${esc(data.email)}</a>`;
+    // ---------- Career map ----------
+    // One drawing, 1360 units wide. Time runs left to right and today is always the last stop.
+    function renderMap(map) {
+        const X0 = 70, X1 = 1311, MAIN = 160, UPPER = 70, LOWER = 250;
+        const today = new Date();
+        const yearStart = new Date(today.getFullYear(), 0, 1);
+        const now = today.getFullYear() + (today - yearStart) / (365.25 * 864e5);
+        const x = (t) => Math.round((X0 + (t - map.from) * (X1 - X0) / (now - map.from)) * 10) / 10;
+        const lineY = { main: MAIN, upper: UPPER, lower: LOWER };
 
-    // ---------- Hero ----------
-    set('hero-role', esc(data.title));
-    set('hero-title', esc(data.pitch).replace('guardrails', '<span class="accent">guardrails</span>'));
-    set('hero-summary', esc(data.summary));
-    set('hero-links', socialLinks);
+        const years = [];
+        for (let y = map.from; y <= Math.floor(now); y++) years.push(y);
+        const guides = years.map(y => `M${x(y)} 20V312`).join('');
+        const yearLabels = years.map(y => `<text class="yr" x="${x(y)}" y="334" text-anchor="middle">${y}</text>`).join('');
 
-    const hero = data.heroVideo;
-    if (hero) {
-        const poster = `js/data/images/${hero.name}-poster.webp`;
-        set('hero-media', reducedMotion
-            ? `<img src="${poster}" alt="" fetchpriority="high">`
-            : videoTag(hero.name, poster, { eager: true }));
-        set('hero-caption', esc(hero.caption));
+        const a = x(map.split.from), b = x(map.split.to);
+        const run = x(map.split.from + 0.33) - a;
+        const branch = (y) => `M${a} ${MAIN}C${a + run * 0.5} ${MAIN} ${a + run * 0.5} ${y} ${a + run} ${y}`
+            + `H${b - run}C${b - run * 0.5} ${y} ${b - run * 0.5} ${MAIN} ${b} ${MAIN}`;
 
-        const toggle = document.getElementById('hero-video-toggle');
-        const video = document.querySelector('#hero-media video');
-        if (toggle && video) {
-            toggle.hidden = false;
-            toggle.setAttribute('aria-label', 'Pause the background video');
-            toggle.addEventListener('click', () => {
-                const paused = video.paused;
-                paused ? video.play() : video.pause();
-                toggle.querySelector('use').setAttribute('href', paused ? '#i-pause' : '#i-play');
-                toggle.setAttribute('aria-label', paused ? 'Pause the background video' : 'Play the background video');
-            });
-        }
+        const label = (stop, cx, cy) => {
+            const left = stop.side === 'below-left';
+            const above = stop.side === 'above';
+            const tx = left ? cx - 12 : cx - 6;
+            const anchor = left ? ' text-anchor="end"' : '';
+            const y1 = above ? cy - 36 : cy + 29;
+            return `<text x="${tx}" y="${y1}"${anchor}>${esc(stop.label)}</text>`
+                + `<text class="sub" x="${tx}" y="${y1 + 17}"${anchor}>${esc(stop.sub)}</text>`;
+        };
+        const stops = map.stops.map(stop => {
+            const cx = x(stop.at), cy = lineY[stop.line];
+            return `<a href="${esc(stop.href)}"><circle class="hit" cx="${cx}" cy="${cy}" r="16"/>`
+                + `<circle class="stop" cx="${cx}" cy="${cy}" r="6"/>${label(stop, cx, cy)}</a>`;
+        }).join('');
+
+        const study = map.study;
+        const sx = Math.max(X0, x(study.from)), sEnd = x(study.to);
+        const studyLine = `${x(study.from) < X0 ? `<path class="quiet" d="M24 ${LOWER}H${X0}" stroke-dasharray="3 5"/>` : ''}`
+            + `<path class="quiet" d="M${sx} ${LOWER}H${sEnd}"/><circle class="stop quiet" cx="${sEnd}" cy="${LOWER}" r="5"/>`
+            + `<a href="${esc(study.href)}"><text x="${sx}" y="${LOWER + 26}">${esc(study.label)}</text>`
+            + `<text class="sub" x="${sx}" y="${LOWER + 43}">${esc(study.sub)}</text></a>`;
+
+        return `
+            <div class="map-scroll" id="map-scroll">
+                <svg viewBox="0 14 1360 330" role="group" aria-label="Career map from ${map.from} to now. Each stop links to that part of the page.">
+                    <path class="guide" d="${guides}"/>${yearLabels}
+                    ${studyLine}
+                    <path class="route" d="M${x(map.stops[0].at)} ${MAIN}H${a}"/>
+                    <path class="route" d="${branch(UPPER)}"/>
+                    <path class="route" d="${branch(LOWER)}"/>
+                    <path class="route" d="M${b} ${MAIN}H${X1}"/>
+                    <path class="route" d="M${X1} ${MAIN}H1356" stroke-dasharray="3 5"/>
+                    ${stops}
+                    <circle class="now-halo" cx="${X1}" cy="${MAIN}" r="12"/>
+                    <circle class="now" cx="${X1}" cy="${MAIN}" r="5.5"/>
+                    <text x="${X1}" y="${MAIN + 34}" text-anchor="middle">${esc(map.now)}</text>
+                </svg>
+            </div>
+            <figcaption class="map-cap">
+                <span>${esc(map.caption)} <span class="wide-only">${esc(map.hint)}</span><span class="narrow-only">${esc(map.hintTouch)}</span></span>
+                <span class="wide-only"><i aria-hidden="true">&#9679;</i> ${esc(map.legend)}</span>
+            </figcaption>`;
+    }
+    if (data.map) {
+        set('map', renderMap(data.map));
+        // On a phone the map is wider than the screen: start at today, swipe back in time.
+        const scroller = document.getElementById('map-scroll');
+        if (scroller) scroller.scrollLeft = scroller.scrollWidth;
     }
 
-    set('proof-list', (data.stats || []).map(s => `
-        <li class="proof-item">
-            <span class="proof-value">${esc(s.value)}</span>
-            <span class="proof-label">${esc(s.label)}</span>
-        </li>`).join(''));
+    // ---------- Lab ----------
+    const glyphs = {
+        switch: '<path d="M2 26H18M38 26H54"/><circle cx="20" cy="26" r="2.4"/><circle cx="36" cy="26" r="2.4"/><path d="M21 25L35 14"/>',
+        plan: '<path d="M4 10H30M4 20H30M4 30H30M40 20l5 5 9-11"/>',
+        scale: '<rect x="2" y="2" width="36" height="36"/><rect x="48" y="34.4" width="3.6" height="3.6"/>',
+        prompt: '<path d="M6 10l12 10L6 30M24 30H46"/>'
+    };
+    set('lab-rows', (data.lab || []).map(piece => {
+        const inner = `
+            <span class="g"><svg viewBox="0 0 56 40" aria-hidden="true">${glyphs[piece.glyph] || ''}</svg></span>
+            <span class="t">${esc(piece.title)}</span>
+            <span class="d">${esc(piece.text)}<small>${esc(piece.source)}</small></span>
+            <span class="go">${esc(piece.action || 'Try it')} &rarr;</span>`;
+        return piece.terminal
+            ? `<button type="button" class="row grid lab" data-terminal>${inner}</button>`
+            : `<a class="row grid lab" href="${esc(piece.href)}">${inner}</a>`;
+    }).join(''));
 
-    // ---------- What I built ----------
-    const [current, ...earlier] = data.experience;
-    if (current) set('work-lead', esc(current.context));
-
-    set('case-grid', (data.cases || []).map(c => `
-        <article class="case-card" id="case-${esc(c.id)}">
-            ${c.video ? `<div class="case-media">${reducedMotion
-                ? `<img src="js/data/images/cases/${esc(c.video)}.webp" alt="" loading="lazy">`
-                : videoTag(c.video, `js/data/images/cases/${esc(c.video)}.webp`)}</div>` : ''}
-            <div class="case-body">
-                <span class="case-kicker">${esc(c.kicker)}</span>
-                <h3>${esc(c.title)}</h3>
-                <dl class="case-story">
-                    <div><dt>Problem</dt><dd>${esc(c.problem)}</dd></div>
-                    <div><dt>What I built</dt><dd>${esc(c.built)}</dd></div>
-                </dl>
-                <ul class="case-metrics">
-                    ${(c.metrics || []).map(m => `<li><strong>${esc(m.value)}</strong><span>${esc(m.label)}</span></li>`).join('')}
-                </ul>
-                <details class="case-more">
-                    <summary>How it works ${icon('chevron')}</summary>
-                    ${bullets(c.details)}
-                </details>
-            </div>
-        </article>`).join(''));
-
-    // ---------- How this site was built ----------
-    set('pillars', (data.pillars || []).map(p => `
-        <article class="pillar">
-            <h3>${esc(p.title)}</h3>
-            <p>${esc(p.body)}</p>
-        </article>`).join(''));
-
-    set('build-steps', (data.buildLog || []).map(step => `
-        <li class="build-step">
-            <span class="build-cmd">$ ${esc(step.cmd)}</span>
-            <span class="build-text">${esc(step.text)}</span>
-            <span class="build-ok" aria-hidden="true">${icon('check')}</span>
-        </li>`).join(''));
-    const buildLink = document.getElementById('build-link');
-    if (buildLink && data.buildRepo) buildLink.href = data.buildRepo;
+    // ---------- Work ----------
+    set('work-rows', (data.experience || []).map(job => {
+        const place = job.type ? `${job.company}, ${job.type.toLowerCase()}` : job.company;
+        const labLinks = (job.lab || []).map(labLink).join('');
+        const details = job.groups ? `
+            <details class="more">
+                <summary>What I built there</summary>
+                ${job.groups.map(group => `<h4>${esc(group.heading)}</h4>${paragraphs(group.bullets)}`).join('')}
+            </details>` : '';
+        return row(`work-${job.id}`, `
+            <span class="y">${esc(job.years)}</span>
+            <h3 class="t">${esc(job.role)}<small>${esc(place)}</small></h3>
+            <div class="d">
+                ${job.summary ? `<p>${esc(job.summary)}</p>` : paragraphs(job.bullets)}
+                ${labLinks ? `<p class="note">Try it in the Lab: ${labLinks}</p>` : ''}
+                ${details}
+                ${job.tags?.length ? `<p class="note">${esc(job.tags.join(', '))}</p>` : ''}
+            </div>`);
+    }).join(''));
 
     // ---------- Projects ----------
-    set('project-grid', data.projects.map(p => `
-        <article class="project-card">
-            <span class="project-kind">${esc(p.kind)}</span>
-            <h3>${esc(p.title)}</h3>
-            <p>${esc(p.description)}</p>
-            ${tags(p.technologies)}
-            ${(p.github || p.post) ? `<div class="project-links">
-                ${p.github ? `<a href="${esc(p.github)}" target="_blank" rel="noopener">${icon('github')} Code</a>` : ''}
-                ${p.post ? `<a href="${esc(p.post)}">${icon('arrow')} Write-up</a>` : ''}
-            </div>` : ''}
-        </article>`).join(''));
+    set('project-rows', (data.projects || []).map(project => {
+        const links = [
+            project.lab ? labLink(project.lab) : '',
+            project.post ? `<a class="plain" href="${esc(project.post)}">Read the post</a>` : '',
+            project.github ? `<a class="plain" href="${esc(project.github)}" target="_blank" rel="noopener">GitHub</a>` : ''
+        ].join('');
+        return row('', `
+            <span class="y">${esc(project.kind)}</span>
+            <h3 class="t">${esc(project.title)}</h3>
+            <div class="d">
+                <p>${esc(project.description)}</p>
+                <p class="note">${esc((project.technologies || []).join(', '))}</p>
+                ${links ? `<p class="note links">${links}</p>` : ''}
+            </div>`);
+    }).join(''));
 
-    // ---------- Earlier roles, as collapsibles ----------
-    set('timeline', earlier.map(job => `
-        <details class="role">
-            <summary>
-                <span class="role-line">
-                    <strong>${esc(job.role)}</strong>
-                    <span class="company">${esc(job.company)}</span>
-                </span>
-                <span class="role-dates">${esc(job.dates)}</span>
-                ${icon('chevron')}
-            </summary>
-            <div class="role-body">
-                ${job.type ? `<p class="role-type">${esc(job.type)}</p>` : ''}
-                ${bullets(job.bullets)}
-                ${tags(job.tags)}
-            </div>
-        </details>`).join(''));
+    // ---------- Stack ----------
+    set('stack-rows', (data.skills || []).map(group => row('', `
+        <h3 class="t">${esc(group.category)}</h3>
+        <div class="d"><p>${esc(group.items.join(', '))}</p></div>`, 'stack')).join(''));
 
-    set('skill-rows', data.skills.map(s => `
-        <div class="skill-row">
-            <h3>${esc(s.category)}</h3>
-            ${tags(s.items)}
-        </div>`).join(''));
+    // ---------- Education ----------
+    set('education-rows', (data.education || []).map(school => row('', `
+        <span class="y">${esc(school.years)}</span>
+        <h3 class="t">${esc(school.degree)}</h3>
+        <div class="d"><p>${esc(school.school)}</p><p class="note">${esc(school.detail)}</p></div>`)).join(''));
 
-    set('edu-list', data.education.map(e => `
-        <li class="edu-item">
-            <h3>${esc(e.degree)}</h3>
-            <p>${esc(e.school)}</p>
-            <span class="meta">${esc(e.dates)} / ${esc(e.detail)}</span>
-        </li>`).join(''));
+    // ---------- Writing ----------
+    const month = (iso) => new Date(`${iso}T00:00:00`).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+    set('writing-rows', (data.blogPosts || []).map(post => {
+        const live = post.status === 'published';
+        return row('', `
+            <span class="y">${live ? esc(month(post.date)) : 'Coming soon'}</span>
+            <h3 class="t">${live ? `<a class="plain" href="blog-post.html?slug=${esc(post.slug)}">${esc(post.title)}</a>` : esc(post.title)}</h3>
+            <div class="d"><p>${esc(post.excerpt)}</p>${live ? `<p class="note">${esc(post.readTime)}</p>` : ''}</div>`, live ? '' : 'soon');
+    }).join(''));
 
-    const post = data.blogPosts.find(p => p.status === 'published' && p.featured)
-        || data.blogPosts.find(p => p.status === 'published');
-    if (post) {
-        const date = new Date(post.date + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-        set('latest-post', `
-            <a class="post-card" href="blog-post.html?slug=${encodeURIComponent(post.slug)}">
-                <span class="meta">${esc(date)} / ${esc(post.readTime)}</span>
-                <h3>${esc(post.title)}</h3>
-                <p>${esc(post.excerpt)}</p>
-            </a>`);
-    }
-
-    set('contact-lead', esc(data.status));
-    const email = document.getElementById('contact-email');
-    if (email) email.href = `mailto:${data.email}`;
-    set('contact-links', socialLinks);
-
-    // ---------- In-view behaviour ----------
-    if (!('IntersectionObserver' in window)) return;
-
-    // Lazy clips: attach sources and play near the viewport, pause when far away.
-    const clipObserver = new IntersectionObserver(entries => {
-        entries.forEach(({ target, isIntersecting }) => {
-            if (isIntersecting) {
-                if (target.dataset.lazy !== undefined) {
-                    target.preload = 'auto';
-                    delete target.dataset.lazy;
-                    target.load();
-                }
-                target.play().catch(() => { });
-            } else {
-                target.pause();
-            }
-        });
-    }, { rootMargin: '200px 0px' });
-    document.querySelectorAll('.case-media video').forEach(v => clipObserver.observe(v));
-
-    // Build log: ticks each step in turn the first time it scrolls into view.
-    const log = document.getElementById('build-steps');
-    if (log && !reducedMotion) {
-        log.classList.add('is-pending');
-        const logObserver = new IntersectionObserver(([entry]) => {
-            if (!entry.isIntersecting) return;
-            logObserver.disconnect();
-            log.querySelectorAll('.build-step').forEach((step, i) => {
-                setTimeout(() => step.classList.add('is-done'), 350 * (i + 1));
-            });
-        }, { threshold: 0.4 });
-        logObserver.observe(log);
-    }
+    // ---------- Contact ----------
+    set('contact', `
+        <a class="mail display" href="mailto:${esc(data.email)}">${esc(data.email)}</a>
+        <div class="ft">
+            <span>${esc(data.status)}</span>
+            <nav aria-label="Contact links">
+                <a class="js-resume" href="${esc(data.resume)}" download="Abhinay_Kotla_Resume.pdf">Resume (PDF)</a>
+                <a href="${esc(data.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="${esc(data.github)}" target="_blank" rel="noopener">GitHub</a>
+            </nav>
+        </div>
+        <p class="legal">&copy; ${new Date().getFullYear()} ${esc(data.name)}</p>`);
 })();

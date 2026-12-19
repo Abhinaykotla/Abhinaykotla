@@ -46,7 +46,6 @@ class CLIInterface {
         this.setupMobileKeyboard();
         this.setupTouchScrolling();
         this.setupMobileCommandShortcuts();
-        this.adjustForMobile();
     }
 
     setupMobileKeyboard() {
@@ -97,34 +96,12 @@ class CLIInterface {
         }
     }
 
-    adjustForMobile() {
-        // Adjust terminal height for mobile viewports
-        const adjustHeight = () => {
-            if (window.innerWidth <= 768) {
-                const terminal = document.querySelector('.terminal');
-                const availableHeight = window.innerHeight - 20; // Account for padding
-                if (terminal) {
-                    terminal.style.height = `${availableHeight}px`;
-                }
-            }
-        };
-
-        adjustHeight();
-        window.addEventListener('resize', adjustHeight);
-        window.addEventListener('orientationchange', () => {
-            setTimeout(adjustHeight, 100); // Delay for orientation change
-        });
-    }
-
     addMobileHelperMessage() {
         if (this.terminalContent) {
             const helperLine = document.createElement('div');
             helperLine.className = 'terminal-line mobile-helper';
             helperLine.innerHTML = `
-                <span class="prompt">📱</span>
-                <span class="terminal-text" style="color: var(--accent-secondary);">
-                    Mobile tip: Type 'help' for commands, or use the shortcuts below
-                </span>
+                <span class="terminal-text">Type 'help' for commands, or use the shortcuts below.</span>
             `;
             this.terminalContent.appendChild(helperLine);
         }
@@ -145,14 +122,6 @@ class CLIInterface {
                 this.terminalInput.value = cmd;
                 this.processCommand(cmd);
                 this.terminalInput.value = '';
-            });
-
-            btn.addEventListener('touchstart', () => {
-                btn.style.transform = 'scale(0.95)';
-            });
-
-            btn.addEventListener('touchend', () => {
-                btn.style.transform = 'scale(1)';
             });
 
             commandBar.appendChild(btn);
@@ -228,14 +197,8 @@ class CLIInterface {
         if (!this.terminalContent) return;
 
         const welcomeLines = [
-            '',
-            '╔══════════════════════════════════════════════════════════════╗',
-            '║              Welcome to Abhinay Kotla\'s Portfolio            ║',
-            '║                     Interactive Terminal                      ║',
-            '╚══════════════════════════════════════════════════════════════╝',
-            '',
-            'System initialized successfully.',
-            'Type \'help\' to see available commands.',
+            'Abhinay Kotla. Founding Engineer | AI Agents and Guardrails.',
+            'Type \'help\' to see what you can ask.',
             ''
         ];
 

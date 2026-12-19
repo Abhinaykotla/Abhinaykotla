@@ -6,283 +6,97 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Abhinay Kotla | Founding Engineer, AI Agents and Guardrails</title>
     <meta name="description"
-        content="Abhinay Kotla builds AI agents and the guardrails that let them spend real money: plan approval, spend ledgers, and MCP access with consent and audit records.">
+        content="Abhinay Kotla is a founding engineer who builds AI agents and the guardrails that let them spend real money, on top of ML and full-stack work since 2020.">
     <meta property="og:title" content="Abhinay Kotla | Founding Engineer, AI Agents and Guardrails">
-    <meta property="og:description"
-        content="I build AI agents, and the guardrails that let them spend real money.">
+    <meta property="og:description" content="I build AI agents, and the guardrails that let them spend real money.">
     <meta property="og:url" content="https://abhinaykotla.com">
     <meta property="og:type" content="website">
-    <meta name="theme-color" content="#000000">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet">
-    <link rel="preload" as="image" href="js/data/images/hero-poster.webp" fetchpriority="high">
-    <link rel="stylesheet" href="css/main.css?v=31">
-    <link rel="stylesheet" href="css/pages/home.css?v=5">
+    <meta name="theme-color" content="#0c0c0b">
+    <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/main.css?v=32">
+    <link rel="stylesheet" href="css/pages/home.css?v=6">
 </head>
 
 <body>
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-        <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
-        </symbol>
-        <symbol id="i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 17l6-6-6-6M12 19h8" />
-        </symbol>
-        <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 12h14M13 6l6 6-6 6" />
-        </symbol>
-        <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="5" width="18" height="14" rx="2" />
-            <path d="M3 7l9 6 9-6" />
-        </symbol>
-        <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M8 5v14l11-7z" />
-        </symbol>
-        <symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M7 5h4v14H7zM13 5h4v14h-4z" />
-        </symbol>
-        <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 12l5 5L20 7" />
-        </symbol>
-        <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-            stroke-linecap="round">
-            <path d="M6 6l12 12M18 6L6 18" />
-        </symbol>
-        <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 9l6 6 6-6" />
-        </symbol>
-        <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z" />
-        </symbol>
-        <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round">
-            <path d="M4 7h16M4 12h16M4 17h16" />
-        </symbol>
-        <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor">
-            <path
-                d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.4-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z" />
-        </symbol>
-        <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor">
-            <path
-                d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z" />
-        </symbol>
-    </svg>
-
     <!-- Web view -->
     <div id="web-interface" class="web-interface active">
-        <header class="site-header">
-            <div class="container">
-                <a href="index.html" class="brand">abhinay<span>.</span>kotla</a>
-                <ul class="site-nav" id="site-nav">
-                    <li><a href="#demo">Try it</a></li>
-                    <li><a href="#work">Work</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#experience">Experience</a></li>
-                    <li><a href="blog.html">Writing</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-                <div class="header-actions">
-                    <button type="button" class="btn btn-secondary btn-sm hide-sm" id="toggle-view"
-                        title="Open terminal mode (Ctrl+K)">
-                        <svg class="icon" aria-hidden="true"><use href="#i-terminal" /></svg>
-                        Terminal <kbd>Ctrl K</kbd>
-                    </button>
-                    <a class="btn btn-primary btn-sm js-resume" href="js/data/Abhinay_s_CV.pdf"
-                        download="Abhinay_Kotla_Resume.pdf">
-                        <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
-                        Resume
-                    </a>
-                    <button type="button" class="menu-btn" id="menu-btn" aria-label="Open menu"
-                        aria-controls="site-nav" aria-expanded="false">
-                        <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
-                    </button>
-                </div>
+        <header class="bar">
+            <div class="wrap">
+                <a href="index.html">Abhinay Kotla</a>
+                <nav aria-label="Main">
+                    <a href="#work">Work</a>
+                    <a href="#lab">Lab</a>
+                    <a class="wide-only" href="#projects">Projects</a>
+                    <a href="blog.html">Writing</a>
+                    <a class="js-resume" href="js/data/Abhinay_s_CV.pdf" download="Abhinay_Kotla_Resume.pdf">Resume</a>
+                    <a class="wide-only" href="#contact">Contact</a>
+                </nav>
             </div>
         </header>
 
-        <main>
-            <section class="hero" aria-label="Introduction">
-                <div class="hero-media" id="hero-media" aria-hidden="true"></div>
-                <div class="hero-shade" aria-hidden="true"></div>
-                <div class="container hero-inner">
-                    <div class="hero-copy">
-                        <p class="hero-role" id="hero-role"></p>
-                        <h1 class="hero-title" id="hero-title"></h1>
-                        <p class="hero-summary" id="hero-summary"></p>
-                        <div class="hero-actions">
-                            <a class="btn btn-primary" href="#demo">
-                                <svg class="icon" aria-hidden="true"><use href="#i-play" /></svg>
-                                Try the agent
-                            </a>
-                            <a class="btn btn-secondary js-resume" href="js/data/Abhinay_s_CV.pdf"
-                                download="Abhinay_Kotla_Resume.pdf">
-                                <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
-                                Resume
-                            </a>
-                        </div>
-                        <div class="hero-links" id="hero-links"></div>
-                    </div>
-                </div>
-                <div class="container hero-foot">
-                    <button type="button" class="video-toggle" id="hero-video-toggle" hidden>
-                        <svg class="icon" aria-hidden="true"><use href="#i-pause" /></svg>
-                        <span id="hero-caption"></span>
-                    </button>
-                </div>
-            </section>
+        <main class="wrap">
+            <h1 class="name display">Abhinay Kotla</h1>
+            <div class="intro grid" id="intro"></div>
+            <figure class="map" id="map"></figure>
 
-            <section class="proof" aria-label="Highlights">
-                <div class="container">
-                    <ul class="proof-list" id="proof-list"></ul>
+            <section class="section" id="lab">
+                <div class="sh grid">
+                    <h2 class="display">Lab</h2>
+                    <p>Don't take my word for it. Try pieces of my work right on this site.</p>
                 </div>
-            </section>
-
-            <section class="section" id="demo">
-                <div class="container">
-                    <div class="section-head">
-                        <span class="eyebrow">Try it</span>
-                        <h2 class="section-title">Approve the plan. Watch the ledger.</h2>
-                        <p class="section-lead">A simulation of the Co-pilot and spend ledger I built. Same rules, no
-                            real credits. Run a task, then try to break it.</p>
-                    </div>
-                    <div class="demo" id="demo-app"></div>
-                </div>
+                <div id="lab-rows"></div>
             </section>
 
             <section class="section" id="work">
-                <div class="container">
-                    <div class="section-head">
-                        <span class="eyebrow">What I built</span>
-                        <h2 class="section-title">Founding engineer at Anthum Inc. (General Creative)</h2>
-                        <p class="section-lead" id="work-lead"></p>
-                    </div>
-                    <div class="case-grid" id="case-grid"></div>
+                <div class="sh grid">
+                    <h2 class="display">Work</h2>
+                    <p>Six roles and two products I co-founded, newest first. The full detail is in the resume.</p>
                 </div>
-            </section>
-
-            <section class="section" id="approach">
-                <div class="container build">
-                    <div>
-                        <div class="section-head">
-                            <span class="eyebrow">How this site was built</span>
-                            <h2 class="section-title">The same way I build at work</h2>
-                            <p class="section-lead">I set the plan and the rules, coding agents write the code, and
-                                nothing ships without review.</p>
-                        </div>
-                        <div class="pillars" id="pillars"></div>
-                    </div>
-                    <figure class="build-log" aria-label="Build log for this site">
-                        <div class="run-card-head">
-                            <span class="dots"><span></span><span></span><span></span></span>
-                            abhinaykotla.com / build log
-                        </div>
-                        <ol class="build-steps" id="build-steps"></ol>
-                        <figcaption class="build-foot"><a id="build-link" href="#" target="_blank"
-                                rel="noopener">See the pull requests
-                                <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a></figcaption>
-                    </figure>
-                </div>
+                <div id="work-rows"></div>
             </section>
 
             <section class="section" id="projects">
-                <div class="container">
-                    <div class="section-head">
-                        <span class="eyebrow">Projects</span>
-                        <h2 class="section-title">Things I co-founded, led and researched</h2>
-                    </div>
-                    <div class="project-grid" id="project-grid"></div>
+                <div class="sh grid">
+                    <h2 class="display">Projects</h2>
+                    <p>Things I co-founded, led and researched.</p>
                 </div>
+                <div id="project-rows"></div>
             </section>
 
-            <section class="section" id="experience">
-                <div class="container split split-wide">
-                    <div>
-                        <div class="section-head">
-                            <span class="eyebrow">Before that</span>
-                            <h2 class="section-title">ML and full-stack roles since 2020</h2>
-                        </div>
-                        <div class="timeline" id="timeline"></div>
-                    </div>
-                    <div>
-                        <div class="section-head">
-                            <span class="eyebrow">Skills</span>
-                            <h2 class="section-title">The stack I ship with</h2>
-                        </div>
-                        <div class="skill-rows" id="skill-rows"></div>
-                    </div>
+            <section class="section" id="stack">
+                <div class="sh grid">
+                    <h2 class="display">Stack</h2>
+                    <p>What I build and ship with.</p>
                 </div>
+                <div id="stack-rows"></div>
             </section>
 
-            <section class="section" id="about">
-                <div class="container split">
-                    <div>
-                        <div class="section-head">
-                            <span class="eyebrow">Education</span>
-                            <h2 class="section-title">Computer science, twice</h2>
-                        </div>
-                        <ul class="edu-list" id="edu-list"></ul>
-                    </div>
-                    <div>
-                        <div class="section-head">
-                            <span class="eyebrow">Writing</span>
-                            <h2 class="section-title">From the blog</h2>
-                        </div>
-                        <div id="latest-post"></div>
-                        <a class="more-link" href="blog.html">All posts
-                            <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
-                    </div>
+            <section class="section" id="education">
+                <div class="sh grid">
+                    <h2 class="display">Education</h2>
+                    <p>Computer science, twice.</p>
                 </div>
+                <div id="education-rows"></div>
             </section>
 
-            <section class="section" id="contact">
-                <div class="container">
-                    <div class="contact-card">
-                        <span class="eyebrow">Contact</span>
-                        <h2 class="section-title">Building AI agents? Let's talk.</h2>
-                        <p class="section-lead" id="contact-lead"></p>
-                        <div class="hero-actions">
-                            <a class="btn btn-primary" id="contact-email" href="#">
-                                <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
-                                Email me
-                            </a>
-                            <a class="btn btn-secondary js-resume" href="js/data/Abhinay_s_CV.pdf"
-                                download="Abhinay_Kotla_Resume.pdf">
-                                <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
-                                Resume
-                            </a>
-                        </div>
-                        <div class="hero-links" id="contact-links"></div>
-                    </div>
+            <section class="section" id="writing">
+                <div class="sh grid">
+                    <h2 class="display">Writing</h2>
+                    <p>Notes on what I build. More posts are coming soon.</p>
                 </div>
+                <div id="writing-rows"></div>
             </section>
         </main>
 
-        <footer class="site-footer">
-            <div class="container">
-                <p>&copy; 2026 Abhinay Kotla</p>
-                <p>Hand-built, no framework. Press <kbd>Ctrl K</kbd> for the terminal.</p>
-            </div>
-        </footer>
+        <footer class="end wrap" id="contact"></footer>
     </div>
 
     <!-- Terminal view -->
     <div id="cli-interface" class="cli-interface">
         <div class="terminal">
             <div class="terminal-header">
-                <div class="terminal-buttons">
-                    <span class="btn-close" title="Back to the web view"></span>
-                </div>
                 <div class="terminal-title">abhinay@portfolio:~</div>
+                <button type="button" class="btn-close">Back to the site</button>
             </div>
             <div class="terminal-body">
                 <div class="terminal-content" id="terminal-content"></div>
@@ -296,20 +110,19 @@
         </div>
     </div>
 
-    <script src="js/data/personal.js?v=34"></script>
-    <script src="js/data/education.js?v=30"></script>
+    <script src="js/data/personal.js?v=35"></script>
+    <script src="js/data/education.js?v=31"></script>
     <script src="js/data/skills.js?v=30"></script>
-    <script src="js/data/experience.js?v=30"></script>
-    <script src="js/data/projects.js?v=30"></script>
-    <script src="js/data/cases.js?v=2"></script>
-    <script src="js/data/demo.js?v=3"></script>
-    <script src="js/data/blog.js?v=20"></script>
-    <script src="js/data/cli.js?v=31"></script>
-    <script src="js/data-loader.js?v=31"></script>
-    <script src="js/web-interface.js?v=32"></script>
-    <script src="js/demo.js?v=3"></script>
-    <script src="js/cli-interface.js?v=30"></script>
-    <script src="js/main.js?v=30"></script>
+    <script src="js/data/experience.js?v=31"></script>
+    <script src="js/data/projects.js?v=31"></script>
+    <script src="js/data/map.js?v=1"></script>
+    <script src="js/data/lab.js?v=1"></script>
+    <script src="js/data/blog.js?v=21"></script>
+    <script src="js/data/cli.js?v=32"></script>
+    <script src="js/data-loader.js?v=32"></script>
+    <script src="js/web-interface.js?v=33"></script>
+    <script src="js/cli-interface.js?v=31"></script>
+    <script src="js/main.js?v=31"></script>
 </body>
 
 </html>
