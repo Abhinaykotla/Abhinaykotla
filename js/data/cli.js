@@ -8,6 +8,8 @@ const cliData = {
 📋 Portfolio
 • about          - Who I am, in one screen
 • guardrails     - How a paid AI agent run works in the studio I built
+• run            - Watch the Co-pilot run a paid plan, step by step
+• mcp            - Watch an outside AI assistant call the MCP server
 • experience     - Work history
 • projects       - Projects I co-founded, led and researched
 • project <name> - Details on one project (tab completes)
@@ -60,6 +62,43 @@ Why it matters:
   runs can't overspend.
 • Outside AI assistants reach an account through MCP with spend caps,
   consent and audit records.`
+    },
+    run: {
+        description: "Simulated Co-pilot run",
+        response: `$ copilot "make a 15s ad for a running shoe"
+
+plan (nothing spends until you approve)
+  1. write a 3-shot list ........ free
+  2. 3 product shots ............ 6 cr
+  3. animate the best shot ...... 12 cr
+  4. 15s voiceover .............. 3 cr
+  estimate 21 cr, within your 40 cr cap
+
+? approve plan  [y/N] y
+
+ledger  reserve image   -6   → settle 6
+ledger  reserve video  -12   → settle 10, release +2
+ledger  reserve audio   -3   → settle 3
+audit   plan.approved  spent=19  released=2
+
+Simulated. Try the clickable version: type 'exit' and scroll to "Try it".`
+    },
+    mcp: {
+        description: "Simulated MCP tool call",
+        response: `$ assistant → mcp.generate_video { prompt: "sneaker spin", seconds: 6 }
+
+check consent ........... missing
+  ✗ denied: this assistant has no consent to spend from the account
+audit  mcp.denied  tool=generate_video  reason=no_consent
+
+owner approves on the consent page, assistant retries
+
+check consent ........... ok
+check spend cap ......... 12 cr of 40 cr, ok
+ledger  reserve -12 → settle 12
+audit  mcp.settled  tool=generate_video  credits=12
+
+Every MCP call is consented, capped and logged. (Simulated.)`
     },
     experience: {
         description: "Display work experience",
