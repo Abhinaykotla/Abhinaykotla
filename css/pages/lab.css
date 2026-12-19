@@ -591,3 +591,115 @@
         font-size: 28px;
     }
 }
+
+/* ---------- Shrink a model (lab-shrink.html) ---------- */
+.shrink {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    column-gap: 72px;
+    align-items: end;
+    padding-top: 44px;
+}
+
+/* The stage is a square; the model is a square inside it whose side follows --side (0 to 1). */
+.sk-stage {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    aspect-ratio: 1;
+}
+
+.sk-ghost {
+    position: absolute;
+    inset: 0;
+    border: 1px dashed var(--line);
+}
+
+.sk-model {
+    --side: 1;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--ink);
+    transform: scale(var(--side));
+    transform-origin: left bottom;
+    transition: transform 0.9s cubic-bezier(0.6, 0, 0.2, 1), background-color 0.9s ease;
+}
+
+.sk-model.is-small {
+    background: var(--accent);
+}
+
+.sk-tabs {
+    display: flex;
+    gap: 28px;
+    font-size: 17px;
+}
+
+.sk-size {
+    margin-top: 26px;
+    font-size: clamp(56px, 8cqw, 112px);
+    line-height: 0.9;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.sk-note {
+    min-height: 3em;
+    margin-top: 16px;
+    max-width: 24em;
+    font-size: 19px;
+    line-height: 1.4;
+    color: var(--body);
+}
+
+.sk-caption {
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.sk-facts {
+    margin: 30px 0 28px;
+    border-bottom: 1px solid var(--rule);
+}
+
+.sk-facts div {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    column-gap: 16px;
+    padding: 11px 0;
+    border-top: 1px solid var(--rule);
+}
+
+.sk-facts dt {
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.sk-facts dd {
+    color: var(--body);
+}
+
+@media (max-width: 900px) {
+    .shrink {
+        grid-template-columns: 1fr;
+        row-gap: 36px;
+    }
+
+    .sk-stage {
+        max-width: 420px;
+    }
+}
+
+@media (max-width: 760px) {
+    .sk-size {
+        font-size: 18cqw;
+    }
+
+    .sk-facts div {
+        grid-template-columns: 120px minmax(0, 1fr);
+    }
+}

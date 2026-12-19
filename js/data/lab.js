@@ -19,6 +19,14 @@ const labData = [
         glyph: "plan"
     },
     {
+        id: "shrink",
+        title: "Shrink a model",
+        text: "A 669 MB vision model beside its 6.5 MB student, drawn to scale, at 97% accuracy.",
+        source: "ML research, knowledge distillation",
+        href: "lab-shrink.html",
+        glyph: "scale"
+    },
+    {
         id: "terminal",
         title: "Terminal",
         text: "This whole site as a command line, for people who would rather type.",
@@ -87,11 +95,29 @@ const labRequestData = {
     skip: "Skip to the end"
 };
 
+// "Shrink a model" (lab-shrink.html, js/lab-shrink.js). The two models are drawn to scale by file size,
+// so `size` must stay in the same unit for both.
+const labShrinkData = {
+    unit: "MB",
+    models: [
+        { id: "teacher", label: "Teacher", size: 669, note: "The large CNN the project started from." },
+        { id: "student", label: "Student", size: 6.5, note: "The small network that learned from it. 99% smaller, at 97% accuracy." }
+    ],
+    caption: "Both squares are drawn to scale by file size.",
+    facts: [
+        { value: "99% smaller", label: "669 MB down to 6.5 MB" },
+        { value: "97% accuracy", label: "on Intel Image Classification" },
+        { value: "How", label: "Knowledge distillation, residual pruning and quantized training in FP16 and FP8" }
+    ],
+    github: "https://github.com/Abhinaykotla/Knowledge_Distilation_for_Smaller_Models_in_CV"
+};
+
 if (typeof window !== 'undefined') {
     window.labData = labData;
     window.labRequestData = labRequestData;
+    window.labShrinkData = labShrinkData;
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { labData, labRequestData };
+    module.exports = { labData, labRequestData, labShrinkData };
 }
