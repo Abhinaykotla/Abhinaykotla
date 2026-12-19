@@ -19,6 +19,12 @@
     color: var(--muted);
 }
 
+/* A link inside a sentence is underlined too, so it is not marked by colour alone. */
+.post-meta .link {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
 .post-tags {
     margin-top: 18px;
 }
