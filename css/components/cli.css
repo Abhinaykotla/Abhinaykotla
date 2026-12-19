@@ -109,15 +109,17 @@
     caret-color: var(--accent);
 }
 
-.cursor {
-    display: none;
+.terminal-input::placeholder {
+    color: var(--muted);
+    opacity: 1;
 }
 
 .mobile-command-bar {
     display: flex;
     flex-wrap: wrap;
+    flex: none;
     gap: 8px;
-    margin-top: 12px;
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
 }
 
 .mobile-cmd-btn {
@@ -130,10 +132,6 @@
 
 .mobile-cmd-btn:hover {
     border-color: var(--ink);
-}
-
-.mobile-helper {
-    color: var(--muted);
 }
 
 @media (max-width: 760px) {

@@ -73,10 +73,10 @@ Near-black page, one typeface, thin line drawings, one yellow accent. That is th
 - The LaTeX source lives outside this repo. The owner compiles it to `js/data/Abhinay_s_CV.pdf`
   (renamed from `Abhinay's_CV.pdf` on 2026-10-06). A rename breaks outside links to the old URL
   and must update every reference: every `.html` page (the Resume links in the top bar and the
-  footer), `js/data/personal.js`, `js/cli-interface.js` and `readme.md`.
+  footer), `js/data/personal.js` and `readme.md`.
 - The web buttons (any `.js-resume` link, handled in `js/main.js`) fetch the PDF and save it as
-  `Abhinay_Kotla_Resume.pdf`, falling back to `resume.html`. The CLI `resume` command downloads
-  it directly under the same name.
+  `Abhinay_Kotla_Resume.pdf`, falling back to `resume.html`. The CLI `resume` command clicks the
+  first of those links, so there is one download path.
 - To ship a new resume: commit the PDF and push. Nothing else caches it.
 
 ### Gotchas

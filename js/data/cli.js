@@ -311,19 +311,16 @@ Agents that spend real money, safely
         description: "Try it and see",
         response: `[sudo] password for guest: ●●●●●●●●
 
-Permission denied. Nice try though! 
+Permission denied. Nice try.
 
-You don't need sudo privileges to explore this portfolio.
-Just type 'help' to see what you CAN do!
-
-Pro tip: This isn't a real terminal, but I appreciate your spirit! `
+You don't need sudo here. Type 'help' to see what you can do.`
     },
 
     matrix: {
         description: "Enter the Matrix",
         response: `Wake up, Neo...
 The Matrix has you...
-Follow the white rabbit... 
+Follow the white rabbit...
 
 ⠀⠀⠀⠀⢀⣴⣾⣿⣿⣶⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⢠⣾⣿⣿⣿⣿⣿⣿⣿⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀
@@ -355,19 +352,6 @@ System Status: All systems operational
 Portfolio: Online and ready
 Terminal: Responsive
 Mission: find a team building AI agents`
-    },
-
-    history: {
-        description: "Show command history",
-        response: `Command History:
-════════════════════════════════════════
-(History is tracked in your current session)
-
-Recent commands will appear here as you use them.
-Try running a few commands and then check back!
-
-Tip: Use the ↑ and ↓ arrow keys to navigate through
-     your command history!`
     }
 };
 

@@ -8,7 +8,6 @@ class PortfolioApp {
 
         if (this.cli && window.CLIInterface) {
             window.cliInterface = new CLIInterface();
-            window.cliInterface.setupEasterEggs();
         }
 
         this.setupViewToggle();
@@ -23,6 +22,8 @@ class PortfolioApp {
         this.cli.classList.toggle('active', toCli);
         this.web.classList.toggle('active', !toCli);
         document.body.style.overflow = toCli ? 'hidden' : '';
+        // Leaving a terminal that a #terminal link opened: drop the hash, so a reload stays on the site.
+        if (!toCli && location.hash === '#terminal') history.replaceState(null, '', location.pathname);
         if (window.cliInterface) {
             toCli ? window.cliInterface.activate() : window.cliInterface.deactivate();
         }

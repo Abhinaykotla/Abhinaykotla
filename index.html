@@ -92,23 +92,23 @@
     </div>
 
     <!-- Terminal view -->
-    <div id="cli-interface" class="cli-interface">
+    <section id="cli-interface" class="cli-interface" aria-label="Terminal">
         <div class="terminal">
             <div class="terminal-header">
                 <div class="terminal-title">abhinay@portfolio:~</div>
                 <button type="button" class="btn-close">Back to the site</button>
             </div>
             <div class="terminal-body">
-                <div class="terminal-content" id="terminal-content"></div>
+                <div class="terminal-content" id="terminal-content" role="log" aria-label="Terminal output"></div>
                 <div class="terminal-input-line">
-                    <span class="prompt">abhinay@portfolio:~$</span>
+                    <span class="prompt" aria-hidden="true">abhinay@portfolio:~$</span>
                     <input type="text" id="terminal-input" class="terminal-input" aria-label="Terminal command"
-                        autocomplete="off" autocapitalize="off" spellcheck="false">
-                    <span class="cursor">|</span>
+                        placeholder="Type a command" autocomplete="off" autocapitalize="off" autocorrect="off"
+                        spellcheck="false" enterkeyhint="go">
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
     <script src="js/data/personal.js?v=35"></script>
     <script src="js/data/education.js?v=31"></script>
@@ -118,12 +118,12 @@
     <script src="js/data/map.js?v=1"></script>
     <script src="js/data/lab.js?v=4"></script>
     <script src="js/data/blog.js?v=22"></script>
-    <script src="js/data/cli.js?v=32"></script>
+    <script src="js/data/cli.js?v=33"></script>
     <script src="js/data-loader.js?v=32"></script>
     <script src="js/lab-rows.js?v=1"></script>
     <script src="js/web-interface.js?v=35"></script>
-    <script src="js/cli-interface.js?v=33"></script>
-    <script src="js/main.js?v=32"></script>
+    <script src="js/cli-interface.js?v=34"></script>
+    <script src="js/main.js?v=33"></script>
 </body>
 
 </html>
