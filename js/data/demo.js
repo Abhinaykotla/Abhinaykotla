@@ -11,7 +11,7 @@ const demoData = {
             steps: [
                 { tool: "plan", text: "Write a 3-shot list from your brief", reserve: 0, settle: 0 },
                 { tool: "image", text: "Generate 3 product shots", reserve: 6, settle: 6, outputs: ["shoe-1", "shoe-2", "shoe-3"] },
-                { tool: "video", text: "Animate the best shot into a 6s clip", reserve: 12, settle: 10, note: "Clip came in shorter than reserved, so 2 credits go back." },
+                { tool: "video", text: "Animate the best shot into a 6s clip", reserve: 12, settle: 10, video: "shoe-ad", note: "Clip came in shorter than reserved, so 2 credits go back." },
                 { tool: "audio", text: "Add a 15s voiceover", reserve: 3, settle: 3 }
             ],
             done: "Your ad is ready: 3 shots, a 6s clip and a voiceover. 19 credits spent, 2 released."

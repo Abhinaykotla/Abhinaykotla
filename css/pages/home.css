@@ -461,6 +461,24 @@
     border: 1px solid var(--border-accent);
 }
 
+.plan-clip {
+    position: relative;
+    display: block;
+}
+
+.plan-clip::after {
+    content: "clip";
+    position: absolute;
+    left: 6px;
+    bottom: 6px;
+    padding: 0 6px;
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    border-radius: var(--radius-sm);
+}
+
 .demo-actions {
     display: flex;
     gap: var(--space-sm);

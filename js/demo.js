@@ -171,8 +171,11 @@
                     `<img src="js/data/images/demo/${esc(o)}.webp" alt="" width="120" height="120" loading="lazy">`).join(''));
             }
             if (step.video) {
-                outputs.insertAdjacentHTML('beforeend', `<video src="js/data/video/${esc(step.video)}.mp4" muted loop playsinline autoplay
-                    poster="js/data/images/demo/${esc(step.video)}.webp" width="120" height="120" aria-hidden="true"></video>`);
+                const poster = `js/data/images/demo/${esc(step.video)}.webp`;
+                outputs.insertAdjacentHTML('beforeend', `<span class="plan-clip">${reduced
+                    ? `<img src="${poster}" alt="" width="120" height="120">`
+                    : `<video src="js/data/video/${esc(step.video)}.mp4" muted loop playsinline autoplay
+                    poster="${poster}" width="120" height="120" aria-hidden="true"></video>`}</span>`);
             }
             thread.scrollTop = thread.scrollHeight;
         }
