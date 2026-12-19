@@ -65,6 +65,10 @@ Near-black page, one typeface, thin line drawings, one yellow accent. That is th
   pieces above) and `components/cli.css`. Page styles are linked on their own:
   `css/pages/home.css`, `lab.css`, `blog.css`, `resume.css`.
 - `resume.html` is a fallback download page. `serve.py` and `start-server.bat` are local only.
+- In the repo root: `favicon.svg` (the yellow "Now" dot of the map), `favicon.ico` and
+  `apple-touch-icon.png` (bitmaps of it), and `og.png`, the 1200x630 link preview card (name,
+  headline and the career map). Every page's `<head>` links them. `og.png` is a picture: redraw it
+  if the name, the headline or the map changes.
 - Leftover files: `js/data.js` is unused, and the blog cover images (the `image` field in
   `js/data/blog.js`) are no longer shown. Leave them unless asked.
 
