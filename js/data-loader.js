@@ -9,7 +9,6 @@
         projects: window.projectsData || [],
         map: window.mapData || null,
         lab: window.labData || [],
-        demo: window.demoData || null,
         blogPosts: window.blogData || [],
         cliCommands: window.cliData || {}
     };

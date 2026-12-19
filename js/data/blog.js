@@ -10,9 +10,6 @@ const blogData = [
         "tags": ["Deep Learning", "Computer Vision", "GANs", "Image Inpainting"],
         "image": "js/data/images/blog/edgeconnect-plus-blog-hero.png",
         "slug": "edgeconnect-plus-inpainting",
-        "featured": true,
-        "category": "AI & Machine Learning",
-        "author": "Abhinay Kotla",
         "status": "published",
         "content": `
     <h2>Introduction</h2>
@@ -102,9 +99,6 @@ const blogData = [
         tags: ["React", "Firebase", "Web Development", "Full-Stack", "Community Platform"],
         image: "js/data/images/blog/react-firebase-forum-blog.png",
         slug: "tuneparams-community-platform",
-        featured: false,
-        category: "Web Development",
-        author: "Abhinay Kotla",
         status: "coming-soon",
         content: ""
     },
@@ -116,9 +110,6 @@ const blogData = [
         tags: ["Transformers", "NLP", "Attention"],
         image: "js/data/images/blog/transformer-architecture-blog.png",
         slug: "transformer-architecture",
-        featured: false,
-        category: "Deep Learning",
-        author: "Abhinay Kotla",
         status: "coming-soon",
         content: ""
     }

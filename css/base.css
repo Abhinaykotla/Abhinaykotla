@@ -356,10 +356,6 @@ a.plain:hover {
     display: block;
 }
 
-.hide {
-    display: none !important;
-}
-
 /* While a page's scripts are still on their way, the parts they fill stay hidden, so the page is
    never drawn half-built and then pushed around. A line in each page's <head> sets .pending and
    js/main.js, the last script, clears it. */

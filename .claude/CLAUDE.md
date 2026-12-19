@@ -69,8 +69,8 @@ Near-black page, one typeface, thin line drawings, one yellow accent. That is th
   `apple-touch-icon.png` (bitmaps of it), and `og.png`, the 1200x630 link preview card (name,
   headline and the career map). Every page's `<head>` links them. `og.png` is a picture: redraw it
   if the name, the headline or the map changes.
-- Leftover files: `js/data.js` is unused, and the blog cover images (the `image` field in
-  `js/data/blog.js`) are no longer shown. Leave them unless asked.
+- Leftover files: the blog cover images (the `image` field in `js/data/blog.js`) and the paper
+  figures the post does not use are no longer shown. Leave them unless asked.
 
 ### Resume
 
@@ -97,6 +97,11 @@ Near-black page, one typeface, thin line drawings, one yellow accent. That is th
   that loads it. `variables.css`, `base.css` and `cli.css` are imported by `main.css` and have no
   tag of their own: a browser may reuse them for up to ten minutes (GitHub Pages caching), so hard
   reload before judging a change to one of them.
+- Pages are drawn by scripts at the end of the body. So that a slow connection never shows a
+  half-built page that then jumps, a short inline script in each page's `<head>` sets `.pending`
+  on `<html>`, `css/base.css` hides `main` (except `.name` and `.page-head`) and `.end` while it
+  is set, and `js/main.js` clears it. A new page needs that head script, and `js/main.js` must stay
+  the last script on every page. `resume.html` is plain HTML and has no head script.
 - There is no service worker. `sw.js` is a removal script for browsers that still hold the old
   one (it cached pages and served them stale): it deletes that cache, unregisters and reloads.
   Nothing registers it; leave the file in place and do not add caching to it.
