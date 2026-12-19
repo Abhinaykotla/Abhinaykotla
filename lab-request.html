@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Follow one request | Lab | Abhinay Kotla</title>
+    <meta name="description"
+        content="Scroll one paid request through the guardrails Abhinay Kotla built: plan approval, a spend ledger and seven AI providers behind one API.">
+    <meta name="theme-color" content="#0c0c0b">
+    <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/main.css?v=32">
+    <link rel="stylesheet" href="css/pages/lab.css?v=1">
+</head>
+
+<body>
+    <header class="bar">
+        <div class="wrap">
+            <a href="index.html">Abhinay Kotla</a>
+            <nav aria-label="Main">
+                <a href="index.html#work">Work</a>
+                <a href="index.html#lab" class="active">Lab</a>
+                <a class="wide-only" href="index.html#projects">Projects</a>
+                <a href="blog.html">Writing</a>
+                <a class="js-resume" href="js/data/Abhinay_s_CV.pdf" download="Abhinay_Kotla_Resume.pdf">Resume</a>
+                <a class="wide-only" href="index.html#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- The drawing stays pinned while the page scrolls; js/lab-request.js moves the request along it. -->
+        <section class="trace" id="trace" aria-label="One paid request, step by step">
+            <div class="stage wrap">
+                <div class="copy" id="trace-copy" aria-live="polite"></div>
+                <div class="draw">
+                    <svg id="trace-svg" viewBox="0 20 1360 310" role="img"
+                        aria-label="Drawing of one paid request: creator, Co-pilot, approval switch, spend ledger, seven AI providers, result">
+                        <!-- Outside assistants come in through the MCP server -->
+                        <path class="ln" d="M67 70H278M322 70H420V190" />
+                        <circle class="box" cx="60" cy="70" r="7" />
+                        <rect class="box" x="278" y="48" width="44" height="44" />
+                        <text x="53" y="46" data-stop="2">Outside AI assistant</text>
+                        <text x="300" y="36" text-anchor="middle" data-stop="2">MCP server</text>
+                        <text class="sm" x="336" y="62" data-stop="2">spend caps, consent, audit records</text>
+                        <!-- Spend ledger -->
+                        <path class="ln" d="M700 190V288M1140 190V288" />
+                        <rect class="box" x="676" y="288" width="488" height="30" />
+                        <path class="ln" d="M700 288v30M1140 288v30" stroke-dasharray="2 4" />
+                        <text x="920" y="308" text-anchor="middle" data-stop="4 6">Spend ledger</text>
+                        <text class="sm" x="711" y="252" data-stop="4">reserve</text>
+                        <text class="sm" x="1129" y="252" text-anchor="end" data-stop="6">settle</text>
+                        <!-- Seven providers behind one API -->
+                        <path class="ln"
+                            d="M800 190C822 190 818 154 840 154H1000C1022 154 1018 190 1040 190M800 190C822 190 818 166 840 166H1000C1022 166 1018 190 1040 190M800 190C822 190 818 178 840 178H1000C1022 178 1018 190 1040 190M800 190C822 190 818 202 840 202H1000C1022 202 1018 190 1040 190M800 190C822 190 818 214 840 214H1000C1022 214 1018 190 1040 190M800 190C822 190 818 226 840 226H1000C1022 226 1018 190 1040 190" />
+                        <text x="920" y="134" text-anchor="middle" data-stop="5">7 AI providers, one API</text>
+                        <!-- The request's own line, with the approval switch in it -->
+                        <path class="ln" d="M67 190H496M544 190H1293" />
+                        <line id="trace-lit" class="lit" x1="67" y1="190" x2="67" y2="190" />
+                        <circle class="box" cx="60" cy="190" r="7" />
+                        <rect class="box" x="278" y="168" width="44" height="44" />
+                        <circle class="jn" cx="420" cy="190" r="3.2" />
+                        <circle class="jn" cx="700" cy="190" r="3.2" />
+                        <circle class="jn" cx="1140" cy="190" r="3.2" />
+                        <circle class="box" cx="496" cy="190" r="3.6" />
+                        <circle class="box" cx="544" cy="190" r="3.6" />
+                        <line id="trace-lever" class="lever" x1="496" y1="190" x2="544" y2="190" />
+                        <circle class="box" cx="1300" cy="190" r="7" />
+                        <circle class="jn" cx="1300" cy="190" r="2.6" />
+                        <text x="53" y="228" data-stop="1">Creator</text>
+                        <text x="300" y="240" text-anchor="middle" data-stop="2">Co-pilot</text>
+                        <text x="520" y="228" text-anchor="middle" data-stop="3">Approval</text>
+                        <text x="1307" y="228" text-anchor="end" data-stop="6">Result</text>
+                        <circle id="trace-halo" class="halo" cx="60" cy="190" r="12" />
+                        <circle id="trace-dot" class="dot" cx="60" cy="190" r="5.5" />
+                    </svg>
+                </div>
+                <div class="rail" id="trace-rail"></div>
+            </div>
+        </section>
+
+        <section class="section wrap" id="more">
+            <div class="sh grid">
+                <h2 class="display">More in the Lab</h2>
+                <p>Other pieces of my work you can try on this site.</p>
+            </div>
+            <div id="lab-more" data-current="request"></div>
+        </section>
+    </main>
+
+    <footer class="end wrap lab-end">
+        <div class="ft">
+            <a href="index.html">Back to the home page</a>
+            <nav aria-label="Contact links">
+                <a class="js-resume" href="js/data/Abhinay_s_CV.pdf" download="Abhinay_Kotla_Resume.pdf">Resume (PDF)</a>
+                <a href="mailto:abhinaykotla@gmail.com">Email</a>
+                <a href="https://linkedin.com/in/abhinaykotla" target="_blank" rel="noopener">LinkedIn</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="js/data/lab.js?v=1"></script>
+    <script src="js/lab-rows.js?v=1"></script>
+    <script src="js/lab-request.js?v=1"></script>
+    <script src="js/main.js?v=31"></script>
+</body>
+
+</html>

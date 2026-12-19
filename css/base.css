@@ -204,6 +204,50 @@ a.plain:hover {
     color: var(--accent);
 }
 
+/* ---------- Lab rows: a small drawing, the piece, and the way in ---------- */
+.lab {
+    width: 100%;
+    align-items: center;
+}
+
+.lab .g {
+    grid-column: 1 / 2;
+}
+
+.lab .g svg {
+    width: 56px;
+    height: 40px;
+    fill: none;
+    stroke: var(--route);
+    stroke-width: 1.4;
+}
+
+.lab .d {
+    grid-column: 6 / 11;
+}
+
+.lab .d small {
+    display: block;
+    margin-top: 3px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.lab .go {
+    grid-column: 11 / 13;
+    justify-self: end;
+    font-size: 15px;
+    color: var(--accent);
+    white-space: nowrap;
+}
+
+.lab:hover .t,
+.lab:focus-visible .t {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+}
+
 /* ---------- Buttons ---------- */
 .btn {
     display: inline-flex;
@@ -350,6 +394,21 @@ a.plain:hover {
     .row .d {
         grid-column: 1 / 5;
         font-size: 16px;
+    }
+
+    .lab .g {
+        grid-column: 1 / 2;
+    }
+
+    .lab .t {
+        grid-column: 2 / 5;
+        align-self: center;
+    }
+
+    .lab .d,
+    .lab .go {
+        grid-column: 1 / 5;
+        justify-self: start;
     }
 
     .end .mail {
