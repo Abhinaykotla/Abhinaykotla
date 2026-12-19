@@ -29,7 +29,7 @@ const personalData = {
     buildLog: [
         { cmd: "research", text: "Studied standout portfolios and what recruiters skim for" },
         { cmd: "plan", text: "Picked the concept: show the guardrails, don't describe them" },
-        { cmd: "generate", text: "Hero still on Nano Banana Pro, then an 8s loop on Veo 3.1, in the studio I built" },
+        { cmd: "generate", text: "Stills on Nano Banana Pro, then every loop on this page on Veo 3.1, in the studio I built" },
         { cmd: "build", text: "Claude Code wrote the demo, data and styles to my plan" },
         { cmd: "check", text: "Playwright on desktop and phone: no console errors, no layout shift" },
         { cmd: "review", text: "Shipped as a pull request, reviewed before merge" }
