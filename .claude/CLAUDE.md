@@ -10,7 +10,8 @@ recruiters and hiring managers:
    staging.
 2. **The GitHub profile page.** Because the repo name matches the username, `readme.md` renders
    at the top of github.com/Abhinaykotla. Writing in it is writing on the public profile, not in
-   project docs.
+   project docs. It follows the site: the banner picture, the one-line pitch, the Lab pieces as
+   links, then Work, Projects, Stack and Education. No emoji, badges or stats widgets.
 3. **The resume download.** The PDF ships with the site (see Resume below).
 
 Static vanilla HTML/CSS/JS: no build step, no package.json, no framework, no tests. Run locally
@@ -67,8 +68,9 @@ Near-black page, one typeface, thin line drawings, one yellow accent. That is th
 - `resume.html` is a fallback download page. `serve.py` and `start-server.bat` are local only.
 - In the repo root: `favicon.svg` (the yellow "Now" dot of the map), `favicon.ico` and
   `apple-touch-icon.png` (bitmaps of it), and `og.png`, the 1200x630 link preview card (name,
-  headline and the career map). Every page's `<head>` links them. `og.png` is a picture: redraw it
-  if the name, the headline or the map changes.
+  headline and the career map). Every page's `<head>` links them. `readme-banner.png` is the same
+  drawing, wider, at the top of `readme.md`. Both are pictures: redraw them if the name, the
+  headline or the map changes.
 - Leftover files: the blog cover images (the `image` field in `js/data/blog.js`) and the paper
   figures the post does not use are no longer shown. Leave them unless asked.
 
