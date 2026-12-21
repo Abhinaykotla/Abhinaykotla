@@ -10,8 +10,9 @@ recruiters and hiring managers:
    staging.
 2. **The GitHub profile page.** Because the repo name matches the username, `readme.md` renders
    at the top of github.com/Abhinaykotla. Writing in it is writing on the public profile, not in
-   project docs. It follows the site: the banner picture, the one-line pitch, the Lab pieces as
-   links, then Work, Projects, Stack and Education. No emoji, badges or stats widgets.
+   project docs. It is an introduction, not a resume: the banner picture, a short first-person
+   intro, the Lab pieces as links, then where I've worked and other things I've built as
+   one-line lists that point to the site for detail. No emoji, badges or stats widgets.
 3. **The resume download.** The PDF ships with the site (see Resume below).
 
 Static vanilla HTML/CSS/JS: no build step, no package.json, no framework, no tests. Run locally
