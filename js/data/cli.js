@@ -34,7 +34,7 @@ Founding Engineer | AI Agents and Guardrails
 
 I build AI agents, and the guardrails that let them spend real money.
 
-Founding engineer at Anthum Inc. (General Creative), a 3-person startup with
+Founding engineer at Anthum Inc. (General Creative), an AI startup with
 about 10,700 users. I built its AI generation studio from scratch, then its
 Co-pilot agent and an MCP server, each behind plan approval, a spend ledger
 and audit records. I ship with Claude Code and Codex behind CI and tests,
@@ -221,7 +221,7 @@ More posts are coming soon. Read them at abhinaykotla.com/blog.html`
         description: "Show contact information",
         response: `Contact:
 
-Email:    abhinaykotla@gmail.com
+Email:    abhinaykotla11@gmail.com
 LinkedIn: linkedin.com/in/abhinaykotla
 GitHub:   github.com/Abhinaykotla
 Resume:   type 'resume'
@@ -241,7 +241,7 @@ Building AI agents? Let's talk.`
 • Remote, or Dallas-Fort Worth
 • Can start soon
 
-Say hi: abhinaykotla@gmail.com`
+Say hi: abhinaykotla11@gmail.com`
     },
     dir: {
         description: "List available sections",
@@ -252,7 +252,7 @@ Say hi: abhinaykotla@gmail.com`
 12/18/2026  09:00 AM             1,337 about.txt
 12/18/2026  09:00 AM               394 guardrails.md
 12/18/2026  09:00 AM             2,048 projects.json
-12/18/2026  09:00 AM            41,302 resume.pdf
+12/18/2026  09:00 AM            41,186 resume.pdf
 
 Each name is a command. Try 'guardrails'.`
     },

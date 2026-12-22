@@ -8,7 +8,7 @@ I ship with AI agents too, behind the same kind of guardrails. Claude Code and C
 
 Before that: ML and full-stack work since 2020, two products co-founded, and an MS in Computer Science with a 4.0 GPA. I'm open to roles building AI agents and AI products. Remote or Dallas-Fort Worth.
 
-[abhinaykotla.com](https://abhinaykotla.com) &nbsp;·&nbsp; [Resume (PDF)](https://abhinaykotla.com/js/data/Abhinay_s_CV.pdf) &nbsp;·&nbsp; [LinkedIn](https://linkedin.com/in/abhinaykotla) &nbsp;·&nbsp; [Email](mailto:abhinaykotla@gmail.com)
+[abhinaykotla.com](https://abhinaykotla.com) &nbsp;·&nbsp; [Resume (PDF)](https://abhinaykotla.com/js/data/Abhinay_s_CV.pdf) &nbsp;·&nbsp; [LinkedIn](https://linkedin.com/in/abhinaykotla) &nbsp;·&nbsp; [Email](mailto:abhinaykotla11@gmail.com)
 
 ## Try the things I built
 
@@ -41,4 +41,4 @@ What I built at each one is on [my site](https://abhinaykotla.com/#work).
 
 ---
 
-Building AI agents or AI products? Write to me at **[abhinaykotla@gmail.com](mailto:abhinaykotla@gmail.com)**.
+Building AI agents or AI products? Write to me at **[abhinaykotla11@gmail.com](mailto:abhinaykotla11@gmail.com)**.
