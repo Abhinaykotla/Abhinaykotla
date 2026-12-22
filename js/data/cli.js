@@ -41,7 +41,7 @@ and audit records. I ship with Claude Code and Codex behind CI and tests,
 on top of ML and full-stack roles since 2020.
 
 MS in Computer Science, UT Arlington (GPA 4.0/4.0).
-Remote, or Dallas-Fort Worth.
+Open to roles anywhere in the US.
 
 Try 'guardrails', 'experience' or 'projects'.`
     },
@@ -238,7 +238,7 @@ Building AI agents? Let's talk.`
 
 • Building AI agents and AI products: AI engineer, founding engineer,
   forward deployed or full-stack roles
-• Remote, or Dallas-Fort Worth
+• Anywhere in the US, and able to relocate
 • Can start soon
 
 Say hi: abhinaykotla11@gmail.com`

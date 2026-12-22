@@ -6,7 +6,7 @@ I'm the founding engineer at Anthum Inc. (General Creative). I built its AI gene
 
 I ship with AI agents too, behind the same kind of guardrails. Claude Code and Codex write the code, I lead design and review, and every merge has to pass CI, type checks and about 7,450 unit tests. At Anthum that came to 394 merged PRs in ten months.
 
-Before that: ML and full-stack work since 2020, two products co-founded, and an MS in Computer Science with a 4.0 GPA. I'm open to roles building AI agents and AI products. Remote or Dallas-Fort Worth.
+Before that: ML and full-stack work since 2020, two products co-founded, and an MS in Computer Science with a 4.0 GPA. I'm open to roles building AI agents and AI products, anywhere in the US.
 
 [abhinaykotla.com](https://abhinaykotla.com) &nbsp;·&nbsp; [Resume (PDF)](https://abhinaykotla.com/js/data/Abhinay_s_CV.pdf) &nbsp;·&nbsp; [LinkedIn](https://linkedin.com/in/abhinaykotla) &nbsp;·&nbsp; [Email](mailto:abhinaykotla11@gmail.com)
 
