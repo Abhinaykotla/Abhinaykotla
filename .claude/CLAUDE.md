@@ -95,7 +95,7 @@ Near-black page, one typeface, thin line drawings, one yellow accent. That is th
   `index.html` (e.g. "Six roles and two products I co-founded"), the `<meta>` descriptions, and
   the drawing labels in `lab-request.html`.
 - Public pages (site, README) leave out the exact database-hole counts and the ad spend that
-  the resume carries, the same rule as LinkedIn. No city either: "Remote or Dallas-Fort Worth".
+  the resume carries, the same rule as LinkedIn. No city or area either: say "anywhere in the US" (Abhi, 2026-12-22).
 - Bump the `?v=NN` on the `<script>`/`<link>` tag of any JS/CSS file you change, on every page
   that loads it. `variables.css`, `base.css` and `cli.css` are imported by `main.css` and have no
   tag of their own: a browser may reuse them for up to ten minutes (GitHub Pages caching), so hard
