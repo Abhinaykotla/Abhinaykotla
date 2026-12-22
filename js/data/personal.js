@@ -7,7 +7,7 @@ const personalData = {
     background: "Before that: ML and full-stack work since 2020, two products co-founded, and an MS in Computer Science with a 4.0 GPA.",
     availability: { label: "Open to roles", where: "Remote or Dallas-Fort Worth" },
     status: "Open to roles building AI agents and AI products. Remote or Dallas-Fort Worth.",
-    email: "abhinaykotla@gmail.com",
+    email: "abhinaykotla11@gmail.com",
     linkedin: "https://linkedin.com/in/abhinaykotla",
     github: "https://github.com/Abhinaykotla",
     resume: "js/data/Abhinay_s_CV.pdf"
